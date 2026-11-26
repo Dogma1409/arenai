@@ -130,6 +130,43 @@ no encuentra nada. Cuando exista el backend, la clave vivira en `backend/.env`
 **Datos de delitos: no se procesan.** El prompt 0 lo prohibe. El puntaje de seguridad
 es aproximado y manual.
 
+## Variables de entorno y plan B de base de datos (preparado 26-nov-2026)
+
+`backend/.env.example` va al repositorio; `backend/.env` **no** (esta en `.gitignore`
+por los patrones `.env` y `*.env`, con la excepcion `!.env.example`).
+
+| Variable | Valor por defecto | Para que sirve |
+|---|---|---|
+| `DATABASE_URL` | vacio | cadena de conexion; vacio = plan B SQLite |
+| `LLM_PROVIDER` | `groq` | `groq` o `gemini` |
+| `GROQ_API_KEY` | vacia | clave de Groq (LLM y Whisper) |
+| `GEMINI_API_KEY` | vacia | clave de Gemini (alterno) |
+| `LLM_MODEL` | `llama-3.3-70b-versatile` | modelo de chat; verificar el nombre vigente en la consola del proveedor |
+| `CORS_ORIGINS` | `http://localhost:5173` | origenes permitidos por el backend |
+
+**Regla del plan B.** Si `DATABASE_URL` queda **vacia**, la app debe arrancar con
+**SQLite** usando `sqlite:///./arenai.db`, guardando `lat`/`lng` como columnas numericas
+normales y calculando la distancia con haversine en Python. El repositorio debe
+exponer la misma interfaz en los dos casos, para que el front no cambie.
+
+La interfaz se implementa sobre **SQLAlchemy 2** con `GeoAlchemy2` cuando la
+base es PostGIS; para el plan B de SQLite se usa el tipo `Geometry` de GeoAlchemy2
+sobre una columna `Geometry`, que permite migrar a PostGIS despues sin tocar el codigo
+de la aplicacion. Si la version de SQLite del entorno no trae soporte espacial,
+se recurre a columnas `lat`/`lng` planas y la distancia se calcula en Python con
+haversine, tal como indica el prompt 0.
+
+Orden de preferencia:
+
+1. `DATABASE_URL` con **PostgreSQL + PostGIS** (imagen Docker `postgis/postgis:16-3.4`).
+2. `DATABASE_URL` vacia o sin PostGIS disponible -> **SQLite** (`sqlite:///./arenai.db`).
+
+El mensaje de arranque del backend debe decir en cual de los dos esta corriendo, para
+que nadie confunda una base de datos de demostracion con una de produccion.
+
+Las claves se rellenan **en local** por quien tenga la cuenta. No viajan por chat,
+no se escriben en el repositorio y no se imprimen en los logs.
+
 ## Estructura
 
 ```

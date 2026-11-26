@@ -1,5 +1,7 @@
 # Entorno y secretos
 .env
+*.env
+!.env.example
 .env.local
 *.pem
 
