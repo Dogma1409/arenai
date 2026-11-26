@@ -1,0 +1,131 @@
+[
+  {
+    "id": "r-001",
+    "nombre": "Punto limpio Malecon",
+    "lat": 11.007,
+    "lng": -74.7775,
+    "materiales": [
+      "plastico"
+    ],
+    "horario": "07:00-19:00",
+    "simulado": true
+  },
+  {
+    "id": "r-002",
+    "nombre": "Contenedores Calle 72",
+    "lat": 11.0062,
+    "lng": -74.7841,
+    "materiales": [
+      "vidrio",
+      "papel"
+    ],
+    "horario": "07:00-19:00",
+    "simulado": true
+  },
+  {
+    "id": "r-003",
+    "nombre": "Centro de acopio Prado",
+    "lat": 11.009,
+    "lng": -74.7915,
+    "materiales": [
+      "organicos"
+    ],
+    "horario": "24 h",
+    "simulado": true
+  },
+  {
+    "id": "r-004",
+    "nombre": "Contenedores Barrio Abajo",
+    "lat": 10.9925,
+    "lng": -74.7878,
+    "materiales": [
+      "latas",
+      "plastico"
+    ],
+    "horario": "07:00-19:00",
+    "simulado": true
+  },
+  {
+    "id": "r-005",
+    "nombre": "Punto limpio Paseo Bolivar",
+    "lat": 10.9845,
+    "lng": -74.7788,
+    "materiales": [
+      "plastico",
+      "vidrio",
+      "latas"
+    ],
+    "horario": "07:00-19:00",
+    "simulado": true
+  },
+  {
+    "id": "r-006",
+    "nombre": "Contenedores Parque Washington",
+    "lat": 11.0068,
+    "lng": -74.8135,
+    "materiales": [
+      "plastico"
+    ],
+    "horario": "24 h",
+    "simulado": true
+  },
+  {
+    "id": "r-007",
+    "nombre": "Centro de acopio Museo del Caribe",
+    "lat": 10.9871,
+    "lng": -74.7762,
+    "materiales": [
+      "vidrio",
+      "papel"
+    ],
+    "horario": "07:00-19:00",
+    "simulado": true
+  },
+  {
+    "id": "r-008",
+    "nombre": "Contenedores Catedral",
+    "lat": 10.9893,
+    "lng": -74.7912,
+    "materiales": [
+      "organicos"
+    ],
+    "horario": "07:00-19:00",
+    "simulado": true
+  },
+  {
+    "id": "r-009",
+    "nombre": "Punto limpio Puerto Colombia",
+    "lat": 10.9902,
+    "lng": -74.9605,
+    "materiales": [
+      "latas",
+      "plastico"
+    ],
+    "horario": "24 h",
+    "simulado": true
+  },
+  {
+    "id": "r-010",
+    "nombre": "Contenedores Ventana al Mundo",
+    "lat": 11.0305,
+    "lng": -74.833,
+    "materiales": [
+      "plastico",
+      "vidrio",
+      "latas"
+    ],
+    "horario": "07:00-19:00",
+    "simulado": true
+  },
+  {
+    "id": "r-011",
+    "nombre": "Punto limpio Zocalo del Prado",
+    "lat": 11.0045,
+    "lng": -74.7902,
+    "materiales": [
+      "plastico"
+    ],
+    "horario": "07:00-19:00",
+    "simulado": true
+  }
+]

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArenAI — La ciudad inteligente que se anticipa</title>
+<meta name="description" content="ArenAI: gemelo digital 3D de Barranquilla que predice la llegada de visitantes, reparte el flujo entre sitios turisticos y alerta a la Alcaldia.">
+<link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="./css/arenai.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <div class="marca">
+      <img class="ola" src="./img/logo.svg" alt="" aria-hidden="true">
+      <span class="wordmark">Aren<span class="ai">AI</span></span>
+    </div>
+    <div class="promesa" id="promesa">La ciudad inteligente que se anticipa</div>
+
+    <nav class="tabs" role="tablist" aria-label="Vistas">
+      <button class="tab" role="tab" data-vista="mapa" aria-selected="true" id="tab-mapa">Mapa</button>
+      <button class="tab" role="tab" data-vista="alcaldia" aria-selected="false" id="tab-alcaldia">Centro de inteligencia</button>
+      <button class="tab" role="tab" data-vista="agente" aria-selected="false" id="tab-agente">Planea tu itinerario</button>
+    </nav>
+
+    <div class="hdr-acciones">
+      <button class="btn-icono" id="btn-cajon-izq" aria-label="Abrir filtros" title="Filtros">☰</button>
+      <button class="btn-icono" id="btn-voz" aria-label="Dictar por voz" title="Dictar por voz">🎤</button>
+      <select class="sel-idioma" id="sel-idioma" aria-label="Idioma">
+        <option value="es">ES</option>
+        <option value="en">EN</option>
+      </select>
+      <button class="btn-icono" id="btn-accesible" aria-pressed="false" aria-label="Modo accesible" title="Modo accesible">♿</button>
+      <span class="chip-sim" id="chip-simulado">datos simulados</span>
+    </div>
+  </header>
+
+  <!-- ============ PANEL IZQUIERDO ============ -->
+  <aside class="panel panel-izq" id="panel-izq" aria-label="Filtros y capas">
+    <section class="bloque">
+      <h2><span id="lbl-filtros">Filtros</span><span class="nota-sim">datos simulados</span></h2>
+      <div style="font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin-bottom:7px" id="lbl-categorias">Tipo de turismo</div>
+      <div class="chips" id="chips-categorias"></div>
+      <div class="mini-acciones">
+        <button class="mini-btn" id="btn-todas">Todas</button>
+        <button class="mini-btn" id="btn-ninguna">Ninguna</button>
+      </div>
+      <div style="margin-top:9px">
+        <label class="switch">
+          <input type="checkbox" id="chk-accesibles">
+          <span class="pista"></span>
+          <span id="lbl-solo-acc">Solo accesibles</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2 id="lbl-capas">Capas</h2>
+      <label class="switch"><input type="checkbox" data-capa="informal"><span class="pista"></span><span id="lbl-capa-informal">Economia informal</span></label>
+      <label class="switch"><input type="checkbox" data-capa="reciclaje"><span class="pista"></span><span id="lbl-capa-reciclaje">Reciclaje</span></label>
+      <label class="switch"><input type="checkbox" data-capa="transmetro"><span class="pista"></span><span id="lbl-capa-transmetro">Transmetro</span></label>
+      <label class="switch"><input type="checkbox" data-capa="parqueaderos"><span class="pista"></span><span id="lbl-capa-parqueaderos">Parqueaderos</span></label>
+      <label class="switch"><input type="checkbox" data-capa="seguridad"><span class="pista"></span><span id="lbl-capa-seguridad">Zonas de seguridad</span></label>
+    </section>
+
+    <section class="bloque">
+      <h2><span id="lbl-sitios-visibles">Sitios visibles</span><span class="nota-sim" id="contador-sitios">—</span></h2>
+      <div class="lista-sitios" id="lista-sitios"></div>
+    </section>
+
+    <section class="bloque">
+      <h2 id="lbl-leyenda">Semaforo de ocupacion</h2>
+      <div class="leyenda-fila"><span class="punto verde"></span><span id="leyenda-verde">Con espacio (&lt; 60 %)</span></div>
+      <div class="leyenda-fila"><span class="punto amarillo"></span><span id="leyenda-amarillo">Llenandose (60-85 %)</span></div>
+      <div class="leyenda-fila"><span class="punto rojo"></span><span id="leyenda-rojo">Saturado (&gt; 85 %)</span></div>
+      <p style="font-size:10px;color:var(--muted-2);margin-top:8px;line-height:1.45" id="lbl-ayuda-mapa"></p>
+    </section>
+  </aside>
+
+  <!-- ============ MAPA ============ -->
+  <main class="area-mapa" id="area-mapa">
+    <div id="mapa"></div>
+
+    <div class="mapa-overlay mapa-izq">
+      <button class="boton-vista" id="btn-vista-barranquilla">Vista Barranquilla</button>
+      <button class="boton-vista" id="btn-vista-puerto">Vista Puerto Colombia</button>
+    </div>
+
+    <div class="mapa-overlay banner-boca" id="banner-boca">
+      <div class="txt" id="banner-boca-txt"></div>
+      <button class="cerrar" id="banner-cerrar" aria-label="Cerrar aviso">&times;</button>
+    </div>
+  </main>
+
+  <!-- ============ PANEL DERECHO ============ -->
+  <aside class="panel panel-der" id="panel-der" aria-label="Detalle">
+    <!-- Vista: mapa (ficha del sitio) -->
+    <div class="vista-panel activa" id="vista-mapa" role="tabpanel" aria-labelledby="tab-mapa">
+      <div id="ficha-vacio" style="padding:22px 16px;text-align:center;color:var(--muted-2);font-size:12px;line-height:1.6">
+        <div style="font-size:26px;margin-bottom:8px">🗺️</div>
+        <span id="ficha-vacio-txt">Elige un sitio en el mapa o en la lista para ver su ficha.</span>
+      </div>
+      <div id="ficha" style="display:none"></div>
+    </div>
+
+    <!-- Vista: alcaldía -->
+    <div class="vista-panel" id="vista-alcaldia" role="tabpanel" aria-labelledby="tab-alcaldia">
+      <section class="bloque">
+        <h2><span id="alc-titulo">Centro de inteligencia</span><span class="nota-sim">datos simulados</span></h2>
+        <p style="font-size:11px;color:var(--muted-2);margin-bottom:11px" id="alc-subtitulo"></p>
+        <div class="kpis" id="alc-kpis"></div>
+      </section>
+
+      <section class="bloque">
+        <h2 id="alc-grafica-cat">Ocupacion por categoria</h2>
+        <div class="grafica-caja">
+          <div class="lienzo"><canvas id="grafica-categorias"></canvas></div>
+        </div>
+        <h2 style="margin-top:14px" id="alc-grafica-horas">Visitantes totales por hora</h2>
+        <div class="grafica-caja">
+          <div class="lienzo"><canvas id="grafica-horas"></canvas></div>
+        </div>
+      </section>
+
+      <section class="bloque">
+        <h2><span id="alc-tabla-titulo">Alertas operativas</span><span class="nota-sim">datos simulados</span></h2>
+        <div class="tabla-alertas" id="alc-alertas"></div>
+        <button class="btn-accion" id="btn-exportar" style="margin-top:10px">
+          <span id="btn-exportar-txt">Exportar reporte</span><span>⬇ CSV</span>
+        </button>
+      </section>
+
+      <section class="bloque">
+        <h2><span id="alc-preguntale">Preguntale a la ciudad</span><span class="nota-sim" id="alc-fuente-badge">respuesta por reglas</span></h2>
+        <div class="sugerencias" id="alc-sugerencias"></div>
+        <div class="nl-caja">
+          <textarea id="nl-input" rows="2" placeholder="Escribe una pregunta sobre el flujo de visitantes de hoy"></textarea>
+          <button class="btn-accion primario" id="nl-preguntar" style="margin-top:8px;justify-content:center">
+            <span id="nl-preguntar-txt">Preguntar</span>
+          </button>
+        </div>
+        <div id="nl-resultado"></div>
+      </section>
+    </div>
+
+    <!-- Vista: agente -->
+    <div class="vista-panel" id="vista-agente" role="tabpanel" aria-labelledby="tab-agente">
+      <section class="bloque">
+        <h2><span id="ag-titulo">Planea tu itinerario</span><span class="nota-sim">datos simulados</span></h2>
+        <form id="form-itinerario">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <label class="campo"><span id="ag-lbl-dias">Dias</span>
+              <select class="sel" id="it-dias"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+            </label>
+            <label class="campo"><span id="ag-lbl-presupuesto">Presupuesto (COP)</span>
+              <input class="txt" type="number" id="it-presupuesto" value="300000" min="0" step="10000">
+            </label>
+          </div>
+          <label class="campo"><span id="ag-lbl-tipos">Tipos de turismo</span>
+            <div class="chips" id="it-categorias"></div>
+          </label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <label class="campo"><span id="ag-lbl-compania">Con quien</span>
+              <select class="sel" id="it-compania">
+                <option value="solo">Solo</option><option value="pareja">En pareja</option>
+                <option value="familia">Familia con ninos</option><option value="amigos">Con amigos</option>
+                <option value="adultoMayor">Adulto mayor</option>
+              </select>
+            </label>
+            <label class="campo"><span id="ag-lbl-ritmo">Ritmo</span>
+              <select class="sel" id="it-ritmo">
+                <option value="tranquilo">Tranquilo</option>
+                <option value="normal" selected>Normal</option>
+                <option value="intenso">Intenso</option>
+              </select>
+            </label>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <label class="campo"><span id="ag-lbl-hora">Hora de inicio</span>
+              <select class="sel" id="it-hora"></select>
+            </label>
+            <label class="campo"><span id="ag-lbl-idioma">Idioma</span>
+              <select class="sel" id="it-idioma"><option value="es">Espanol</option><option value="en">English</option></select>
+            </label>
+          </div>
+          <label class="switch" style="margin-bottom:12px">
+            <input type="checkbox" id="it-accesible"><span class="pista"></span>
+            <span id="ag-lbl-accesibilidad">Necesita accesibilidad</span>
+          </label>
+          <button class="btn-accion primario" type="submit" id="it-generar" style="justify-content:center">
+            <span id="it-generar-txt">Generar itinerario</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="bloque" id="it-resultado-bloque" style="display:none">
+        <h2><span id="it-res-titulo">Itinerario</span><span class="nota-sim">datos simulados</span></h2>
+        <div id="itinerario"></div>
+      </section>
+
+      <section class="bloque">
+        <h2><span id="ag-chat-titulo">Chat con el agente</span><span class="nota-sim">datos simulados</span></h2>
+        <div class="chat-hist" id="chat-hist"></div>
+        <div class="chat-entrada">
+          <input class="txt" id="chat-input" placeholder="Escribe tu pregunta sobre la ciudad…">
+          <button class="btn-icono" id="chat-enviar" aria-label="Enviar">➤</button>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- ============ BARRA INFERIOR ============ -->
+  <div class="barra">
+    <div class="grupo-hora">
+      <div class="reloj"><span id="reloj">18:00</span><small id="reloj-lbl">Hora</small></div>
+      <div class="control-slider">
+        <input type="range" id="slider-hora" min="0" max="23" value="18" step="1" aria-label="Hora del dia">
+        <div class="escala-horas"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+      </div>
+      <button class="btn-icono" id="btn-play" aria-label="Animar">▶</button>
+    </div>
+
+    <div class="grupo-escenario">
+      <button class="btn-escenario" id="btn-escenario" aria-pressed="true">
+        <span class="punto-esc"></span><span id="escenario-txt">Escenario: banderazo Boca</span>
+      </button>
+      <select class="sel-idioma" id="sel-fecha" aria-label="Fecha">
+        <option value="2026-11-26">26 nov 2026</option>
+        <option value="2026-11-29">29 nov 2026</option>
+        <option value="2026-12-05">5 dic 2026</option>
+      </select>
+    </div>
+
+    <div class="resumen" id="resumen"></div>
+  </div>
+
+  <button class="btn-icono btn-cajon" id="btn-cajon-der" aria-label="Abrir detalle" style="position:fixed;bottom:14px;right:14px;z-index:44">📋</button>
+  <div class="cajon-fondo" id="cajon-fondo"></div>
+</div>
+
+<div class="aviso-offline" id="aviso-offline"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- pantalla de carga -->
+<div id="carga" style="position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#FBF8F1;transition:opacity .35s">
+  <div style="text-align:center">
+    <div style="width:38px;height:38px;margin:0 auto 14px;border-radius:50%;border:2px solid #E4DCC6;border-top-color:#D62828;animation:girando .8s linear infinite"></div>
+    <b style="font-size:17px;font-weight:800;letter-spacing:-.02em;color:#16161A">Aren<span style="color:#D62828">AI</span></b>
+    <div style="font-size:10px;color:#6E6E78;letter-spacing:.1em;text-transform:uppercase;margin-top:4px">Cargando mapa de Barranquilla</div>
+  </div>
+</div>
+<style>@keyframes girando{to{transform:rotate(360deg)}}</style>
+
+<!-- capturador de errores: permite revisar la consola en la prueba -->
+<script>
+window.__errs = [];
+window.addEventListener("error", (e) => {
+  window.__errs.push(String(e.message || e.error || "error desconocido"));
+});
+window.addEventListener("unhandledrejection", (e) => {
+  window.__errs.push("promesa rechazada: " + String(e.reason && e.reason.message || e.reason));
+});
+(function(){
+  const orig = console.error;
+  console.error = function(...a){ window.__errs.push("console.error: " + a.map(String).join(" ")); orig.apply(console, a); };
+  const ow = console.warn;
+  console.warn = function(...a){ window.__errs.push("console.warn: " + a.map(String).join(" ")); ow.apply(console, a); };
+})();
+</script>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/deck.gl@9.0.30/dist.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.js"></script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

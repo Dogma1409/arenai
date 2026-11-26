@@ -1,0 +1,98 @@
+[
+  {
+    "id": "z-malecon",
+    "nombre": "Gran Malecon / Via 40",
+    "centro": [
+      -74.7785,
+      11.0063
+    ],
+    "radio_m": 1500,
+    "puntaje": 4,
+    "nota": "Alta presencia de Policia y camaras",
+    "fuente": "Reportes de prensa locales - aproximado"
+  },
+  {
+    "id": "z-centro",
+    "nombre": "Centro / Paseo Bolivar",
+    "centro": [
+      -74.7775,
+      10.9833
+    ],
+    "radio_m": 900,
+    "puntaje": 2,
+    "nota": "Precaucion con objetos de valor, mejor de dia",
+    "fuente": "Prensa local - aproximado"
+  },
+  {
+    "id": "z-barrio-abajo",
+    "nombre": "Barrio Abajo",
+    "centro": [
+      -74.7844,
+      10.9909
+    ],
+    "radio_m": 1100,
+    "puntaje": 4,
+    "nota": "Zona de fiesta y alta concentracion en fines de semana",
+    "fuente": "Prensa local - aproximado"
+  },
+  {
+    "id": "z-prado",
+    "nombre": "El Prado / Norte",
+    "centro": [
+      -74.7905,
+      11.0063
+    ],
+    "radio_m": 1400,
+    "puntaje": 3,
+    "nota": "Movimiento por el Malecon en temporada alta",
+    "fuente": "Prensa local - aproximado"
+  },
+  {
+    "id": "z-riomar",
+    "nombre": "Riomar / Ventana al Mundo",
+    "centro": [
+      -74.8318,
+      11.031
+    ],
+    "radio_m": 1600,
+    "puntaje": 2,
+    "nota": "Zona abierta y con vigilancia en miradores",
+    "fuente": "Prensa local - aproximado"
+  },
+  {
+    "id": "z-puerto-colombia",
+    "nombre": "Puerto Colombia",
+    "centro": [
+      -74.9612,
+      10.9893
+    ],
+    "radio_m": 1800,
+    "puntaje": 3,
+    "nota": "Crecimiento de visitantes, purse ahora con mas presencia",
+    "fuente": "Prensa local - aproximado"
+  },
+  {
+    "id": "z-estadio",
+    "nombre": "Ciudadela / Metropolitano",
+    "centro": [
+      -74.8005,
+      10.927
+    ],
+    "radio_m": 1200,
+    "puntaje": 4,
+    "nota": "Afluencia masiva los dias de partido",
+    "fuente": "Prensa local - aproximado"
+  },
+  {
+    "id": "z-playas-norte",
+    "nombre": "Playas del Norte",
+    "centro": [
+      -74.9512,
+      11.005
+    ],
+    "radio_m": 2000,
+    "puntaje": 2,
+    "nota": "Acceso por vias sin iluminacion completa",
+    "fuente": "Prensa local - aproximado"
+  }
+]

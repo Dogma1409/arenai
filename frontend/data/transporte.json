@@ -1,0 +1,109 @@
+{
+  "transmetro": [
+    {
+      "id": "tm-joe-arroyo",
+      "nombre": "Estacion Joe Arroyo",
+      "lat": 10.98,
+      "lng": -74.78,
+      "verificar": true
+    },
+    {
+      "id": "tm-gran-estacion",
+      "nombre": "Gran Estacion",
+      "lat": 10.9785,
+      "lng": -74.779,
+      "verificar": true
+    },
+    {
+      "id": "tm-carrera-38",
+      "nombre": "Carrera 38 con 53",
+      "lat": 10.968,
+      "lng": -74.783,
+      "verificar": true
+    },
+    {
+      "id": "tm-alameda",
+      "nombre": "Alameda",
+      "lat": 10.99,
+      "lng": -74.79,
+      "verificar": true
+    },
+    {
+      "id": "tm-norte-72",
+      "nombre": "Calle 72 con Malecon",
+      "lat": 11.0055,
+      "lng": -74.78,
+      "verificar": true
+    },
+    {
+      "id": "tm-la-cala",
+      "nombre": "La Cala",
+      "lat": 10.955,
+      "lng": -74.79,
+      "verificar": true
+    },
+    {
+      "id": "tm-puerto-colombia",
+      "nombre": "Puerto Colombia",
+      "lat": 10.989,
+      "lng": -74.96,
+      "verificar": true
+    }
+  ],
+  "parqueaderos": [
+    {
+      "id": "pq-malecon-1",
+      "nombre": "Parqueadero Malecon Calle 72 (temporal)",
+      "lat": 11.005,
+      "lng": -74.78,
+      "cupos": 300,
+      "temporal": true,
+      "verificar": true
+    },
+    {
+      "id": "pq-malecon-2",
+      "nombre": "Parqueadero Malecon Calle 30 (temporal)",
+      "lat": 11.002,
+      "lng": -74.783,
+      "cupos": 450,
+      "temporal": true,
+      "verificar": true
+    },
+    {
+      "id": "pq-norte-1",
+      "nombre": "Parqueadero El Prado",
+      "lat": 11.0075,
+      "lng": -74.788,
+      "cupos": 220,
+      "temporal": false,
+      "verificar": true
+    },
+    {
+      "id": "pq-buenavista",
+      "nombre": "Centro Comercial Buenavista",
+      "lat": 11.02,
+      "lng": -74.8362,
+      "cupos": 1200,
+      "temporal": false,
+      "verificar": true
+    },
+    {
+      "id": "pq-estadio",
+      "nombre": "Explanada del Metropolitano",
+      "lat": 10.9265,
+      "lng": -74.801,
+      "cupos": 800,
+      "temporal": true,
+      "verificar": true
+    },
+    {
+      "id": "pq-puerto-colombia",
+      "nombre": "Explanada de Puerto Colombia",
+      "lat": 10.99,
+      "lng": -74.962,
+      "cupos": 180,
+      "temporal": true,
+      "verificar": true
+    }
+  ]
+}

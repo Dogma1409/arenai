@@ -1,0 +1,76 @@
+// ArenAI · configuracion global (Fase 1 · modo mock)
+// Contrato inmutable: las fases 2-5 cambian lo que hay detras de api.js, no esto.
+
+export const USE_MOCKS = true;
+export const API_BASE = "http://localhost:8000/api";
+
+// Overrides por funcion: { getPrediccion: false } cuando exista el endpoint real.
+export const MOCK_OVERRIDES = {};
+
+// Semaforo de ocupacion (umbrales del kit de identidad)
+export const UMBRAL_VERDE = 0.60;   // < 60 %  verde
+export const UMBRAL_ROJO = 0.85;    // 60-85 % amarillo · > 85 % rojo
+
+export const COLORES = {
+  rojo: "#D62828",
+  amarillo: "#F4C430",
+  verde: "#2A9D4B",
+  azul: "#1D6FA3",
+  arena: "#E9D8A6",
+  fondo: "#FBF8F1",
+  texto: "#16161A"
+};
+
+// RGBA de los estados para deck.gl
+export const RGB_ESTADO = {
+  verde: [42, 157, 75, 235],
+  amarillo: [244, 196, 48, 235],
+  rojo: [214, 40, 40, 240],
+  sin_datos: [29, 111, 163, 200]
+};
+
+export const CATEGORIAS = {
+  gastronomico: { nombre: "Gastronomico", en: "Food",       color: "#F4C430", icono: "🍽️" },
+  playa:        { nombre: "Playa",        en: "Beach",      color: "#1D6FA3", icono: "🏖️" },
+  natural:      { nombre: "Natural",      en: "Nature",     color: "#2A9D4B", icono: "🌿" },
+  cultural:     { nombre: "Cultural",     en: "Culture",    color: "#9B5DE5", icono: "🏛️" },
+  carnaval:     { nombre: "Carnaval",     en: "Carnival",   color: "#D62828", icono: "🎭" },
+  deportivo:    { nombre: "Deportivo",    en: "Sports",     color: "#00B4D8", icono: "⚽" },
+  artesanal:    { nombre: "Artesanal",    en: "Crafts",     color: "#E9D8A6", icono: "🧶" },
+  compras:      { nombre: "Compras",      en: "Shopping",   color: "#F77F00", icono: "🛍️" }
+};
+
+// Mapa — estilo claro (identidad ArenAI: fondo #FBF8F1)
+export const MAPA = {
+  barranquilla: { centro: [-74.7813, 10.9900], zoom: 12.5, pitch: 60, bearing: -20 },
+  puertoColombia: { centro: [-74.9580, 10.9920], zoom: 13.5, pitch: 55, bearing: -15 },
+  estiloPrimario: "https://tiles.openfreemap.org/styles/positron",
+  estiloRespaldo: "https://tiles.openfreemap.org/styles/liberty"
+};
+
+// Escenarios disponibles en el conmutador de la barra inferior
+export const ESCENARIOS = {
+  normal: { id: "normal", eventoId: null, etiqueta: "Dia normal" },
+  boca:   { id: "boca",   eventoId: "ev-boca", etiqueta: "Banderazo Boca" },
+  partido:{ id: "partido",eventoId: "ev-partido", etiqueta: "Partido Junior" }
+};
+
+export const FECHA_EVENTO_BOCA = "2026-11-26";
+
+// Categorias afines: si una categoria se satura, se ofrece la mas parecida
+export const AFINIDAD_CATEGORIA = {
+  playa:       ["playa", "natural"],
+  natural:     ["natural", "playa", "cultural"],
+  cultural:    ["cultural", "natural", "artesanal"],
+  gastronomico:["gastronomico", "compras", "carnaval"],
+  carnaval:    ["carnaval", "cultural", "gastronomico"],
+  deportivo:   ["deportivo", "cultural"],
+  artesanal:   ["artesanal", "cultural", "compras"],
+  compras:     ["compras", "gastronomico", "cultural"]
+};
+
+// Ritmos del planificador de itinerario
+export const RITMOS = { tranquilo: 2, normal: 3, intenso: 4 };
+
+export const ETIQUETA_SIMULADO = "datos simulados";
+export const ETIQUETA_SEGURIDAD = "aproximado · fuentes públicas";

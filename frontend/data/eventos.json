@@ -1,0 +1,53 @@
+[
+  {
+    "id": "ev-boca",
+    "nombre": "Banderazo Boca Juniors",
+    "tipo": "hinchada",
+    "fecha": "2026-11-26",
+    "hora_inicio": 16,
+    "hora_fin": 22,
+    "asistentes_estimados": 25000,
+    "sitios_impactados": [
+      {
+        "sitio_id": "gran-malecon",
+        "impacto": 1.0,
+        "boost": 0.5
+      },
+      {
+        "sitio_id": "ventana-de-campeones",
+        "impacto": 0.6,
+        "boost": 1.0
+      },
+      {
+        "sitio_id": "barrio-abajo",
+        "impacto": 0.3,
+        "boost": 1.0
+      }
+    ],
+    "fuente": "Caso real de referencia (El Heraldo, 21-nov-2026); cifras simuladas",
+    "simulado": true
+  },
+  {
+    "id": "ev-partido",
+    "nombre": "Partido Junior en el Metropolitano",
+    "tipo": "partido",
+    "fecha": "2026-11-29",
+    "hora_inicio": 17,
+    "hora_fin": 22,
+    "asistentes_estimados": 40000,
+    "sitios_impactados": [
+      {
+        "sitio_id": "estadio-metropolitano",
+        "impacto": 1.0,
+        "boost": 1.0
+      },
+      {
+        "sitio_id": "gran-malecon",
+        "impacto": 0.35,
+        "boost": 1.0
+      }
+    ],
+    "fuente": "simulado",
+    "simulado": true
+  }
+]
