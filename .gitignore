@@ -1,0 +1,27 @@
+# Entorno y secretos
+.env
+.env.local
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Bases de datos
+*.db
+*.sqlite3
+*.sqlite
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Datos y material de trabajo
+_viejo/
