@@ -1,7 +1,7 @@
 // ArenAI · panel.js — panel izquierdo (filtros y capas) y ficha del sitio
 import { CATEGORIAS, ETIQUETA_SEGURIDAD } from "./config.js";
 import { estado, on, emit, alternarCategoria, limpiarCategorias, alternarCapa } from "./state.js";
-import { getNegocios, getReciclaje, getSerie, getRuta } from "./api.js";
+import { getNegocios, getPrecios, getReciclaje, getSerie, getRuta } from "./api.js";
 import { t, tCategoria, getIdioma } from "./i18n.js";
 import { sitiosVisibles, enfocarSitio, refrescarCapas, getDatosCapas } from "./map.js";
 
@@ -128,7 +128,7 @@ export async function pintarFicha(id) {
       <div style="margin-top:10px">
         <div class="fila-dato"><span>${t("sitio.direccion")}</span><b>${sitio.direccion || "—"}</b></div>
         <div class="fila-dato"><span>${t("sitio.horario")}</span><b>${sitio.horario || "—"}</b></div>
-        <div class="fila-dato"><span>${t("sitio.tarifa")}</span><b>${sitio.tarifa || "—"}</b></div>
+        <div class="fila-dato"><span>${t("sitio.tarifa")}</span><b id="ficha-precios">${sitio.tarifa || "—"}</b></div>
         <div class="fila-dato"><span>${t("sitio.accesible")}</span><b>${sitio.accesible ? "✅ " + t("sitio.accesible") : "⛔ " + t("sitio.noAccesible")}</b></div>
         <div class="fila-dato"><span>${t("sitio.accesibleDetalle")}</span><b>${sitio.accesible_detalle || "—"}</b></div>
         <div class="fila-dato"><span>${t("sitio.fuente")}</span><b>${sitio.fuente || "—"}</b></div>
@@ -182,6 +182,25 @@ export async function pintarFicha(id) {
       ul.innerHTML = negocios.map(n => `<li><b>${n.nombre}</b><span class="sub">${n.rubro} · ${n.horario} · ${n.acepta_digital ? "Pagos digitales: si" : "Pagos digitales: no"}</span></li>`).join("");
     }
   } catch (e) { $("ficha-negocios").innerHTML = `<li>${t("sitio.negociosVacio")}</li>`; }
+
+  // precios simulados del equipo (mock_ocupacion_precios.json)
+  try {
+    const { precios } = await getPrecios(id);
+    const el = $("ficha-precios");
+    if (!el) return;
+    if (!precios) {
+      el.textContent = sitio.tarifa || "—";
+    } else {
+      const prom = precios.precio_promedio_cop || 0;
+      const rango = precios.rango || {};
+      const rangoTxt = rango.min === rango.max
+        ? ""
+        : ` · rango ${(rango.min || 0).toLocaleString("es-CO")}–${(rango.max || 0).toLocaleString("es-CO")} COP`;
+      el.innerHTML = `${prom ? prom.toLocaleString("es-CO") + " COP" : "Gratis"}${rangoTxt} ` +
+        `<span class="nota-sim">simulado</span>` +
+        (precios.nota ? `<div style="font-size:10px;color:var(--muted-2);margin-top:2px">${precios.nota}</div>` : "");
+    }
+  } catch (e) { /* se queda la tarifa del sitio */ }
 
   // punto de reciclaje mas cercano
   try {

@@ -1,7 +1,7 @@
 """ArenAI · router de prediccion (y serie)."""
 import time
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from ..db import get_db
@@ -11,7 +11,7 @@ from ..services import predictor
 
 router = APIRouter(prefix="/api", tags=["prediccion"])
 
-ESCENARIOS_VALIDOS = {"base", "normal", "boca", "partido"}
+ESCENARIOS_VALIDOS = {"base", "normal", "boca", "partido", "mundial"}
 
 
 def _eventos_json(db: Session) -> list[dict]:
@@ -58,12 +58,17 @@ def _eventos_json(db: Session) -> list[dict]:
 
 
 def _sitios_plano(db: Session) -> list[dict]:
-    """Sitios en dicts planos. Cacheado: los sitios casi no cambian."""
+    """Sitios en dicts planos. Cacheado: los sitios casi no cambian.
+
+    Los ids son los canonicos del catalogo final del equipo (p.ej.
+    `gran-malecon-del-rio`, no `gran-malecon`).
+    """
     ahora = time.time()
     cache = getattr(_sitios_plano, "_cache", None)
     if cache and ahora - cache[0] < 60:
         return cache[1]
     filas = db.execute(select(Sitio)).scalars().all()
+
     salida = [
         {
             "id": s.id,
@@ -75,6 +80,7 @@ def _sitios_plano(db: Session) -> list[dict]:
         }
         for s in filas
     ]
+
     _sitios_plano._cache = (ahora, salida)  # type: ignore[attr-defined]
     return salida
 

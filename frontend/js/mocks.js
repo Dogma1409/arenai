@@ -20,6 +20,7 @@ export const getZonasRaw = () => cargarJSON("./data/zonas_seguridad.json");
 export const getTransporteRaw = () => cargarJSON("./data/transporte.json");
 export const getNegociosRaw = () => cargarJSON("./data/negocios.json");
 export const getReciclajeRaw = () => cargarJSON("./data/reciclaje.json");
+export const getOcupacionPreciosRaw = () => cargarJSON("./data/mock_ocupacion_precios.json");
 
 // ---------- curvas base por categoria (24 valores) ----------
 const CURVAS = {
@@ -63,24 +64,41 @@ async function prediccionBase({ hora, fecha, escenario }) {
   const eventosActivos = esc.eventoId
     ? eventos.filter(e => e.id === esc.eventoId && e.fecha === fecha)
     : [];
-  const fDia = factorDia(fecha);
+
+  // El mock del equipo (mock_ocupacion_precios.json) trae la ocupacion real
+  // por hora y escenario, ya en PORCENTAJE (9.5 = 9,5 %). El front trabaja con
+  // razon, asi que se divide entre 100.
+  const mockOcup = await getMockOcupacion(escenario, hora);
 
   const salida = sitios.map(s => {
-    const curva = CURVAS[s.categoria] || CURVAS.cultural;
-    let ocup = (curva[hora] || 0) * factorSitio(s.id) * fDia;
-    let impacto = 0;
-    for (const ev of eventosActivos) {
-      if (hora < ev.hora_inicio || hora > ev.hora_fin) continue;
-      for (const imp of ev.sitios_impactados) {
-        if (imp.sitio_id !== s.id) continue;
-        // el pico del evento es a las 18:00, con cola hacia el final
-        const dist = Math.abs(hora - 18);
-        const peso = dist === 0 ? 1 : dist === 1 ? 0.86 : dist === 2 ? 0.62 : dist === 3 ? 0.4 : 0.22;
-        const aporte = (imp.impacto || 0) * (imp.boost !== undefined ? imp.boost : 0.9) * peso;
-        ocup += aporte;
-        impacto = Math.max(impacto, aporte);
+    let ocup_pct = null;
+
+    const delMock = mockOcup.get(s.id);
+    if (delMock) {
+      ocup_pct = delMock.ocupacion_pct;
+    } else {
+      // fallback: la curva base por categoria (razon)
+      const curva = CURVAS[s.categoria] || CURVAS.cultural;
+      const fDia = factorDia(fecha);
+      let ocup = (curva[hora] || 0) * factorSitio(s.id) * fDia;
+      let impacto = 0;
+      for (const ev of eventosActivos) {
+        if (hora < ev.hora_inicio || hora > ev.hora_fin) continue;
+        for (const imp of ev.sitios_impactados) {
+          if (imp.sitio_id !== s.id) continue;
+          // el pico del evento es a las 18:00, con cola hacia el final
+          const dist = Math.abs(hora - 18);
+          const peso = dist === 0 ? 1 : dist === 1 ? 0.86 : dist === 2 ? 0.62 : dist === 3 ? 0.4 : 0.22;
+          const aporte = (imp.impacto || 0) * (imp.boost !== undefined ? imp.boost : 0.9) * peso;
+          ocup += aporte;
+          impacto = Math.max(impacto, aporte);
+        }
       }
+      ocup_pct = ocup * 100;
     }
+
+    // de porcentaje a razon: el resto del front trabaja con 0..1
+    const ocup = ocup_pct / 100;
     const visitantes = Math.round(ocup * s.capacidad);
     const ocupacion_pct = Math.round(ocup * 1000) / 1000;
     return {
@@ -89,12 +107,27 @@ async function prediccionBase({ hora, fecha, escenario }) {
       capacidad: s.capacidad,
       ocupacion_pct,
       estado: estadoDe(ocupacion_pct),
-      confianza: 0.62,
-      impacto_evento: Math.round(impacto * 1000) / 1000
+      confianza: 0.62
     };
   });
 
   return { hora, fecha, escenario, simulado: true, sitios: salida };
+}
+
+/** Ocupacion por sitio y hora desde el mock del equipo (ya en porcentaje). */
+async function getMockOcupacion(escenario, hora) {
+  const datos = await getOcupacionPreciosRaw();
+  const fechas = datos.fechas || {};
+  const clave = fechas[escenario] ? escenario : (Object.keys(fechas)[0] || "boca");
+  const mapa = new Map();
+  for (const s of datos.sitios || []) {
+    const esc = s.escenarios && s.escenarios[clave];
+    if (!esc) continue;
+    const punto = (esc.ocupacion_horaria || []).find(p => p.hora === hora);
+    if (!punto) continue;
+    mapa.set(s.sitio_id, { ocupacion_pct: punto.ocupacion_pct, semaforo: punto.semaforo });
+  }
+  return mapa;
 }
 
 // ---------- alertas ----------
@@ -534,6 +567,14 @@ export const mocks = {
   getNegocios: async (sitioId) => {
     const todos = await getNegociosRaw();
     return { negocios: todos.filter(n => n.sitio_id === sitioId) };
+  },
+  getPrecios: async (sitioId) => {
+    const datos = await getOcupacionPreciosRaw();
+    const s = (datos.sitios || []).find(x => x.sitio_id === sitioId);
+    return {
+      precios: s ? s.precios : null,
+      simulado: true
+    };
   },
   getReciclaje: async () => ({ puntos: await getReciclajeRaw() }),
   transcribir: transcribirBase,

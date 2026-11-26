@@ -182,6 +182,12 @@ export async function getNegocios(sitioId) {
   return conBackend("getNegocios", `/sitios/${encodeURIComponent(sitioId)}/negocios`);
 }
 
+/** getPrecios(sitioId) -> {precios:{precio_promedio_cop, rango, unidad, nota}} */
+export async function getPrecios(sitioId) {
+  if (esMock("getPrecios")) return mocks.getPrecios(sitioId);
+  return conBackend("getPrecios", `/sitios/${encodeURIComponent(sitioId)}/precios`);
+}
+
 /** getReciclaje() -> {puntos:[PuntoReciclaje]} */
 export async function getReciclaje() {
   if (esMock("getReciclaje")) return mocks.getReciclaje();

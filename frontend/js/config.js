@@ -49,6 +49,7 @@ export const CATEGORIAS = {
   gastronomico: { nombre: "Gastronomico", en: "Food",       color: "#F4C430", icono: "🍽️" },
   playa:        { nombre: "Playa",        en: "Beach",      color: "#1D6FA3", icono: "🏖️" },
   natural:      { nombre: "Natural",      en: "Nature",     color: "#2A9D4B", icono: "🌿" },
+  parque:       { nombre: "Parque",       en: "Park",       color: "#6BBF59", icono: "🌳" },
   cultural:     { nombre: "Cultural",     en: "Culture",    color: "#9B5DE5", icono: "🏛️" },
   carnaval:     { nombre: "Carnaval",     en: "Carnival",   color: "#D62828", icono: "🎭" },
   deportivo:    { nombre: "Deportivo",    en: "Sports",     color: "#00B4D8", icono: "⚽" },
@@ -68,7 +69,8 @@ export const MAPA = {
 export const ESCENARIOS = {
   normal: { id: "normal", eventoId: null, etiqueta: "Dia normal" },
   boca:   { id: "boca",   eventoId: "ev-boca", etiqueta: "Banderazo Boca" },
-  partido:{ id: "partido",eventoId: "ev-partido", etiqueta: "Partido Junior" }
+  partido:{ id: "partido",eventoId: "ev-partido", etiqueta: "Partido Junior" },
+  mundial:{ id: "mundial",eventoId: null, etiqueta: "Mundial 2026" }
 };
 
 export const FECHA_EVENTO_BOCA = "2026-11-26";

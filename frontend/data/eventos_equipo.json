@@ -1,0 +1,115 @@
+{
+  "_nota": "Eventos del equipo; los del escenario mundial son simulados (Colombia vs Japon, 5-dic-2026).",
+  "eventos": [
+    {
+      "fecha": "2026-11-26",
+      "hora": "04:00 p.m.",
+      "nombre": "7° Festival del Perro Caliente",
+      "lugar": "Plaza de la Paz",
+      "impacto": "Alto flujo peatonal y cierres parciales en Cl. 53",
+      "alerta": "Evitar vehículo particular en Cl. 53; usar estación Transmetro Catedral.",
+      "escenario": null,
+      "simulado": true
+    },
+    {
+      "fecha": "2026-12-07",
+      "hora": "07:00 p.m.",
+      "nombre": "Noche de Velitas en el Gran Malecón",
+      "lugar": "Gran Malecón del Río",
+      "impacto": "Aforo masivo (+20.000 personas), congestión en Av. del Río",
+      "alerta": "Llegar temprano o usar ruta alimentadora A8-1 desde Joe Arroyo.",
+      "escenario": null,
+      "simulado": true
+    },
+    {
+      "fecha": "2026-12-20",
+      "hora": "09:00 a.m.",
+      "nombre": "¡La Navidad se vive mejor en el Zoo!",
+      "lugar": "Zoológico de Barranquilla",
+      "impacto": "Aforo familiar moderado-alto en Cl. 77",
+      "alerta": "Parqueadero limitado en el Zoo; recomendar taxi o plataformas.",
+      "escenario": null,
+      "simulado": true
+    },
+    {
+      "fecha": "2027-02-06",
+      "hora": "01:00 p.m.",
+      "nombre": "Batalla de Flores - Carnaval de Barranquilla",
+      "lugar": "Cumbiódromo de la Vía 40",
+      "impacto": "Cierre total de la Vía 40; desvío masivo de rutas",
+      "alerta": "Vía 40 cerrada por desfile de Carnaval. Usar rutas alternas por Cra. 46 o Cra. 54.",
+      "escenario": null,
+      "simulado": true
+    },
+    {
+      "fecha": "2026-12-05",
+      "hora": "11:00 a.m.",
+      "nombre": "Banderazo previo de la Selección Colombia (SIMULADO)",
+      "lugar": "Plaza de la Paz",
+      "impacto": "Aprox. 8.000 personas; cierre parcial Cl. 53 entre Cra. 44 y 46",
+      "alerta": "Evitar Cl. 53; usar estación Transmetro Catedral o Portal del Prado.",
+      "escenario": "mundial",
+      "simulado": true
+    },
+    {
+      "fecha": "2026-12-05",
+      "hora": "12:00 p.m.",
+      "nombre": "Caravana de hinchas al estadio (SIMULADO)",
+      "lugar": "Av. Murillo (Cl. 45) hacia Estadio Metropolitano",
+      "impacto": "Aprox. 5.000 personas en vehículos y a pie; congestión alta en Murillo",
+      "alerta": "Murillo con tráfico lento; salir antes o tomar Transmetro troncal Murillo.",
+      "escenario": "mundial",
+      "simulado": true
+    },
+    {
+      "fecha": "2026-12-05",
+      "hora": "01:00 p.m.",
+      "nombre": "Fan Fest Mundial con pantalla gigante (SIMULADO)",
+      "lugar": "Gran Malecón del Río",
+      "impacto": "Aprox. 20.000 personas; congestión Av. del Río y Cl. 72",
+      "alerta": "Llegar temprano; ruta alimentadora A8-1 desde Joe Arroyo; parqueadero Puerta de Oro.",
+      "escenario": "mundial",
+      "simulado": true
+    },
+    {
+      "fecha": "2026-12-05",
+      "hora": "03:00 p.m.",
+      "nombre": "Partido inaugural del Mundial: Colombia vs. Japón (SIMULADO)",
+      "lugar": "Estadio Metropolitano Roberto Meléndez",
+      "impacto": "Aprox. 46.000 espectadores; cierre Av. Circunvalar y vías de acceso al estadio",
+      "alerta": "Operación especial Transmetro en Joaquín Barrios Polo; no llevar vehículo particular.",
+      "escenario": "mundial",
+      "simulado": true
+    },
+    {
+      "fecha": "2026-12-05",
+      "hora": "06:00 p.m.",
+      "nombre": "Celebración después del partido (SIMULADO)",
+      "lugar": "Vía 40 y Cra. 54",
+      "impacto": "Aprox. 15.000 personas; cierres intermitentes Vía 40",
+      "alerta": "Evitar Vía 40; usar Cra. 46 o Cra. 54 como alternas; reforzar Policía y Tránsito.",
+      "escenario": "mundial",
+      "simulado": true
+    },
+    {
+      "fecha": "2026-12-05",
+      "hora": "08:00 a.m.",
+      "nombre": "Concentración Selección Colombia: salida del hotel y caravana oficial (SIMULADO)",
+      "lugar": "Hotel de concentración (zona Norte, Cra. 51B) hacia Estadio Metropolitano",
+      "impacto": "Aprox. 3.000 hinchas en la salida; cierre temporal de la Cra. 51B y escolta en Av. Circunvalar",
+      "alerta": "Evitar Cra. 51B y Circunvalar en el paso de la caravana; seguir el desvío de Tránsito.",
+      "escenario": "mundial",
+      "simulado": true
+    },
+    {
+      "fecha": "2026-12-05",
+      "hora": "09:00 a.m.",
+      "nombre": "Concentración Selección Japón y punto de encuentro de hinchas japoneses (SIMULADO)",
+      "lugar": "Hotel de concentración (zona Norte, Riomar) y Plaza de la Aduana",
+      "impacto": "Aprox. 1.500 hinchas visitantes; atención multilingüe y guías turísticos",
+      "alerta": "Activar el agente de voz en japonés/inglés; ruta segura sugerida hacia el estadio.",
+      "escenario": "mundial",
+      "simulado": true
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 """ArenAI · router de sitios."""
 import time
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from ..db import get_db
@@ -58,7 +58,10 @@ _SITIOS_CACHE: tuple[float, dict] | None = None
 
 
 def _sitios_cacheados(db: Session) -> dict:
-    """Sitios y accesibilidad, cacheados 60 s."""
+    """Sitios y accesibilidad, cacheados 60 s.
+
+    Los ids son los canonicos del catalogo final del equipo.
+    """
     global _SITIOS_CACHE
     ahora = time.time()
     if _SITIOS_CACHE and ahora - _SITIOS_CACHE[0] < 60:
