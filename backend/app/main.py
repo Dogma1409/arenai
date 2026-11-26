@@ -12,7 +12,7 @@ from fastapi.responses import JSONResponse
 
 from .config import CORS_ORIGINS, VERSION_MODELO
 from .db import Base, engine, motor_descripcion
-from .routers import alcaldia, escenarios, eventos, prediccion, sitios
+from .routers import alcaldia, escenarios, eventos, nl, prediccion, sitios
 from .services import predictor
 
 app = FastAPI(
@@ -38,6 +38,7 @@ app.include_router(prediccion.router)
 app.include_router(eventos.router)
 app.include_router(escenarios.router)
 app.include_router(alcaldia.router)
+app.include_router(nl.router)
 
 
 @app.exception_handler(RequestValidationError)

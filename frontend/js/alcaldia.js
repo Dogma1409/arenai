@@ -105,7 +105,9 @@ export async function pintarAlertas() {
     return;
   }
   cont.innerHTML = alertas.map(a => {
-    const atendida = estado.alertasAtendidas.has(a.id);
+    // una alerta esta atendida si el backend la marco (estado persistido en la
+    // base) o si el operador la marco en esta sesion
+    const atendida = a.estado === "atendida" || estado.alertasAtendidas.has(a.id);
     return `
     <div class="alerta ${a.nivel} ${atendida ? "atendida" : ""}" data-id="${a.id}">
       <div class="cab">
@@ -166,9 +168,13 @@ export async function preguntar() {
       ? `<table class="tabla-simple"><thead><tr>${Object.keys(r.filas[0]).map(k => `<th>${k}</th>`).join("")}</tr></thead>
          <tbody>${r.filas.map(f => `<tr>${Object.values(f).map(v => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`
       : "";
+    const esLlm = r.fuente === "llm";
+    const etiquetaFuente = esLlm
+      ? `${t("alc.fuenteReglas").replace(/\s*\(simulado\)\s*$/i, "")} · ${r.proveedor || "llm"}`
+      : t("alc.fuenteReglas");
     $("nl-resultado").innerHTML = `
       <div class="nl-resp">
-        <div class="cab"><span class="nota-sim">${t("alc.fuenteReglas")}</span></div>
+        <div class="cab"><span class="nota-sim">${etiquetaFuente}</span></div>
         <div>${r.respuesta}</div>
         ${filas}
       </div>`;
@@ -185,7 +191,7 @@ export function exportarCSV() {
   const filas = estado.alertas.map(a => [
     a.id, a.nivel, `"${a.sitio_nombre}"`, `${a.hora}:00`,
     `"${a.accion}"`, `"${a.entidad}"`,
-    estado.alertasAtendidas.has(a.id) ? "atendida" : "nueva"
+    (a.estado === "atendida" || estado.alertasAtendidas.has(a.id)) ? "atendida" : "nueva"
   ]);
   const k = estado.kpis;
   const resumen = k ? [

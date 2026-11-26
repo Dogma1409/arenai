@@ -207,6 +207,56 @@ class Prediccion(Base):
     created_at: Mapped[DateTime] = mapped_column(DateTime, server_default=func.now())
 
 
+class Alerta(Base):
+    """Alerta del motor de la Fase 3.
+
+    El schema de `alertas` ya existe en la base (creado por el seed del kit
+    oficial): `id` es bigint y `regla_id` es integer. El motor de alertas
+    (services/alertas.py) genera ids logicos y los persiste en una tabla
+    propia para no depender de esas columnas.
+    """
+
+    __tablename__ = "alertas"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    sitio_id: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    regla_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    entidad_id: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    ts_objetivo: Mapped[DateTime | None] = mapped_column(DateTime, nullable=True)
+    escenario: Mapped[str] = mapped_column(String(30), default="base")
+    nivel: Mapped[str] = mapped_column(String(10), nullable=False, default="amarillo")
+    ocupacion_pct: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
+    mensaje: Mapped[str | None] = mapped_column(Text, nullable=True)
+    accion: Mapped[str | None] = mapped_column(Text, nullable=True)
+    estado: Mapped[str] = mapped_column(String(20), nullable=False, default="nueva")
+    atendida_por: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    created_at: Mapped[DateTime] = mapped_column(DateTime, server_default=func.now())
+    updated_at: Mapped[DateTime | None] = mapped_column(DateTime, nullable=True)
+
+
+class AlertaEstado(Base):
+    """Estado de atencion de las alertas del motor, con clave logica.
+
+    La tabla `alertas` del kit oficial tiene `id` bigint, asi que el estado
+    "atendida" se guarda aparte, indexado por el id logico que produce el
+    motor (`al-<sitio>-<n>-<hora>`).
+    """
+
+    __tablename__ = "alerta_estado"
+
+    id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    fecha: Mapped[str] = mapped_column(String(10), nullable=False, default="2026-11-26")
+    hora: Mapped[int] = mapped_column(Integer, nullable=False, default=18)
+    escenario: Mapped[str] = mapped_column(String(30), nullable=False, default="base")
+    sitio_id: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    nivel: Mapped[str] = mapped_column(String(10), nullable=False, default="amarillo")
+    ocupacion_pct: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
+    estado: Mapped[str] = mapped_column(String(20), nullable=False, default="nueva")
+    atendida_por: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    updated_at: Mapped[DateTime | None] = mapped_column(DateTime, nullable=True)
+    created_at: Mapped[DateTime] = mapped_column(DateTime, server_default=func.now())
+
+
 class CierreVia(Base):
     """Cierre de vias por evento (anexo de David)."""
 

@@ -18,7 +18,9 @@ export const MOCK_OVERRIDES = {
   getCierres: false,
   getMetricasModelo: false,
   getKpis: false,
-  getAlertas: false
+  getAlertas: false,
+  atenderAlerta: false,
+  preguntarNL: false
 };
 
 // Semaforo de ocupacion (umbrales del kit de identidad)

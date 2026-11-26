@@ -71,6 +71,24 @@ const qs = (obj) => new URLSearchParams(
   Object.entries(obj).filter(([, v]) => v !== undefined && v !== null && v !== "")
 ).toString();
 
+// Contexto actual de la app (fecha, hora y escenario) para las peticiones
+// que dependen del momento que se esta mirando.
+function estadoFecha() {
+  const el = document.getElementById("sel-fecha");
+  return (el && el.value) || "2026-11-26";
+}
+function estadoHora() {
+  const el = document.getElementById("slider-hora");
+  return el ? Number(el.value) : 18;
+}
+function estadoEscenario() {
+  const el = document.getElementById("escenario-txt") || document.getElementById("btn-escenario");
+  const txt = (el && el.textContent || "").toLowerCase();
+  if (txt.includes("boca")) return "boca";
+  if (txt.includes("partido")) return "partido";
+  return "normal";
+}
+
 /** getSitios({categorias, accesible}) -> {sitios:[Sitio]} */
 export async function getSitios(filtros = {}) {
   if (esMock("getSitios")) return mocks.getSitios(filtros);
@@ -111,7 +129,9 @@ export async function getAlertas(params = {}) {
 /** atenderAlerta(id) -> {id, estado:"atendida"} */
 export async function atenderAlerta(id) {
   if (esMock("atenderAlerta")) return mocks.atenderAlerta(id);
-  return conBackend("atenderAlerta", `/alertas/${encodeURIComponent(id)}`, { method: "PATCH" });
+  return conBackend("atenderAlerta", `/alertas/${encodeURIComponent(id)}?${qs({
+    fecha: estadoFecha(), hora: estadoHora(), escenario: estadoEscenario()
+  })}`, { method: "PATCH", __args: [id] });
 }
 
 /** preguntarNL(texto) -> {pregunta,respuesta,sql,filas,fuente} */
@@ -120,7 +140,13 @@ export async function preguntarNL(texto) {
   return conBackend("preguntarNL", "/nl", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ texto })
+    body: JSON.stringify({
+      pregunta: texto,
+      fecha: estadoFecha(),
+      hora: estadoHora(),
+      escenario: estadoEscenario()
+    }),
+    __args: [texto]
   });
 }
 
