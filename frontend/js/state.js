@@ -17,6 +17,7 @@ export const estado = {
 
   // filtros
   categorias: new Set(),        // vacio = todas
+  filtroEventos: false,         // chip Eventos: solo sitios con evento activo
   soloAccesibles: false,
   sitioSeleccionado: null,
   sitioHover: null,
@@ -27,8 +28,15 @@ export const estado = {
     reciclaje: false,
     transmetro: false,
     parqueaderos: false,
-    seguridad: false
+    seguridad: false,
+    eventos: true,        // encendida por defecto (anexo de David)
+    cierres: true         // encendida por defecto (anexo de David)
   },
+
+  // eventos (Fase 2)
+  eventos: [],
+  cierres: { type: "FeatureCollection", features: [] },
+  metricasModelo: null,
 
   // datos cacheados
   sitios: [],

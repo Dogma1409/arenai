@@ -3,6 +3,8 @@
 *.env
 !.env.example
 .env.local
+.env.bak
+*.bak
 *.pem
 
 # Python
@@ -27,3 +29,7 @@ Thumbs.db
 
 # Datos y material de trabajo
 _viejo/
+
+# Artefactos regenerables del modelo (se entrena con app/ml/entrenar.py)
+backend/app/ml/ocupacion_sintetica.csv
+backend/app/ml/encoders.joblib

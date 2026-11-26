@@ -5,6 +5,7 @@ import { getPrediccion, getKpis, getAlertas } from "./api.js";
 import { t } from "./i18n.js";
 import { aplicarPrediccion, setAlternativas, refrescarCapas, irAVista, enfocarSitio } from "./map.js";
 import { pintarListaSitios, actualizarSerie } from "./panel.js";
+import { recargarCierres } from "./eventos.js";
 
 const $ = (id) => document.getElementById(id);
 let temporizador = null;
@@ -105,6 +106,7 @@ export function conectarPrediccion() {
     estado.hora = Number(e.target.value);
     pintarBarra();
     recargarPrediccion();
+    recargarCierres();
   });
 
   $("btn-play").addEventListener("click", () => {
@@ -148,6 +150,7 @@ export function conectarPrediccion() {
     }
     pintarBarra();
     recargarPrediccion();
+    recargarCierres();
   });
 
   $("banner-cerrar").addEventListener("click", () => {

@@ -1,0 +1,75 @@
+{
+  "mae": 140.04,
+  "mape": 17.34,
+  "accuracy_semaforo": 94.62,
+  "filas_train": 208416,
+  "filas_test": 19344,
+  "corte_test": "2026-10-31",
+  "modelo": "xgb-v1",
+  "features": [
+    "hora",
+    "dia_semana",
+    "mes",
+    "es_finde",
+    "es_festivo",
+    "cat_playa",
+    "cat_natural",
+    "cat_cultural",
+    "cat_gastronomico",
+    "cat_carnaval",
+    "cat_deportivo",
+    "cat_artesanal",
+    "cat_compras",
+    "capacidad",
+    "sitio_idx",
+    "hay_evento",
+    "asistentes_evento",
+    "impacto_evento",
+    "lluvia",
+    "lag_24h",
+    "lag_168h"
+  ],
+  "importancias": [
+    {
+      "feature": "lag_24h",
+      "importancia": 0.5814
+    },
+    {
+      "feature": "cat_deportivo",
+      "importancia": 0.23318
+    },
+    {
+      "feature": "lag_168h",
+      "importancia": 0.11491
+    },
+    {
+      "feature": "dia_semana",
+      "importancia": 0.01806
+    },
+    {
+      "feature": "hora",
+      "importancia": 0.01165
+    },
+    {
+      "feature": "es_festivo",
+      "importancia": 0.00898
+    },
+    {
+      "feature": "capacidad",
+      "importancia": 0.00789
+    },
+    {
+      "feature": "cat_compras",
+      "importancia": 0.00759
+    },
+    {
+      "feature": "mes",
+      "importancia": 0.00653
+    },
+    {
+      "feature": "cat_natural",
+      "importancia": 0.00636
+    }
+  ],
+  "nota": "Historico SINTETICO: el modelo aprende la forma del dato, no la realidad. Al reemplazar el historico con conteos reales hay que reentrenar."
+}

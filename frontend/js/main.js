@@ -4,13 +4,66 @@ import { getSitios } from "./api.js";
 import { onOffline } from "./api.js";
 import { t, setIdioma, getIdioma } from "./i18n.js";
 import { iniciarMapa, cargarDatosMapa, refrescarCapas, irAVista, enfocarSitio, setAlternativas } from "./map.js";
-import { pintarChipsCategorias, pintarListaSitios, pintarFicha } from "./panel.js";
+import { pintarChipsCategorias, pintarListaSitios, pintarFicha, pintarChipEventos } from "./panel.js";
 import { conectarPrediccion, pintarBarra, pintarResumen, recargarPrediccion, actualizarBanner } from "./prediccion.js";
 import { pintarKpis, pintarGraficas, pintarAlertas, pintarSugerencias, preguntar, exportarCSV } from "./alcaldia.js";
 import { pintarCategoriasItinerario, pintarHorasInicio, generarItinerario, enviarChat, pintarChat, detectarIdioma } from "./agente.js";
 import { iniciarVoz, leer } from "./voz.js";
+import { cargarEventosYCierres, recargarCierres, getEventosCargados, detalleEvento, detalleCierre } from "./eventos.js";
+import { getMetricasModelo } from "./api.js";
 
 const $ = (id) => document.getElementById(id);
+
+// ---------- badge del modelo ----------
+async function pintarBadgeModelo() {
+  const el = document.getElementById("badge-modelo");
+  if (!el) return;
+  try {
+    const m = await getMetricasModelo();
+    estado.metricasModelo = m;
+    const acc = m.accuracy_semaforo;
+    el.textContent = acc
+      ? `Modelo XGBoost · precision semaforo ${acc} % (datos sinteticos)`
+      : "Modelo no disponible · datos simulados";
+  } catch (e) {
+    el.textContent = "Modelo no disponible · datos simulados";
+  }
+}
+
+// ---------- proximos eventos en la Alcaldia ----------
+function pintarProximosEventos() {
+  const cont = document.getElementById("alc-proximos-eventos");
+  if (!cont) return;
+  const eventos = [...getEventosCargados()]
+    .filter(e => e && e.fecha)
+    .sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
+  if (!eventos.length) {
+    cont.innerHTML = `<p style="font-size:11px;color:var(--muted-2)">Sin eventos programados</p>`;
+    return;
+  }
+  cont.innerHTML = eventos.slice(0, 8).map(e => {
+    const col = e.impacto === "rojo" ? "var(--rojo)" : e.impacto === "amarillo" ? "var(--amarillo)" : "var(--verde)";
+    const hIni = String(e.hora_inicio ?? 0).padStart(2, "0");
+    const hFin = String(e.hora_fin ?? 24).padStart(2, "0");
+    return `<div class="item-sitio" data-evento="${e.id}" style="cursor:pointer">
+      <div class="nm"><span class="punto" style="background:${col}"></span><span>🎪 ${e.nombre}</span></div>
+      <div class="pct" style="color:${col}">${e.impacto || "verde"}</div>
+      <div class="meta">${e.fecha} · ${hIni}:00-${hFin}:00 · ${Number(e.asistentes_estimados || 0).toLocaleString("es-CO")} asistentes</div>
+    </div>`;
+  }).join("");
+  cont.querySelectorAll("[data-evento]").forEach(el => {
+    el.addEventListener("click", () => {
+      const ev = getEventosCargados().find(x => x.id === el.dataset.evento);
+      if (!ev) return;
+      cambiarVista("mapa");
+      // vuela al sitio del evento y fija la fecha y la hora del inicio
+      estado.fecha = ev.fecha;
+      estado.hora = ev.hora_inicio ?? 18;
+      document.getElementById("sel-fecha").value = ev.fecha;
+      emit("evento-volando", ev);
+    });
+  });
+}
 
 // ---------- toast ----------
 let toastTimer;
@@ -69,6 +122,9 @@ function aplicarIdioma() {
   $("lbl-capa-transmetro").textContent = t("filtros.capa.transmetro");
   $("lbl-capa-parqueaderos").textContent = t("filtros.capa.parqueaderos");
   $("lbl-capa-seguridad").textContent = t("filtros.capa.seguridad");
+  $("lbl-capa-eventos").textContent = t("filtros.capa.eventos");
+  $("lbl-capa-cierres").textContent = t("filtros.capa.cierres");
+  $("alc-proximos-titulo").textContent = t("alc.proximosTitulo");
   $("lbl-sitios-visibles").textContent = t("filtros.sitios");
   $("lbl-leyenda").textContent = t("leyenda.titulo");
   $("leyenda-verde").textContent = t("leyenda.verde");
@@ -251,6 +307,33 @@ function conectarEventos() {
     if (e.key === "Escape") { cerrarCajones(); document.getElementById("ficha-vacio").style.display = ""; }
   });
 
+  // capa de eventos: al cambiar fecha u hora se recalculan los cierres
+  on("eventos-cargados", () => {
+    pintarProximosEventos();
+  });
+
+  // ver un evento en el mapa
+  on("evento-volando", (ev) => {
+    if (ev.sitio_id) {
+      import("./map.js").then(m => m.enfocarSitio(ev.sitio_id));
+    }
+    import("./prediccion.js").then(m => m.pintarBarra()).then(() => recargarPrediccion());
+  });
+
+  // popup de evento / cierre en el mapa
+  on("evento-click", (ev) => {
+    const m = window.__mapa;
+    if (!m) return;
+    new window.maplibregl.Popup({ offset: 12 })
+      .setLngLat([ev.lng, ev.lat]).setHTML(detalleEvento(ev)).addTo(m);
+  });
+  on("cierre-click", (props) => {
+    const m = window.__mapa;
+    if (!m || !props.coordenadas) return;
+    new window.maplibregl.Popup({ offset: 12 })
+      .setLngLat(props.coordenadas).setHTML(detalleCierre(props)).addTo(m);
+  });
+
   // aviso offline
   onOffline(() => {
     const el = $("aviso-offline");
@@ -293,6 +376,9 @@ async function arrancar() {
   aplicarIdioma();
   aplicarAccesible();
   pintarBarra();
+  pintarChipEventos();
+  await cargarEventosYCierres();
+  pintarBadgeModelo();
 
   // 4. primera prediccion
   await recargarPrediccion();

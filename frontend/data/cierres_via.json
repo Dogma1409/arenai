@@ -1,0 +1,166 @@
+{
+  "type": "FeatureCollection",
+  "nota": "Cierres de vias aproximados para los eventos del calendario. Los trazos son aproximados sobre vias reales de Barranquilla y no constituyen un cierre oficial. Todos llevan aproximado=true.",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-74.7885, 11.0055], [-74.7832, 11.0032], [-74.7785, 11.0010], [-74.7742, 10.9998]
+        ]
+      },
+      "properties": {
+        "id": "cv-boca-calle72",
+        "evento_id": "ev-boca",
+        "nombre_via": "Calle 72 (Malecón) entre carrera 38 y carrera 42",
+        "inicio": "2026-11-26T17:00:00",
+        "fin": "2026-11-26T23:00:00",
+        "tipo": "total",
+        "desvio_sugerido": "Desvio por la carrera 42 hacia la calle 39; Transmetro con la parada Joe Arroyo",
+        "fuente": "Trazado aproximado sobre la Via 40 (simulado)",
+        "aproximado": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-74.7830, 11.0030], [-74.7822, 10.9985], [-74.7818, 10.9930], [-74.7815, 10.9880]
+        ]
+      },
+      "properties": {
+        "id": "cv-boca-carrera42",
+        "evento_id": "ev-boca",
+        "nombre_via": "Carrera 42 entre la calle 72 y la calle 53",
+        "inicio": "2026-11-26T17:30:00",
+        "fin": "2026-11-26T22:30:00",
+        "tipo": "parcial",
+        "desvio_sugerido": "Contraflujo en un solo sentido; salida por la carrera 38",
+        "fuente": "Trazado aproximado sobre la carrera 42 (simulado)",
+        "aproximado": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-74.7780, 11.0068], [-74.7745, 11.0092], [-74.7690, 11.0128], [-74.7648, 11.0160]
+        ]
+      },
+      "properties": {
+        "id": "cv-boca-via40",
+        "evento_id": "ev-boca",
+        "nombre_via": "Via 40 (ribera del Malecon) hacia el norte",
+        "inicio": "2026-11-26T18:00:00",
+        "fin": "2026-11-26T22:00:00",
+        "tipo": "parcial",
+        "desvio_sugerido": "Un solo carril hacia el sur por la hora de mayor afluencia",
+        "fuente": "Trazado aproximado sobre la Via 40 (simulado)",
+        "aproximado": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-74.8010, 10.9275], [-74.7985, 10.9310], [-74.7962, 10.9352], [-74.7938, 10.9395]
+        ]
+      },
+      "properties": {
+        "id": "cv-partido-metropolitano",
+        "evento_id": "ev-partido",
+        "nombre_via": "Via Estadio (accesos al Metropolitano)",
+        "inicio": "2026-11-29T16:00:00",
+        "fin": "2026-11-29T22:30:00",
+        "tipo": "parcial",
+        "desvio_sugerido": "Cierre de los accesos a la Ciudadela; parqueadero en la explanada del estadio",
+        "fuente": "Trazado aproximado (simulado)",
+        "aproximado": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-74.7880, 10.9885], [-74.7845, 10.9912], [-74.7805, 10.9938], [-74.7770, 10.9962]
+        ]
+      },
+      "properties": {
+        "id": "cv-guacherna-carrera44",
+        "evento_id": "ev-guacherna",
+        "nombre_via": "Carrera 44 (Paseo Bolivar) por el recorrido de la Guacherna",
+        "inicio": "2026-12-31T18:00:00",
+        "fin": "2027-01-01T04:00:00",
+        "tipo": "total",
+        "desvio_sugerido": "Recorrido alterno por la carrera 39; cierre del acceso a la plaza de la Paz",
+        "fuente": "Trazado aproximado (simulado)",
+        "aproximado": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-74.7842, 10.9935], [-74.7828, 10.9955], [-74.7812, 10.9972], [-74.7795, 10.9990]
+        ]
+      },
+      "properties": {
+        "id": "cv-parada-carrera38",
+        "evento_id": "ev-gran-parada",
+        "nombre_via": "Carrera 38 por la Gran Parada de Tradicion",
+        "inicio": "2027-02-14T08:00:00",
+        "fin": "2027-02-14T18:00:00",
+        "tipo": "total",
+        "desvio_sugerido": "Desvio por la carrera 42 durante el recorrido de las carroszas",
+        "fuente": "Trazado aproximado (simulado)",
+        "aproximado": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-74.9620, 10.9905], [-74.9600, 10.9918], [-74.9578, 10.9932], [-74.9552, 10.9948]
+        ]
+      },
+      "properties": {
+        "id": "cv-puerto-calle2",
+        "evento_id": "ev-puerto-colombia",
+        "nombre_via": "Calle 2 (Muelle de Puerto Colombia) por el festival",
+        "inicio": "2026-12-19T15:00:00",
+        "fin": "2026-12-19T23:30:00",
+        "tipo": "parcial",
+        "desvio_sugerido": "Cierre del tramo de acceso al muelle; parqueadero en la explanada del puerto",
+        "fuente": "Trazado aproximado (simulado)",
+        "aproximado": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-74.7862, 10.9942], [-74.7848, 10.9958], [-74.7835, 10.9975], [-74.7820, 10.9992]
+        ]
+      },
+      "properties": {
+        "id": "cv-fanfest-calle30",
+        "evento_id": "ev-fanfest-mundial",
+        "nombre_via": "Calle 30 (ribera) junto a la pantalla gigante del fan fest",
+        "inicio": "2026-12-06T14:00:00",
+        "fin": "2026-12-06T23:30:00",
+        "tipo": "parcial",
+        "desvio_sugerido": "Un solo carril; Transmetro con refuerzo entre Joe Arroyo y Estacion Gran",
+        "fuente": "Trazado aproximado (simulado)",
+        "aproximado": true
+      }
+    }
+  ]
+}

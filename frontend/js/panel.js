@@ -24,10 +24,38 @@ export function pintarChipsCategorias() {
   }
 }
 
+/** Chip unico "Eventos": filtra el mapa a los sitios con evento activo */
+export function pintarChipEventos() {
+  const cont = $("chips-eventos");
+  if (!cont || cont.childElementCount) return;
+  const b = document.createElement("button");
+  b.className = "chip-cat";
+  b.dataset.cat = "__eventos__";
+  b.setAttribute("aria-pressed", "false");
+  b.innerHTML = `<span class="punto" style="background:#D62828"></span>🎪 Eventos`;
+  b.addEventListener("click", () => {
+    const on = b.getAttribute("aria-pressed") === "true";
+    b.setAttribute("aria-pressed", String(!on));
+    estado.filtroEventos = !on;
+    refrescarCapas();
+    pintarListaSitios();
+  });
+  cont.appendChild(b);
+}
+
 export function pintarListaSitios() {
   const cont = $("lista-sitios");
   const pred = estado.prediccion;
-  const visibles = sitiosVisibles();
+  let visibles = sitiosVisibles();
+  // filtro por evento: solo los sitios con evento activo en la fecha/hora actual
+  if (estado.filtroEventos) {
+    const conEvento = new Set(
+      (estado.eventos || [])
+        .filter(e => e.fecha === estado.fecha)
+        .flatMap(e => (e.sitios_impactados || []).map(i => i.sitio_id))
+    );
+    visibles = visibles.filter(s => conEvento.has(s.id));
+  }
   cont.innerHTML = "";
   $("contador-sitios").textContent = `${visibles.length}/${estado.sitios.length}`;
 

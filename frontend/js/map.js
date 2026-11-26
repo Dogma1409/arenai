@@ -4,6 +4,7 @@
 import { MAPA, RGB_ESTADO, CATEGORIAS } from "./config.js";
 import { estado, on, emit } from "./state.js";
 import { getSitios, getReciclaje } from "./api.js";
+import { capasExtras, detalleEvento, detalleCierre } from "./eventos.js";
 
 const maplibregl = window.maplibregl;
 const deckgl = window.deck;
@@ -237,6 +238,8 @@ function capasDeck() {
       pickable: true
     }));
   }
+  // capas de eventos y cierres de vias (Fase 2)
+  capas.push(...capasExtras());
   return capas;
 }
 
@@ -443,7 +446,9 @@ function conectarInteraccion() {
     const info2 = overlay.pickObject({ x: e.point.x, y: e.point.y, radius: 8 });
     if (info2 && info2.object) {
       const o = info2.object;
-      if (o.nombre && o.rubro) emit("negocio-click", o);
+      if (o.props && o.props.nombre_via) emit("cierre-click", o.props);
+      else if (o.nombre && o.asistentes !== undefined) emit("evento-click", o);
+      else if (o.nombre && o.rubro) emit("negocio-click", o);
       else if (o.materiales) emit("reciclaje-click", o);
       else if (o.cupos !== undefined) emit("parqueadero-click", o);
       else if (o.nombre && o.id && String(o.id).startsWith("tm-")) emit("transmetro-click", o);

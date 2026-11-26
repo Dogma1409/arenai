@@ -4,27 +4,42 @@
     "nombre": "Banderazo Boca Juniors",
     "tipo": "hinchada",
     "fecha": "2026-11-26",
+    "inicio": "2026-11-26T16:00:00",
+    "fin": "2026-11-26T22:00:00",
     "hora_inicio": 16,
     "hora_fin": 22,
     "asistentes_estimados": 25000,
+    "sitio_id": "gran-malecon",
+    "radio_influencia_m": 1800,
     "sitios_impactados": [
-      {
-        "sitio_id": "gran-malecon",
-        "impacto": 1.0,
-        "boost": 0.5
-      },
-      {
-        "sitio_id": "ventana-de-campeones",
-        "impacto": 0.6,
-        "boost": 1.0
-      },
-      {
-        "sitio_id": "barrio-abajo",
-        "impacto": 0.3,
-        "boost": 1.0
-      }
+      { "sitio_id": "gran-malecon", "impacto": 1.0, "boost": 0.5 },
+      { "sitio_id": "ventana-de-campeones", "impacto": 0.6, "boost": 1.0 },
+      { "sitio_id": "barrio-abajo", "impacto": 0.3, "boost": 1.0 }
     ],
     "fuente": "Caso real de referencia (El Heraldo, 21-nov-2026); cifras simuladas",
+    "aproximado": true,
+    "simulado": true
+  },
+  {
+    "id": "ev-fanfest-mundial",
+    "nombre": "Fan fest · pantalla gigante del Mundial",
+    "tipo": "fanfest",
+    "fecha": "2026-12-06",
+    "inicio": "2026-12-06T15:00:00",
+    "fin": "2026-12-06T23:00:00",
+    "hora_inicio": 15,
+    "hora_fin": 23,
+    "asistentes_estimados": 30000,
+    "sitio_id": "gran-malecon",
+    "radio_influencia_m": 2200,
+    "sitios_impactados": [
+      { "sitio_id": "gran-malecon", "impacto": 1.0, "boost": 0.55 },
+      { "sitio_id": "ventana-de-campeones", "impacto": 0.5, "boost": 0.9 },
+      { "sitio_id": "barrio-abajo", "impacto": 0.45, "boost": 0.9 },
+      { "sitio_id": "ventana-al-mundo", "impacto": 0.25, "boost": 0.8 }
+    ],
+    "fuente": "Escenario de stress proyectando el Mundial 2034 (simulado)",
+    "aproximado": true,
     "simulado": true
   },
   {
@@ -32,22 +47,143 @@
     "nombre": "Partido Junior en el Metropolitano",
     "tipo": "partido",
     "fecha": "2026-11-29",
+    "inicio": "2026-11-29T17:00:00",
+    "fin": "2026-11-29T22:00:00",
     "hora_inicio": 17,
     "hora_fin": 22,
     "asistentes_estimados": 40000,
+    "sitio_id": "estadio-metropolitano",
+    "radio_influencia_m": 2500,
     "sitios_impactados": [
-      {
-        "sitio_id": "estadio-metropolitano",
-        "impacto": 1.0,
-        "boost": 1.0
-      },
-      {
-        "sitio_id": "gran-malecon",
-        "impacto": 0.35,
-        "boost": 1.0
-      }
+      { "sitio_id": "estadio-metropolitano", "impacto": 1.0, "boost": 1.0 },
+      { "sitio_id": "gran-malecon", "impacto": 0.35, "boost": 1.0 }
     ],
     "fuente": "simulado",
+    "aproximado": true,
+    "simulado": true
+  },
+  {
+    "id": "ev-partido-2",
+    "nombre": "Partido Junior en el Metropolitano (segunda fecha)",
+    "tipo": "partido",
+    "fecha": "2026-12-13",
+    "inicio": "2026-12-13T17:00:00",
+    "fin": "2026-12-13T22:00:00",
+    "hora_inicio": 17,
+    "hora_fin": 22,
+    "asistentes_estimados": 38000,
+    "sitio_id": "estadio-metropolitano",
+    "radio_influencia_m": 2500,
+    "sitios_impactados": [
+      { "sitio_id": "estadio-metropolitano", "impacto": 1.0, "boost": 1.0 },
+      { "sitio_id": "gran-malecon", "impacto": 0.3, "boost": 1.0 }
+    ],
+    "fuente": "simulado",
+    "aproximado": true,
+    "simulado": true
+  },
+  {
+    "id": "ev-batalla-flores",
+    "nombre": "Batalla de Flores",
+    "tipo": "carnaval",
+    "fecha": "2027-02-13",
+    "inicio": "2027-02-13T14:00:00",
+    "fin": "2027-02-13T20:00:00",
+    "hora_inicio": 14,
+    "hora_fin": 20,
+    "asistentes_estimados": 12000,
+    "sitio_id": "gran-malecon",
+    "radio_influencia_m": 2000,
+    "sitios_impactados": [
+      { "sitio_id": "gran-malecon", "impacto": 0.8, "boost": 0.8 },
+      { "sitio_id": "barrio-abajo", "impacto": 0.7, "boost": 0.9 },
+      { "sitio_id": "paseo-bolivar", "impacto": 0.4, "boost": 0.8 }
+    ],
+    "fuente": "Calendario de Carnaval aproximado (simulado)",
+    "aproximado": true,
+    "simulado": true
+  },
+  {
+    "id": "ev-gran-parada",
+    "nombre": "Gran Parada de Tradicion",
+    "tipo": "carnaval",
+    "fecha": "2027-02-14",
+    "inicio": "2027-02-14T09:00:00",
+    "fin": "2027-02-14T17:00:00",
+    "hora_inicio": 9,
+    "hora_fin": 17,
+    "asistentes_estimados": 15000,
+    "sitio_id": "paseo-bolivar",
+    "radio_influencia_m": 1600,
+    "sitios_impactados": [
+      { "sitio_id": "paseo-bolivar", "impacto": 0.9, "boost": 0.9 },
+      { "sitio_id": "catedral", "impacto": 0.5, "boost": 0.9 },
+      { "sitio_id": "plaza-de-la-paz", "impacto": 0.4, "boost": 0.85 }
+    ],
+    "fuente": "Calendario de Carnaval aproximado (simulado)",
+    "aproximado": true,
+    "simulado": true
+  },
+  {
+    "id": "ev-guacherna",
+    "nombre": "Guacherna de Ano Nuevo",
+    "tipo": "carnaval",
+    "fecha": "2026-12-31",
+    "inicio": "2026-12-31T18:00:00",
+    "fin": "2027-01-01T04:00:00",
+    "hora_inicio": 18,
+    "hora_fin": 4,
+    "asistentes_estimados": 18000,
+    "sitio_id": "paseo-bolivar",
+    "radio_influencia_m": 1800,
+    "sitios_impactados": [
+      { "sitio_id": "paseo-bolivar", "impacto": 0.95, "boost": 0.9 },
+      { "sitio_id": "catedral", "impacto": 0.55, "boost": 0.85 },
+      { "sitio_id": "plaza-de-la-paz", "impacto": 0.5, "boost": 0.85 },
+      { "sitio_id": "barrio-abajo", "impacto": 0.45, "boost": 0.8 }
+    ],
+    "fuente": "Calendario de Carnaval aproximado (simulado)",
+    "aproximado": true,
+    "simulado": true
+  },
+  {
+    "id": "ev-concierto-romelio",
+    "nombre": "Concierto en el Estadio Romelio Martinez",
+    "tipo": "concierto",
+    "fecha": "2026-12-12",
+    "inicio": "2026-12-12T19:00:00",
+    "fin": "2026-12-12T23:00:00",
+    "hora_inicio": 19,
+    "hora_fin": 23,
+    "asistentes_estimados": 8000,
+    "sitio_id": "estadio-romelio",
+    "radio_influencia_m": 1400,
+    "sitios_impactados": [
+      { "sitio_id": "estadio-romelio", "impacto": 0.9, "boost": 0.9 },
+      { "sitio_id": "estadio-edgar-renteria", "impacto": 0.3, "boost": 0.8 }
+    ],
+    "fuente": "simulado",
+    "aproximado": true,
+    "simulado": true
+  },
+  {
+    "id": "ev-puerto-colombia",
+    "nombre": "Festival en Puerto Colombia",
+    "tipo": "feria",
+    "fecha": "2026-12-19",
+    "inicio": "2026-12-19T16:00:00",
+    "fin": "2026-12-19T23:00:00",
+    "hora_inicio": 16,
+    "hora_fin": 23,
+    "asistentes_estimados": 6000,
+    "sitio_id": "muelle-puerto-colombia",
+    "radio_influencia_m": 1200,
+    "sitios_impactados": [
+      { "sitio_id": "muelle-puerto-colombia", "impacto": 0.85, "boost": 0.9 },
+      { "sitio_id": "malecon-puerto-colombia", "impacto": 0.7, "boost": 0.9 }
+    ],
+    "fuente": "simulado",
+    "aproximado": true,
     "simulado": true
   }
 ]

@@ -536,5 +536,54 @@ export const mocks = {
     return { negocios: todos.filter(n => n.sitio_id === sitioId) };
   },
   getReciclaje: async () => ({ puntos: await getReciclajeRaw() }),
-  transcribir: transcribirBase
+  transcribir: transcribirBase,
+  getEventos: async ({ desde, hasta } = {}) => {
+    const todos = await getEventosRaw();
+    const filtrados = todos.filter(e => {
+      if (desde && e.fecha < desde) return false;
+      if (hasta && e.fecha > hasta) return false;
+      return true;
+    });
+    const sitios = (await getSitiosRaw()).sitios;
+    return {
+      eventos: filtrados.map(e => {
+        const s = sitios.find(x => x.id === e.sitio_id);
+        const impacto = Math.max(...e.sitios_impactados.map(i => i.impacto), 0);
+        return {
+          id: e.id,
+          nombre: e.nombre,
+          tipo: e.tipo,
+          inicio: e.inicio,
+          fin: e.fin,
+          fecha: e.fecha,
+          hora_inicio: e.hora_inicio,
+          hora_fin: e.hora_fin,
+          asistentes_estimados: e.asistentes_estimados,
+          sitio_id: e.sitio_id,
+          sitio_nombre: s ? s.nombre : null,
+          lat: s ? s.lat : null,
+          lng: s ? s.lng : null,
+          radio_influencia_m: e.radio_influencia_m,
+          impacto: impacto >= 0.85 ? "rojo" : impacto >= 0.5 ? "amarillo" : "verde",
+          aproximado: e.aproximado !== false,
+          sitios_impactados: e.sitios_impactados.map(i => ({ sitio_id: i.sitio_id, impacto: i.impacto }))
+        };
+      })
+    };
+  },
+  getCierres: async ({ fecha, hora } = {}) => {
+    const crudo = await fetch("./data/cierres_via.json").then(r => r.json());
+    const features = (crudo.features || []).filter(f => {
+      const p = f.properties || {};
+      const momento = new Date(`${fecha}T${String(hora).padStart(2, "0")}:00:00`);
+      const ini = new Date(p.inicio), fin = new Date(p.fin);
+      return momento >= ini && momento <= fin;
+    });
+    return { type: "FeatureCollection", features };
+  },
+  getMetricasModelo: async () => ({
+    mae: null, mape: null, accuracy_semaforo: null,
+    modelo: "simulado",
+    nota: "Modelo no disponible en modo mock."
+  })
 };

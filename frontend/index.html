@@ -44,6 +44,7 @@
       <h2><span id="lbl-filtros">Filtros</span><span class="nota-sim">datos simulados</span></h2>
       <div style="font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin-bottom:7px" id="lbl-categorias">Tipo de turismo</div>
       <div class="chips" id="chips-categorias"></div>
+      <div class="chips" id="chips-eventos" style="margin-top:7px"></div>
       <div class="mini-acciones">
         <button class="mini-btn" id="btn-todas">Todas</button>
         <button class="mini-btn" id="btn-ninguna">Ninguna</button>
@@ -64,6 +65,8 @@
       <label class="switch"><input type="checkbox" data-capa="transmetro"><span class="pista"></span><span id="lbl-capa-transmetro">Transmetro</span></label>
       <label class="switch"><input type="checkbox" data-capa="parqueaderos"><span class="pista"></span><span id="lbl-capa-parqueaderos">Parqueaderos</span></label>
       <label class="switch"><input type="checkbox" data-capa="seguridad"><span class="pista"></span><span id="lbl-capa-seguridad">Zonas de seguridad</span></label>
+      <label class="switch"><input type="checkbox" data-capa="eventos" checked><span class="pista"></span><span id="lbl-capa-eventos">Eventos</span></label>
+      <label class="switch"><input type="checkbox" data-capa="cierres" checked><span class="pista"></span><span id="lbl-capa-cierres">Cierres de vias</span></label>
     </section>
 
     <section class="bloque">
@@ -123,6 +126,11 @@
         <div class="grafica-caja">
           <div class="lienzo"><canvas id="grafica-horas"></canvas></div>
         </div>
+      </section>
+
+      <section class="bloque">
+        <h2><span id="alc-proximos-titulo">Proximos eventos</span><span class="nota-sim">aproximado</span></h2>
+        <div class="lst" id="alc-proximos-eventos"></div>
       </section>
 
       <section class="bloque">
@@ -234,7 +242,10 @@
       </select>
     </div>
 
-    <div class="resumen" id="resumen"></div>
+    <div class="resumen">
+      <div id="resumen"></div>
+      <div id="badge-modelo" style="font-size:10px;margin-top:3px;color:var(--muted-2)"></div>
+    </div>
   </div>
 
   <button class="btn-icono btn-cajon" id="btn-cajon-der" aria-label="Abrir detalle" style="position:fixed;bottom:14px;right:14px;z-index:44">📋</button>

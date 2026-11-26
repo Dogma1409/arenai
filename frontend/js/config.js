@@ -1,11 +1,25 @@
-// ArenAI · configuracion global (Fase 1 · modo mock)
-// Contrato inmutable: las fases 2-5 cambian lo que hay detras de api.js, no esto.
+// ArenAI · config (Fase 2 · prediccion real desde el backend)
+// USE_MOCKS=false solo activa el backend para las funciones listadas en
+// MOCK_OVERRIDES. El resto sigue en mock. Si el backend no responde,
+// api.js cae al mock y avisa "modo sin conexion · datos simulados".
 
 export const USE_MOCKS = true;
 export const API_BASE = "http://localhost:8000/api";
+// el primer request al backend paga el pool de Postgres + PostGIS: 3s se quedaban cortos
+export const API_TIMEOUT_MS = 15000;
 
 // Overrides por funcion: { getPrediccion: false } cuando exista el endpoint real.
-export const MOCK_OVERRIDES = {};
+// false = usar backend · true = usar mock
+export const MOCK_OVERRIDES = {
+  getSitios: false,
+  getPrediccion: false,
+  getSerie: false,
+  getEventos: false,
+  getCierres: false,
+  getMetricasModelo: false,
+  getKpis: false,
+  getAlertas: false
+};
 
 // Semaforo de ocupacion (umbrales del kit de identidad)
 export const UMBRAL_VERDE = 0.60;   // < 60 %  verde

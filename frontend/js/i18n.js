@@ -27,6 +27,9 @@ const ES = {
   "filtros.capa.transmetro": "Transmetro",
   "filtros.capa.parqueaderos": "Parqueaderos",
   "filtros.capa.seguridad": "Zonas de seguridad",
+  "filtros.capa.eventos": "Eventos",
+  "filtros.capa.cierres": "Cierres de vias",
+  "filtros.chipEventos": "Eventos",
   "filtros.sitios": "Sitios visibles",
   "filtros.sinSitios": "Ningun sitio con esos filtros",
 
@@ -86,6 +89,7 @@ const ES = {
   "alc.graficaCategorias": "Ocupacion por categoria",
   "alc.graficaHoras": "Visitantes totales por hora del dia",
   "alc.tablaAlertas": "Alertas operativas",
+  "alc.proximosTitulo": "Proximos eventos",
   "alc.sinAlertas": "Sin alertas activas a esta hora",
   "alc.preguntale": "Preguntale a la ciudad",
   "alc.preguntaleHint": "Escribe una pregunta sobre el flujo de visitantes de hoy",
