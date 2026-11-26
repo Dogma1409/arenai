@@ -27,6 +27,7 @@ const ES = {
   "filtros.capa.transmetro": "Transmetro",
   "filtros.capa.parqueaderos": "Parqueaderos",
   "filtros.capa.seguridad": "Zonas de seguridad",
+  "filtros.capa.satelite": "Vista real en sitios",
   "filtros.capa.eventos": "Eventos",
   "filtros.capa.cierres": "Cierres de vias",
   "filtros.chipEventos": "Eventos",
@@ -191,6 +192,9 @@ const EN = {
   "filtros.capa.transmetro": "Transmetro",
   "filtros.capa.parqueaderos": "Parking",
   "filtros.capa.seguridad": "Safety zones",
+  "filtros.capa.satelite": "Real view at sites",
+  "filtros.capa.eventos": "Events",
+  "filtros.capa.cierres": "Road closures",
   "filtros.sitios": "Visible sites",
   "filtros.sinSitios": "No sites with those filters",
 

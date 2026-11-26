@@ -61,6 +61,63 @@ function filasOcupacion() {
     });
 }
 
+// ---------- capa satelital (foto real solo en los sitios turisticos) ----------
+// Cada sitio turistico recibe un recorte de la imagen satelital de Esri
+// (~150 m alrededor, ~400 m para los dos de mayor escala). El recorte se dibuja
+// DEBAJO de los edificios 3D y de las columnas del semaforo.
+const TILE_ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+
+// sitios grandes: necesitan mas radio para que la foto no se vea como un sticker
+const SITIOS_EXTENDIDOS = new Set(["gran-malecon", "estadio-metropolitano"]);
+const RADIO_SATELITE_M = 150;
+const RADIO_SATELITE_GRANDE_M = 400;
+
+// metros por grado de latitud (aproximado, suficiente para un recorte)
+const METROS_POR_GRADO_LAT = 111320;
+
+// capa satelital de un sitio: el extent del TileLayer es la caja que cubre.
+// deck.gl exige el extent plano [minX, minY, maxX, maxY] (no [[..],[..]]):
+// con el formato anidado @math.gl/web-mercator revienta con "assertion failed".
+function extentSitio(sitio) {
+  // lectura defensiva: el sitio puede venir con lat/lng o con latitud/longitud
+  const lat = Number(sitio.lat ?? sitio.latitud);
+  const lng = Number(sitio.lng ?? sitio.longitud ?? sitio.lon);
+  const radio = SITIOS_EXTENDIDOS.has(sitio.id) ? RADIO_SATELITE_GRANDE_M : RADIO_SATELITE_M;
+  const dLat = radio / METROS_POR_GRADO_LAT;
+  const cosLat = Math.max(Math.cos((lat * Math.PI) / 180), 1e-6);
+  const dLng = radio / (METROS_POR_GRADO_LAT * cosLat);
+  return [lng - dLng, lat - dLat, lng + dLng, lat + dLat];
+}
+
+function capasSatelite(filas) {
+  if (!estado.capas.satelite) return [];
+  const visibles = new Set(filas.map(f => f.id));
+  const capas = [];
+  for (const s of datosSitios) {
+    if (!visibles.has(s.id)) continue;
+    capas.push(new deckgl.TileLayer({
+      id: `satelite-${s.id}`,
+      data: TILE_ESRI,
+      extent: extentSitio(s),
+      minZoom: 14,
+      maxZoom: 19,
+      tileSize: 256,
+      // el recorte se pinta con su propia textura, sin oscurecer el mapa base
+      renderSubLayers: props => {
+        const { west, south, east, north } = props.tile.bbox || {};
+        return new deckgl.BitmapLayer({
+          id: `${props.id}-bitmap`,
+          data: null,
+          image: props.data,
+          bounds: [west, south, east, north],
+          opacity: 0.92
+        });
+      }
+    }));
+  }
+  return capas;
+}
+
 // ---------- capas deck.gl ----------
 function capasDeck() {
   const filas = filasOcupacion();
@@ -100,6 +157,9 @@ function capasDeck() {
     : [];
 
   const capas = [
+    // la foto satelital va primero: queda DEBAJO de los edificios 3D y de las
+    // columnas del semaforo, y el resto del mapa sigue en estilo maqueta
+    ...capasSatelite(filas),
     new deckgl.ScatterplotLayer({
       id: "seguridad",
       data: capaSeguridad,
@@ -296,6 +356,8 @@ export function iniciarMapa() {
     });
     mapa.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
     mapa.addControl(new maplibregl.ScaleControl({ maxWidth: 100, unit: "metric" }), "bottom-right");
+    // atribucion de la imagen satelital de Esri (capa opcional)
+    mapa.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: "Imagery © Esri" }), "bottom-left");
     mapa.on("error", (e) => {
       // los errores de tesela individual no deben romper la app
       if (e && e.error && /style|tile|json/i.test(String(e.error.message || ""))) return;
