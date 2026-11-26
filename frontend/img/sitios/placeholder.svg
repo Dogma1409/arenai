@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Imagen pendiente">
-  <rect width="400" height="240" fill="#14141c"/>
-  <rect x="0.5" y="0.5" width="399" height="239" fill="none" stroke="#E9D8A6" stroke-opacity=".28"/>
-  <path d="M120 150c30-40 60-40 80 0s50 40 80 0" fill="none" stroke="#1D6FA3" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-  <text x="200" y="196" font-family="Montserrat,Arial,sans-serif" font-size="13" fill="#E9D8A6" fill-opacity=".65" text-anchor="middle">Foto pendiente · datos simulados</text>
+  <rect width="400" height="240" fill="#F3EBD6"/>
+  <rect x="0.5" y="0.5" width="399" height="239" fill="none" stroke="#E4DCC6"/>
+  <path d="M120 140c30-36 60-36 80 0s50 36 80 0" fill="none" stroke="#1D6FA3" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  <path d="M120 160c30-36 60-36 80 0s50 36 80 0" fill="none" stroke="#2A9D4B" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <text x="200" y="205" font-family="Montserrat,Arial,sans-serif" font-size="13" fill="#4A4A52" text-anchor="middle">Foto pendiente · datos simulados</text>
 </svg>
