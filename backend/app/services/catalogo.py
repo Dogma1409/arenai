@@ -169,6 +169,59 @@ def tipo_canon(tipo: str | None) -> str | None:
     return _ALIAS_TIPO.get(k) or None
 
 
+_STOP_CONSULTA = {
+    "el", "la", "los", "las", "de", "del", "en", "un", "una", "al", "a", "y",
+    "the", "of", "ir", "quiero", "ver", "vamos",
+}
+
+
+def consulta_tolerante(texto: str) -> str:
+    """Normaliza (sin tildes) y quita prefijos tipo cc / centro comercial."""
+    t = _norm(texto)
+    t = re.sub(r"\bcentro comercial\b", " ", t)
+    t = re.sub(r"\bcc\b", " ", t)
+    t = re.sub(r"\bmall\b", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _blob_sitio(s: dict) -> str:
+    return _norm(
+        f"{s.get('nombre','')} {s.get('id','')} {s.get('categoria','')} "
+        f"{s.get('direccion','')} {s.get('categoria_original','')}"
+    )
+
+
+def _nombre_id(s: dict) -> str:
+    return _norm(f"{s.get('nombre','')} {s.get('id','')}")
+
+
+def _puntos_texto(s: dict, q: str) -> int:
+    """0 = no hay match. Mayor = mejor (nombre/id antes que direccion)."""
+    if not q:
+        return 0
+    nid = _nombre_id(s)
+    blob = _blob_sitio(s)
+    if nid == q:
+        return 100
+    if q in nid:
+        return 80
+    if q in blob:
+        return 50
+    toks = [w for w in q.split() if w not in _STOP_CONSULTA and len(w) >= 2]
+    if not toks:
+        return 0
+    if all(w in nid for w in toks):
+        return 70
+    if all(w in blob for w in toks):
+        return 40
+    distintivos = [w for w in toks if len(w) >= 4 and w not in _GEO_EXTRA]
+    if distintivos and any(w in nid for w in distintivos):
+        return 60
+    if distintivos and any(w in blob for w in distintivos):
+        return 20
+    return 0
+
+
 def buscar_sitios(
     tipo: str | None = None,
     texto: str = "",
@@ -176,24 +229,31 @@ def buscar_sitios(
     accesible: bool | None = None,
     limite: int = 8,
 ) -> list[dict]:
-    """Equivalente backend de frontend/js/acciones.js buscar_sitios."""
+    """Equivalente backend de frontend/js/acciones.js buscar_sitios.
+
+    Coincidencia tolerante: sin tildes, ignora prefijos cc/centro comercial,
+    y acepta coincidencia parcial sobre nombre/id.
+    """
     lista = list(cargar_sitios())
     cat = tipo_canon(tipo)
     if cat:
         lista = [s for s in lista if s.get("categoria") == cat]
     if accesible is True:
         lista = [s for s in lista if s.get("accesible")]
-    q = _norm(texto)
+    q = consulta_tolerante(texto) or _norm(texto)
     if q:
-        filtrados = []
+        puntuados = []
         for s in lista:
-            blob = _norm(
-                f"{s.get('nombre','')} {s.get('id','')} {s.get('categoria','')} "
-                f"{s.get('direccion','')} {s.get('categoria_original','')}"
-            )
-            if q in blob:
-                filtrados.append(s)
-        lista = filtrados
+            pts = _puntos_texto(s, q)
+            if pts:
+                puntuados.append((pts, s))
+        puntuados.sort(key=lambda x: -x[0])
+        if puntuados:
+            mejor = puntuados[0][0]
+            umbral = min(mejor, 70)
+            lista = [s for pts, s in puntuados if pts >= umbral]
+        else:
+            lista = []
     z = _norm(zona)
     if z:
         lista = [
