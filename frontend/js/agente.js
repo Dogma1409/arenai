@@ -4,7 +4,9 @@ import { estado, emit } from "./state.js";
 import { planearItinerario, chatAgente } from "./api.js";
 import { anonimizar, recortarTexto, escaparHtml } from "./mocks.js";
 import { t, getIdioma } from "./i18n.js";
-import { refrescarCapas, enfocarSitio } from "./map.js";
+import { enfocarSitio } from "./map.js";
+import { elegirRutaGastro } from "./gastro.js";
+import { verItinerarioUsuario } from "./rutas.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -116,21 +118,24 @@ export function pintarItinerario(it) {
   $("it-descargar").addEventListener("click", () => descargar(it, nombreDe));
 }
 
-/** Dibuja el recorrido en el mapa */
-export function verEnMapa(it) {
+/** Dibuja el recorrido en el mapa por calles (OSRM), sin lineas rectas. */
+export async function verEnMapa(it) {
   if (!it) return;
-  const puntos = [];
+  const vistos = new Set();
+  const sitios = [];
   for (const d of it.dias) {
     for (const it2 of d.items) {
       const s = estado.sitios.find(x => x.id === it2.sitio_id);
-      if (s) puntos.push([s.lng, s.lat]);
+      if (s && !vistos.has(s.id)) {
+        vistos.add(s.id);
+        sitios.push(s);
+      }
     }
   }
-  if (!puntos.length) return;
-  estado.rutaEnMapa = { geometria: puntos };
-  refrescarCapas();
+  if (!sitios.length) return;
+  estado.paradasItinerario = sitios;
   emit("ir-al-mapa");
-  emit("toast", t("ag.verMapa"));
+  await verItinerarioUsuario();
 }
 
 function descargar(it, nombreDe) {
@@ -188,6 +193,9 @@ export async function enviarChat(texto) {
         enfocarSitio(a.payload.sitio_id);
         emit("sitio-click", a.payload.sitio_id);
         emit("ir-al-mapa");
+      }
+      if (a.tipo === "ruta_gastro" && a.payload?.id) {
+        await elegirRutaGastro(a.payload.id);
       }
     }
   } catch (e) {
