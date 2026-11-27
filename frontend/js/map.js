@@ -1,5 +1,5 @@
 // ArenAI · map.js — MapLibre GL JS + deck.gl (Fase 1)
-// Mapa 3D con columnas de ocupacion, capas opcionales y rutas.
+// Iconos flotantes por sitio con aro de semaforo. Satelite Esri a viewport completo.
 
 import { MAPA, RGB_ESTADO, CATEGORIAS } from "./config.js";
 import { estado, on, emit } from "./state.js";
@@ -17,6 +17,23 @@ let datosSitios = [];
 let prediccionActual = null;
 let alternativaIds = new Set();
 let hoverId = null;
+let mapaIconos = {};
+let pinesEmoji = {};
+
+const TILE_ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+const SRC_SAT = "esri-world-imagery";
+const LYR_SAT = "esri-world-imagery";
+
+const ICON_PX = 48;
+const ARO_M = 32;
+const AREA_SEL_M = 110;
+
+let tiempo0 = performance.now();
+let tiempoAnim = 0;
+let animFrame = null;
+let ultimoTick = performance.now();
+let framesLentos = 0;
+let soloZoomAlto = false;
 
 // ---------- helpers ----------
 function colorHexCat(cat) {
@@ -26,6 +43,85 @@ function colorHexCat(cat) {
 function hexToRgb(hex) {
   const n = parseInt(hex.replace("#", ""), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255, 235];
+}
+
+function faseSitio(id) {
+  let h = 0;
+  const s = String(id || "");
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return (h % 6283) / 1000;
+}
+
+function zFlotante(id) {
+  return 78 + 16 * Math.sin(Math.PI * tiempoAnim + faseSitio(id));
+}
+
+function colorSemaforo(estadoSitio, pulso) {
+  const base = RGB_ESTADO[estadoSitio] || RGB_ESTADO.sin_datos;
+  const c = [base[0], base[1], base[2], base[3]];
+  if (estadoSitio === "rojo" && pulso) {
+    const p = 0.5 + 0.5 * Math.sin(Math.PI * tiempoAnim);
+    c[3] = Math.round(160 + 90 * p);
+  }
+  return c;
+}
+
+function pinEmojiUrl(emoji) {
+  const c = document.createElement("canvas");
+  c.width = 128;
+  c.height = 160;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#FFFFFF";
+  ctx.strokeStyle = "#16161A";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(64, 56, 46, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(28, 90);
+  ctx.lineTo(64, 152);
+  ctx.lineTo(100, 90);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.font = "56px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(emoji || "📍", 64, 58);
+  return c.toDataURL("image/png");
+}
+
+const iconosListos = {};
+
+function cargarUnaImagen(url) {
+  return new Promise(resolve => {
+    const im = new Image();
+    im.onload = () => resolve({ url, width: im.naturalWidth || 128, height: im.naturalHeight || 128, anchorY: im.naturalHeight || 128 });
+    im.onerror = () => resolve(null);
+    im.src = url;
+  });
+}
+
+async function precargarIconos() {
+  const entradas = Object.entries(mapaIconos || {});
+  await Promise.all(entradas.map(async ([id, archivo]) => {
+    const icono = await cargarUnaImagen(`./assets/iconos/${archivo}`);
+    if (icono) iconosListos[id] = icono;
+  }));
+}
+
+function iconoDe(id, categoria) {
+  if (iconosListos[id]) return iconosListos[id];
+  const archivo = mapaIconos[id];
+  if (archivo) {
+    return { url: `./assets/iconos/${archivo}`, width: 128, height: 64, anchorY: 64 };
+  }
+  if (!pinesEmoji[categoria]) {
+    const emoji = (CATEGORIAS[categoria] && CATEGORIAS[categoria].icono) || "📍";
+    pinesEmoji[categoria] = { url: pinEmojiUrl(emoji), width: 128, height: 160, anchorY: 160 };
+  }
+  return pinesEmoji[categoria];
 }
 
 /** Sitios visibles aplicando filtros de categoria y accesibilidad */
@@ -40,99 +136,73 @@ export function sitiosVisibles() {
 
 /** Une prediccion con los sitios visibles para las capas */
 function filasOcupacion() {
-  if (!prediccionActual) return [];
-  const visibles = new Set(sitiosVisibles().map(s => s.id));
-  return prediccionActual.sitios
-    .filter(r => visibles.has(r.sitio_id))
-    .map(r => {
-      const s = datosSitios.find(x => x.id === r.sitio_id);
-      return {
-        id: r.sitio_id,
-        posicion: [s.lng, s.lat],
-        elevacion: Math.max(30, r.ocupacion_pct * 520),
-        color: RGB_ESTADO[r.estado] || RGB_ESTADO.sin_datos,
-        estado: r.estado,
-        nombre: s.nombre,
-        categoria: s.categoria,
-        visitantes: r.visitantes,
-        ocupacion_pct: r.ocupacion_pct,
-        capacidad: r.capacidad
-      };
-    });
-}
-
-// ---------- capa satelital (foto real solo en los sitios turisticos) ----------
-// Cada sitio turistico recibe un recorte de la imagen satelital de Esri
-// (~150 m alrededor, ~400 m para los dos de mayor escala). El recorte se dibuja
-// DEBAJO de los edificios 3D y de las columnas del semaforo.
-const TILE_ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
-
-// sitios grandes: necesitan mas radio para que la foto no se vea como un sticker
-const SITIOS_EXTENDIDOS = new Set(["gran-malecon", "estadio-metropolitano"]);
-const RADIO_SATELITE_M = 150;
-const RADIO_SATELITE_GRANDE_M = 400;
-
-// metros por grado de latitud (aproximado, suficiente para un recorte)
-const METROS_POR_GRADO_LAT = 111320;
-
-// capa satelital de un sitio: el extent del TileLayer es la caja que cubre.
-// deck.gl exige el extent plano [minX, minY, maxX, maxY] (no [[..],[..]]):
-// con el formato anidado @math.gl/web-mercator revienta con "assertion failed".
-function extentSitio(sitio) {
-  // lectura defensiva: el sitio puede venir con lat/lng o con latitud/longitud
-  const lat = Number(sitio.lat ?? sitio.latitud);
-  const lng = Number(sitio.lng ?? sitio.longitud ?? sitio.lon);
-  const radio = SITIOS_EXTENDIDOS.has(sitio.id) ? RADIO_SATELITE_GRANDE_M : RADIO_SATELITE_M;
-  const dLat = radio / METROS_POR_GRADO_LAT;
-  const cosLat = Math.max(Math.cos((lat * Math.PI) / 180), 1e-6);
-  const dLng = radio / (METROS_POR_GRADO_LAT * cosLat);
-  return [lng - dLng, lat - dLat, lng + dLng, lat + dLat];
-}
-
-function capasSatelite(filas) {
-  if (!estado.capas.satelite) return [];
-  const visibles = new Set(filas.map(f => f.id));
-  const capas = [];
-  for (const s of datosSitios) {
-    if (!visibles.has(s.id)) continue;
-    capas.push(new deckgl.TileLayer({
-      id: `satelite-${s.id}`,
-      data: TILE_ESRI,
-      extent: extentSitio(s),
-      minZoom: 14,
-      maxZoom: 19,
-      tileSize: 256,
-      // el recorte se pinta con su propia textura, sin oscurecer el mapa base
-      renderSubLayers: props => {
-        const { west, south, east, north } = props.tile.bbox || {};
-        return new deckgl.BitmapLayer({
-          id: `${props.id}-bitmap`,
-          data: null,
-          image: props.data,
-          bounds: [west, south, east, north],
-          opacity: 0.92
-        });
-      }
-    }));
+  const predMap = new Map();
+  if (prediccionActual && Array.isArray(prediccionActual.sitios)) {
+    for (const r of prediccionActual.sitios) predMap.set(r.sitio_id, r);
   }
-  return capas;
+  return sitiosVisibles().map(s => {
+    const r = predMap.get(s.id);
+    const ocupacion_pct = r ? r.ocupacion_pct : 0;
+    const est = r ? (r.estado || "sin_datos") : "sin_datos";
+    return {
+      id: s.id,
+      posicion: [s.lng, s.lat],
+      z: zFlotante(s.id),
+      color: RGB_ESTADO[est] || RGB_ESTADO.sin_datos,
+      estado: est,
+      nombre: s.nombre,
+      categoria: s.categoria,
+      visitantes: r ? r.visitantes : 0,
+      ocupacion_pct,
+      capacidad: r ? r.capacidad : s.capacidad,
+      icono: iconoDe(s.id, s.categoria)
+    };
+  });
+}
+
+function asegurarCapaSatelite() {
+  if (!mapa || !mapa.isStyleLoaded()) return;
+  if (!mapa.getSource(SRC_SAT)) {
+    mapa.addSource(SRC_SAT, {
+      type: "raster",
+      tiles: [TILE_ESRI],
+      tileSize: 256,
+      minzoom: 0,
+      maxzoom: 19,
+      attribution: "Imagery © Esri"
+    });
+  }
+  if (!mapa.getLayer(LYR_SAT)) {
+    mapa.addLayer({
+      id: LYR_SAT,
+      type: "raster",
+      source: SRC_SAT,
+      minzoom: 0,
+      maxzoom: 24,
+      layout: { visibility: estado.capas.satelite ? "visible" : "none" },
+      paint: { "raster-opacity": 1 }
+    });
+  } else {
+    mapa.setLayoutProperty(LYR_SAT, "visibility", estado.capas.satelite ? "visible" : "none");
+  }
+  try { mapa.moveLayer(LYR_SAT); } catch (e) {}
 }
 
 // ---------- capas deck.gl ----------
 function capasDeck() {
   const filas = filasOcupacion();
   const visibles = new Set(filas.map(f => f.id));
+  const zoom = mapa ? mapa.getZoom() : 12;
+  const pulso = !soloZoomAlto || zoom >= 13;
 
-  // ruta activa (itinerario o ruta a pie)
   const ruta = estado.rutaEnMapa;
   const datosRuta = ruta && ruta.geometria
     ? [{ path: ruta.geometria.map(p => [p[0], p[1]]) }]
     : [];
 
-  // arcos de desvio del escenario Boca
   const arcos = [];
   if (alternativaIds.size) {
-    const origen = filas.find(f => f.id === "gran-malecon");
+    const origen = filas.find(f => f.id === "gran-malecon-del-rio" || f.id === "gran-malecon");
     if (origen) {
       for (const alt of alternativaIds) {
         const destino = filas.find(f => f.id === alt);
@@ -156,10 +226,9 @@ function capasDeck() {
       }))
     : [];
 
+  const seleccionado = filas.filter(f => f.id === estado.sitioSeleccionado);
+
   const capas = [
-    // la foto satelital va primero: queda DEBAJO de los edificios 3D y de las
-    // columnas del semaforo, y el resto del mapa sigue en estilo maqueta
-    ...capasSatelite(filas),
     new deckgl.ScatterplotLayer({
       id: "seguridad",
       data: capaSeguridad,
@@ -174,46 +243,88 @@ function capasDeck() {
       pickable: true
     }),
     new deckgl.ScatterplotLayer({
-      id: "base-sitios",
-      data: filas,
+      id: "area-seleccionado",
+      data: seleccionado,
       getPosition: d => d.posicion,
-      getRadius: 170,
+      getRadius: AREA_SEL_M,
       radiusUnits: "meters",
-      getFillColor: d => hexToRgb(colorHexCat(d.categoria)),
-      getLineColor: [255, 255, 255, 240],
-      lineWidthMinPixels: 1.5,
-      stroked: true
+      filled: true,
+      stroked: false,
+      getFillColor: d => {
+        const c = RGB_ESTADO[d.estado] || RGB_ESTADO.sin_datos;
+        return [c[0], c[1], c[2], Math.round(255 * 0.15)];
+      },
+      pickable: false
     }),
-    new deckgl.ColumnLayer({
-      id: "ocupacion",
+    new deckgl.ScatterplotLayer({
+      id: "aros-sitios",
       data: filas,
       getPosition: d => d.posicion,
-      getElevation: d => d.elevacion,
-      elevationScale: 1,
-      radius: 85,
+      getRadius: d => {
+        if (d.estado !== "rojo" || !pulso) return ARO_M;
+        const p = 0.5 + 0.5 * Math.sin(Math.PI * tiempoAnim);
+        return ARO_M * (1 + 0.38 * p);
+      },
       radiusUnits: "meters",
-      getFillColor: d => d.color,
+      filled: true,
+      stroked: true,
+      getFillColor: [0, 0, 0, 0],
+      getLineColor: d => colorSemaforo(d.estado, pulso),
+      getLineWidth: 3.5,
+      lineWidthUnits: "pixels",
+      lineWidthMinPixels: 2,
       pickable: true,
-      autoHighlight: true,
-      highlightColor: [244, 196, 48, 255],
-      transitions: { getElevation: 600, getFillColor: 600 },
-      updateTriggers: { getElevation: [estado.hora, estado.escenario], getFillColor: [estado.hora, estado.escenario] }
+      updateTriggers: { getRadius: [tiempoAnim, pulso], getLineColor: [tiempoAnim, pulso] }
+    }),
+    new deckgl.TextLayer({
+      id: "flechas-sitios",
+      data: filas,
+      parameters: { depthTest: false },
+      getPosition: d => [d.posicion[0], d.posicion[1], Math.max(10, d.z * 0.28)],
+      getText: () => "\u25BC",
+      getSize: d => (hoverId === d.id ? 16 : 14),
+      getColor: d => colorSemaforo(d.estado, false),
+      billboard: true,
+      fontFamily: "Montserrat, sans-serif",
+      fontWeight: 700,
+      characterSet: "\u25BC",
+      pickable: true,
+      getPixelOffset: [0, 6],
+      updateTriggers: { getPosition: tiempoAnim, getSize: hoverId, getColor: [estado.hora, estado.escenario] }
+    }),
+    new deckgl.IconLayer({
+      id: "iconos-sitios",
+      data: filas,
+      pickable: true,
+      billboard: true,
+      parameters: { depthTest: false },
+      getIcon: d => d.icono,
+      getPosition: d => [d.posicion[0], d.posicion[1], d.z],
+      getSize: d => (hoverId === d.id ? ICON_PX * 1.2 : ICON_PX),
+      sizeUnits: "pixels",
+      sizeMinPixels: 28,
+      sizeMaxPixels: 72,
+      updateTriggers: { getPosition: tiempoAnim, getSize: hoverId }
     }),
     new deckgl.TextLayer({
       id: "nombres",
       data: filas,
-      getPosition: d => d.posicion,
+      parameters: { depthTest: false },
+      getPosition: d => [d.posicion[0], d.posicion[1], d.z],
       getText: d => d.nombre,
       getSize: 12,
       getColor: [22, 22, 26, 255],
-      getPixelOffset: [0, -14],
+      getPixelOffset: [0, -42],
       fontFamily: "Montserrat, sans-serif",
       fontWeight: 600,
-      // el atlas por defecto no trae tildes; las incluimos explicitas
       characterSet: "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZáéíóúÁÉÍÓÚñÑüÜ¿¡°- .,'\"()&/·",
       billboard: true,
-      visible: mapa ? mapa.getZoom() >= 13 : true,
-      pickable: false
+      background: true,
+      getBackgroundColor: [255, 255, 255, 200],
+      backgroundPadding: [5, 3, 5, 3],
+      visible: zoom >= 14,
+      pickable: false,
+      updateTriggers: { getPosition: tiempoAnim, visible: zoom }
     }),
     new deckgl.PathLayer({
       id: "rutas",
@@ -241,7 +352,6 @@ function capasDeck() {
     })
   ];
 
-  // capas opcionales
   if (estado.capas.informal) {
     capas.push(new deckgl.ScatterplotLayer({
       id: "informal",
@@ -298,7 +408,6 @@ function capasDeck() {
       pickable: true
     }));
   }
-  // capas de eventos y cierres de vias (Fase 2)
   capas.push(...capasExtras());
   return capas;
 }
@@ -306,9 +415,22 @@ function capasDeck() {
 export function refrescarCapas() {
   if (!overlay) return;
   overlay.setProps({ layers: capasDeck() });
-  if (mapa && mapa.getLayer("nombres")) {
-    mapa.setLayoutProperty("nombres", "visibility", mapa.getZoom() >= 13 ? "visible" : "none");
-  }
+  asegurarCapaSatelite();
+}
+
+function tickAnimacion(now) {
+  animFrame = requestAnimationFrame(tickAnimacion);
+  const dt = now - ultimoTick;
+  ultimoTick = now;
+  if (dt > 42) framesLentos++;
+  else framesLentos = Math.max(0, framesLentos - 1);
+  if (framesLentos > 12) soloZoomAlto = true;
+
+  const zoom = mapa ? mapa.getZoom() : 12;
+  const animar = !soloZoomAlto || zoom >= 13;
+  if (!animar || !overlay) return;
+  tiempoAnim = (now - tiempo0) / 1000;
+  overlay.setProps({ layers: capasDeck() });
 }
 
 // ---------- carga de datos ----------
@@ -316,10 +438,13 @@ export async function cargarDatosMapa() {
   const res = await getSitios();
   datosSitios = res.sitios;
 
-  const [negocios, reciclaje] = await Promise.all([
+  const [negocios, reciclaje, iconos] = await Promise.all([
     fetch("./data/negocios.json").then(r => r.json()),
-    getReciclaje()
+    getReciclaje(),
+    fetch("./assets/iconos/mapa_iconos.json").then(r => r.json()).catch(() => ({}))
   ]);
+  mapaIconos = iconos || {};
+  await precargarIconos();
   const transp = await fetch("./data/transporte.json").then(r => r.json());
   const zonas = await fetch("./data/zonas_seguridad.json").then(r => r.json());
 
@@ -356,7 +481,6 @@ export function iniciarMapa() {
     });
     mapa.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
     mapa.addControl(new maplibregl.ScaleControl({ maxWidth: 100, unit: "metric" }), "bottom-right");
-    // atribucion: imagen satelital de Esri (capa opcional) y rutas OSRM
     mapa.addControl(new maplibregl.AttributionControl({
       compact: true,
       customAttribution: [
@@ -365,7 +489,6 @@ export function iniciarMapa() {
       ]
     }), "bottom-left");
     mapa.on("error", (e) => {
-      // los errores de tesela individual no deben romper la app
       if (e && e.error && /style|tile|json/i.test(String(e.error.message || ""))) return;
       console.warn("[mapa]", e.error || e);
     });
@@ -373,7 +496,6 @@ export function iniciarMapa() {
 
   crear(MAPA.estiloPrimario);
 
-  // Plan B: si el estilo primario no carga, usamos demotiles + raster OSM
   let estiloCargado = false;
   mapa.on("style.load", () => { estiloCargado = true; });
   setTimeout(() => {
@@ -386,14 +508,13 @@ export function iniciarMapa() {
     }
   }, 12000);
 
-  // El evento 'load' puede no dispararse si alguna fuente del estilo falla;
-  // inicializamos sobre 'style.load' (que si llega) y con un respaldo por tiempo.
   let iniciado = false;
   const iniciar = () => {
     if (iniciado || !mapa) return;
     if (!mapa.isStyleLoaded()) return;
     iniciado = true;
     try { agregarEdificios3D(); } catch (e) { console.warn("[mapa] edificios 3D:", e.message); }
+    try { asegurarCapaSatelite(); } catch (e) { console.warn("[mapa] satelite:", e.message); }
     try {
       overlay = new deckgl.MapboxOverlay({ interleaved: true, layers: capasDeck() });
       mapa.addControl(overlay);
@@ -404,14 +525,19 @@ export function iniciarMapa() {
       overlay = new deckgl.MapboxOverlay({ interleaved: false, layers: capasDeck() });
       mapa.addControl(overlay);
     }
-    window.__mapa = mapa;      // depuracion y pruebas automatizadas
+    if (!animFrame) animFrame = requestAnimationFrame(tickAnimacion);
+    window.__mapa = mapa;
     window.__deck = overlay;
     emit("mapa-listo");
   };
 
-  mapa.on("style.load", iniciar);
+  mapa.on("style.load", () => {
+    try { agregarEdificios3D(); } catch (e) { console.warn("[mapa] edificios 3D:", e.message); }
+    try { asegurarCapaSatelite(); } catch (e) { console.warn("[mapa] satelite:", e.message); }
+    iniciar();
+  });
   mapa.on("load", iniciar);
-  setTimeout(iniciar, 2500);   // respaldo si los eventos no llegan
+  setTimeout(iniciar, 2500);
   mapa.on("idle", iniciar);
 
   mapa.on("zoomend", () => {
@@ -441,7 +567,6 @@ function agregarEdificios3D() {
     const style = mapa.getStyle();
     if (!style || !style.sources) return;
 
-    // buscamos una capa vectorial de tipo building para copiar su source/source-layer
     let sourceId = null, sourceLayer = null;
     for (const l of style.layers || []) {
       const sl = l["source-layer"];
@@ -475,16 +600,18 @@ function agregarEdificios3D() {
   }
 }
 
+const LAYER_SITIOS = ["iconos-sitios", "aros-sitios", "flechas-sitios"];
+
 // ---------- interaccion ----------
 function conectarInteraccion() {
   let popup = null;
 
-  overlay && (overlay._pickingRadius = 6);
+  overlay && (overlay._pickingRadius = 8);
 
   mapa.on("mousemove", (e) => {
     if (!overlay) return;
-    const info = overlay.pickObject({ x: e.point.x, y: e.point.y, radius: 6, layerIds: ["ocupacion", "base-sitios"] });
-    if (info) {
+    const info = overlay.pickObject({ x: e.point.x, y: e.point.y, radius: 8, layerIds: LAYER_SITIOS });
+    if (info && info.object && info.object.id) {
       const d = info.object;
       hoverId = d.id;
       mapa.getCanvas().style.cursor = "pointer";
@@ -494,7 +621,7 @@ function conectarInteraccion() {
         <div style="font-size:11px;margin-top:4px;color:#16161A">Ocupacion <b>${Math.round(d.ocupacion_pct * 100)} %</b> · ${Math.round(d.visitantes)} visitantes</div>
         <div style="font-size:10px;color:${d.estado === "rojo" ? "#D62828" : d.estado === "amarillo" ? "#9A7200" : "#1F7A3A"};font-weight:700;text-transform:uppercase;margin-top:2px">${d.estado}</div>`;
       if (popup) popup.remove();
-      popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 12 })
+      popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 18 })
         .setLngLat(e.lngLat).setHTML(html).addTo(mapa);
     } else {
       hoverId = null;
@@ -505,12 +632,11 @@ function conectarInteraccion() {
 
   mapa.on("click", (e) => {
     if (!overlay) return;
-    const info = overlay.pickObject({ x: e.point.x, y: e.point.y, radius: 8, layerIds: ["ocupacion", "base-sitios"] });
+    const info = overlay.pickObject({ x: e.point.x, y: e.point.y, radius: 10, layerIds: LAYER_SITIOS });
     if (info && info.object && info.object.id) {
       emit("sitio-click", info.object.id);
       return;
     }
-    // capas secundarias
     const info2 = overlay.pickObject({ x: e.point.x, y: e.point.y, radius: 8 });
     if (info2 && info2.object) {
       const o = info2.object;
@@ -536,7 +662,7 @@ export function enfocarSitio(id) {
   if (!mapa) return;
   const s = datosSitios.find(x => x.id === id);
   if (!s) return;
-  mapa.flyTo({ center: [s.lng, s.lat], zoom: Math.max(mapa.getZoom(), 14), duration: 1200 });
+  mapa.flyTo({ center: [s.lng, s.lat], zoom: Math.max(mapa.getZoom(), 15), duration: 1200 });
 }
 
 /** Marca los 3 sitios alternativos en verde del escenario Boca */

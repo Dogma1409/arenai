@@ -29,7 +29,7 @@ export const estado = {
     transmetro: false,
     parqueaderos: false,
     seguridad: false,
-    satelite: true,        // vista real (foto satelital) solo en los sitios turisticos
+    satelite: false,       // Esri World Imagery a viewport completo (apagado por defecto)
     eventos: true,        // encendida por defecto (anexo de David)
     cierres: true         // encendida por defecto (anexo de David)
   },

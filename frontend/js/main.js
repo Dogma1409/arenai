@@ -122,6 +122,7 @@ function aplicarIdioma() {
   $("lbl-capa-transmetro").textContent = t("filtros.capa.transmetro");
   $("lbl-capa-parqueaderos").textContent = t("filtros.capa.parqueaderos");
   $("lbl-capa-seguridad").textContent = t("filtros.capa.seguridad");
+  $("lbl-capa-satelite").textContent = t("filtros.capa.satelite");
   $("lbl-capa-eventos").textContent = t("filtros.capa.eventos");
   $("lbl-capa-cierres").textContent = t("filtros.capa.cierres");
   $("alc-proximos-titulo").textContent = t("alc.proximosTitulo");
@@ -213,6 +214,9 @@ function conectarEventos() {
 
   // capas
   document.querySelectorAll("[data-capa]").forEach(c => {
+    if (Object.prototype.hasOwnProperty.call(estado.capas, c.dataset.capa)) {
+      c.checked = !!estado.capas[c.dataset.capa];
+    }
     c.addEventListener("change", () => {
       alternarCapa(c.dataset.capa);
       refrescarCapas();

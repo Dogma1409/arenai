@@ -117,13 +117,13 @@ export async function getSerie(params = {}) {
 /** getKpis({hora, escenario}) -> {visitantes_estimados, sitios_rojo, ...} */
 export async function getKpis(params = {}) {
   if (esMock("getKpis")) return mocks.getKpis(params);
-  return conBackend("getKpis", `/kpis?${qs(params)}`);
+  return conBackend("getKpis", `/kpis?${qs(params)}`, { __args: [params] });
 }
 
 /** getAlertas({hora, escenario}) -> {alertas:[...]} */
 export async function getAlertas(params = {}) {
   if (esMock("getAlertas")) return mocks.getAlertas(params);
-  return conBackend("getAlertas", `/alertas?${qs(params)}`);
+  return conBackend("getAlertas", `/alertas?${qs(params)}`, { __args: [params] });
 }
 
 /** atenderAlerta(id) -> {id, estado:"atendida"} */
