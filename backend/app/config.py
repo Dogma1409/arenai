@@ -46,7 +46,10 @@ MINIMAX_TTS_MODEL = os.getenv("MINIMAX_TTS_MODEL", "speech-02-hd").strip()
 # y cualquier https://*.onrender.com (regex, no coincidencia con http).
 CORS_ORIGINS = [
     o.strip().rstrip("/")
-    for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
+    for o in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,https://arenai-web.onrender.com",
+    ).split(",")
     if o.strip()
 ]
 _frontend_url = (os.getenv("FRONTEND_URL") or "").strip().rstrip("/")

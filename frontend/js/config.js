@@ -5,28 +5,27 @@
 
 export const USE_MOCKS = true;
 
-// Local: siempre :8000. Produccion (*.onrender.com): arenai-api.
-// window.ARENAI_API_URL solo aplica fuera de localhost (no pisa el dev).
+// Local (localhost / 127.0.0.1 / ::1): backend en :8000.
+// Cualquier otro host (p. ej. arenai-web.onrender.com): API de produccion.
 const API_LOCAL = "http://localhost:8000";
-const API_PROD = "https://arenai-api.onrender.com";
+export const API_PROD = "https://arenai-api.onrender.com";
 
 function _hostnameLocal() {
-  if (typeof window === "undefined" || !window.location) return true;
+  if (typeof window === "undefined" || !window.location) return false;
   const h = window.location.hostname;
-  return h === "localhost" || h === "127.0.0.1" || h === "::1" || h === "[::1]" || h === "";
+  return h === "localhost" || h === "127.0.0.1" || h === "::1" || h === "[::1]";
 }
 
 function _apiOrigen() {
-  if (_hostnameLocal()) {
-    const h = (typeof window !== "undefined" && window.location && window.location.hostname) || "localhost";
-    if (h === "127.0.0.1" || h === "::1" || h === "[::1]") return "http://127.0.0.1:8000";
-    return API_LOCAL;
+  if (!_hostnameLocal()) {
+    const override = (typeof window !== "undefined" && window.ARENAI_API_URL)
+      ? String(window.ARENAI_API_URL).replace(/\/$/, "")
+      : "";
+    return override || API_PROD;
   }
-  const override = (typeof window !== "undefined" && window.ARENAI_API_URL)
-    ? String(window.ARENAI_API_URL).replace(/\/$/, "")
-    : "";
-  if (override) return override;
-  return API_PROD;
+  const h = window.location.hostname;
+  if (h === "127.0.0.1" || h === "::1" || h === "[::1]") return "http://127.0.0.1:8000";
+  return API_LOCAL;
 }
 
 export const API_BASE = `${_apiOrigen()}/api`;
