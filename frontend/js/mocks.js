@@ -4,6 +4,211 @@
 
 import { UMBRAL_VERDE, UMBRAL_ROJO, ESCENARIOS, RITMOS, AFINIDAD_CATEGORIA } from "./config.js";
 
+// ArenAI · privacidad de voces (espejo de backend/app/services/privacidad.py)
+// Criterio Tu Voz Cuenta: se anonimiza ANTES de clasificar, guardar o enviar a un modelo.
+
+export const MAX_CARACTERES = 500;
+const LS_VOCES = "arenai.voces.anonimizadas";
+
+const RE_CORREO = /\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b/gi;
+const RE_TEL_MOVIL = /\b3\d{2}[\s\-.]?\d{3}[\s\-.]?\d{4}\b/g;
+const RE_DOC_PREF = /(\b(?:c\.?\s*c\.?|c[eé]dula(?:\s+de\s+ciudadan[ií]a)?|nit|pasaporte|documento|doc\.?|dni|t\.?\s*i\.?)\s*:?\s*)([A-Za-z]{0,3}[\d.\-]{5,20})/gi;
+const RE_DOC_PUNTOS = /\b\d{1,3}(?:\.\d{3}){2,3}(?:-\d)?\b/g;
+const RE_PLACA = /\b[A-Z]{3}[\s\-]?(?:\d{3}|\d{2}[A-Z])\b/g;
+const RE_NOMBRE = /(\b(?:soy|me\s+llamo|mi\s+nombre\s+es|me\s+dicen|se[nñ]or(?:a)?|sr\.?|sra\.?|don|do[nñ]a)\s+)([A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:\s+[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+){0,3})/gi;
+
+const NO_NOMBRE = new Set([
+  "malecon", "malecón", "barranquilla", "atlantico", "atlántico",
+  "colombia", "soledad", "puerto", "estadio", "plaza", "parque",
+  "rio", "río", "magdalena", "carnaval", "transmetro", "centro",
+  "norte", "sur", "oriente", "occidente", "gran", "del", "de",
+  "la", "el", "los", "las", "san", "santa", "santo"
+]);
+
+export function recortarTexto(texto, maximo = MAX_CARACTERES) {
+  const t = String(texto ?? "").trim();
+  return t.length > maximo ? t.slice(0, maximo) : t;
+}
+
+export function escaparHtml(texto) {
+  return String(texto ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function reemplazarNombre(_, intro, nombre) {
+  const partes = String(nombre || "").split(/\s+/).filter(Boolean);
+  if (partes.length && partes.every((p) => NO_NOMBRE.has(p.toLowerCase()))) {
+    return intro + nombre;
+  }
+  return intro + "[NOMBRE]";
+}
+
+export function anonimizar(texto) {
+  if (texto == null) return "";
+  let t = String(texto);
+  t = t.replace(RE_CORREO, "[CORREO]");
+  t = t.replace(RE_TEL_MOVIL, "[TELEFONO]");
+  t = t.replace(RE_DOC_PREF, "$1[DOCUMENTO]");
+  t = t.replace(RE_DOC_PUNTOS, "[DOCUMENTO]");
+  t = t.replace(RE_PLACA, "[PLACA]");
+  t = t.replace(RE_NOMBRE, reemplazarNombre);
+  return t.replace(/ {2,}/g, " ").trim();
+}
+
+const TEMAS = ["seguridad","precios","limpieza","transporte","accesibilidad","atencion","informacion","comida","ruido","otro"];
+const REGLAS_TEMA = [
+  ["ruido", /ruido|ruidoso|bulla|esc[aá]ndalo|bocina|pitos|m[uú]sica alta|volumen/i],
+  ["seguridad", /robo|insegur|peligro|polic[ií]a|asalto|hurto|atraco/i],
+  ["precios", /caro|caros|precio|tarifa|costoso|barato|cobran/i],
+  ["limpieza", /sucio|basura|limpio|aseo|olor|hedion|mugre/i],
+  ["transporte", /bus|transmetro|taxi|tr[aá]fico|transporte|no pasa|movilidad/i],
+  ["accesibilidad", /rampa|silla de ruedas|accesib|discapac|silla ruedas/i],
+  ["atencion", /grosero|amable|atenci[oó]n|servicio|trato|mala cara/i],
+  ["informacion", /letrero|informaci[oó]n|se[nñ]al|no supe|no hay avisos/i],
+  ["comida", /comida|restaurante|plato|sabor|hambre|almuerzo|desayuno/i]
+];
+const RE_NEG = /mucho|mal[oa]?|horrible|queja|problema|sucio|caro|insegur|ruidoso|grosero|no pasa|no me gust|pésimo|pesimo|fatal/gi;
+const RE_POS = /buen[oa]|excelente|lindo|seguro|rico|amable|limpio|recomiendo|genial|hermoso|espectacular/gi;
+const RE_OPINION = /ruido|queja|molest|sucio|caro|insegur|experiencia|opini[oó]n|no pasa|no me gust|horrible|basura|bulla|grosero|recomiendo|hay mucho|me encant|p[eé]simo|pesimo/i;
+const RE_NO_OPINION = /itinerario|qu[eé] hago|armame un plan|plan para|c[oó]mo llego|how do i|what should i do/i;
+const SITIOS = [
+  ["gran-malecon-del-rio", ["malecon", "malecón", "malecón del río", "gran malecon"]],
+  ["malecon-de-puerto-colombia", ["puerto colombia", "malecón del mar"]],
+  ["estadio-metropolitano-roberto-melendez", ["estadio", "metropolitano"]]
+];
+
+export function esOpinion(texto) {
+  const t = texto || "";
+  if (RE_NO_OPINION.test(t) && !RE_OPINION.test(t)) return false;
+  return RE_OPINION.test(t);
+}
+
+export function detectarSitio(texto) {
+  const baja = String(texto || "").toLowerCase();
+  for (const [id, claves] of SITIOS) {
+    for (const c of claves) {
+      if (baja.includes(c)) return { sitio: id, zona: c };
+    }
+  }
+  return { sitio: null, zona: null };
+}
+
+function clampTema(tema) {
+  const t = String(tema || "").toLowerCase()
+    .replace(/á/g, "a").replace(/é/g, "e").replace(/í/g, "i")
+    .replace(/ó/g, "o").replace(/ú/g, "u");
+  return TEMAS.includes(t) ? t : "otro";
+}
+
+function clampTono(tono) {
+  const t = String(tono || "").toLowerCase();
+  return t === "positivo" || t === "negativo" || t === "neutral" ? t : "neutral";
+}
+
+export function clasificarVoz(textoAnon) {
+  const t = textoAnon || "";
+  let tema = null;
+  for (const [nombre, pat] of REGLAS_TEMA) {
+    if (pat.test(t)) { tema = nombre; break; }
+  }
+  const nNeg = (t.match(RE_NEG) || []).length;
+  const nPos = (t.match(RE_POS) || []).length;
+  let tono = "neutral";
+  if (nNeg > nPos) tono = "negativo";
+  else if (nPos > nNeg) tono = "positivo";
+  return { tema: clampTema(tema || "otro"), tono: clampTono(tono) };
+}
+
+function leerVocesLocal() {
+  try {
+    const crudo = localStorage.getItem(LS_VOCES);
+    const arr = crudo ? JSON.parse(crudo) : [];
+    if (!Array.isArray(arr)) return [];
+    return arr.map((v) => ({
+      texto_anonimizado: anonimizar(recortarTexto(v.texto_anonimizado || "")),
+      tema: clampTema(v.tema),
+      tono: clampTono(v.tono),
+      sitio: v.sitio || null,
+      zona: v.zona || null,
+      hora: Number.isInteger(v.hora) ? v.hora : 18,
+      fecha: v.fecha || "2026-11-26"
+    })).filter((v) => v.texto_anonimizado);
+  } catch (e) {
+    return [];
+  }
+}
+
+export function prepararVoz(texto, extras = {}) {
+  const anon = anonimizar(recortarTexto(texto));
+  const cls = clasificarVoz(anon);
+  const det = detectarSitio(anon);
+  const hora = extras.hora;
+  const horaOk = Number.isInteger(hora) && hora >= 0 && hora <= 23 ? hora : 18;
+  return {
+    texto_anonimizado: anon,
+    tema: cls.tema,
+    tono: cls.tono,
+    sitio: extras.sitio || det.sitio,
+    zona: extras.zona || det.zona || extras.sitio || det.sitio || "sin zona",
+    hora: horaOk,
+    fecha: extras.fecha || "2026-11-26"
+  };
+}
+
+export function registrarVozLocal(texto, extras = {}) {
+  const item = prepararVoz(texto, extras);
+  const arr = leerVocesLocal();
+  arr.push(item);
+  localStorage.setItem(LS_VOCES, JSON.stringify(arr));
+  return item;
+}
+
+export function agregarVocesLocal(filas) {
+  const porTema = {};
+  const porTono = {};
+  const porZona = {};
+  for (const f of filas) {
+    const tema = clampTema(f.tema);
+    const tono = clampTono(f.tono);
+    const zona = f.zona || f.sitio || "sin zona";
+    porTema[tema] ||= { n: 0, negativos: 0 };
+    porTema[tema].n += 1;
+    if (tono === "negativo") porTema[tema].negativos += 1;
+    porTono[tono] = (porTono[tono] || 0) + 1;
+    porZona[zona] ||= { n: 0, negativos: 0, temas: {} };
+    porZona[zona].n += 1;
+    porZona[zona].temas[tema] = (porZona[zona].temas[tema] || 0) + 1;
+    if (tono === "negativo") porZona[zona].negativos += 1;
+  }
+  const temas = Object.entries(porTema)
+    .map(([tema, v]) => ({ tema, n: v.n, pct_negativo: v.n ? Math.round(1000 * v.negativos / v.n) / 10 : 0 }))
+    .sort((a, b) => b.n - a.n);
+  const zonas = Object.entries(porZona).map(([zona, v]) => {
+    let dominante = "otro", max = -1;
+    for (const [t, n] of Object.entries(v.temas)) {
+      if (n > max) { max = n; dominante = t; }
+    }
+    return {
+      zona, n: v.n, tema_dominante: dominante,
+      pct_negativo: v.n ? Math.round(1000 * v.negativos / v.n) / 10 : 0
+    };
+  }).sort((a, b) => b.n - a.n);
+  return {
+    total: filas.length,
+    por_tema: temas,
+    por_tono: Object.entries(porTono).map(([tono, n]) => ({ tono, n })),
+    por_zona: zonas,
+    nota: "Las voces se anonimizan antes de guardar. Solo hay agregados por tema, tono y zona; no se muestra ninguna voz individual."
+  };
+}
+
+export function getVocesAgregadoLocal() {
+  return agregarVocesLocal(leerVocesLocal());
+}
+
 // ---------- carga de datos semilla ----------
 const cache = {};
 async function cargarJSON(ruta) {
@@ -418,9 +623,19 @@ function motivoItem(sitio, row, hora, enIngles) {
 }
 
 // ---------- chat del agente ----------
-async function chatBase({ mensajes, idioma }) {
+async function chatBase({ mensajes, idioma, hora, fecha, sitio } = {}) {
   const ultimo = (mensajes || []).filter(m => m.rol === "usuario").pop();
-  const texto = (ultimo?.texto || "").toLowerCase();
+  const original = recortarTexto(ultimo?.texto || "");
+  const textoAnon = anonimizar(original);
+  if (esOpinion(textoAnon) || esOpinion(original)) {
+    const voz = registrarVozLocal(original, { hora, fecha, sitio });
+    const en = idioma === "en";
+    const respuesta = en
+      ? "Thanks for sharing. Your voice is anonymized (no name, ID, phone or email) and only theme, tone and zone are stored."
+      : "Gracias por contarnos. Tu voz se anonimiza (sin nombre, documento, telefono ni correo) y se registra solo como tema, tono y zona para la Alcaldia.";
+    return { respuesta, idioma: en ? "en" : "es", acciones: [], voz };
+  }
+  const texto = textoAnon.toLowerCase();
   const en = idioma === "en";
   const pred = await prediccionBase({ hora: 18, fecha: "2026-11-26", escenario: "boca" });
   const sitios = (await getSitiosRaw()).sitios;
@@ -468,7 +683,8 @@ async function chatBase({ mensajes, idioma }) {
 
 // ---------- preguntas en lenguaje natural (reglas) ----------
 async function nlBase(texto) {
-  const q = (texto || "").toLowerCase();
+  const textoAnon = anonimizar(recortarTexto(texto));
+  const q = textoAnon.toLowerCase();
   const pred = await prediccionBase({ hora: 18, fecha: "2026-11-26", escenario: "boca" });
   const sitios = (await getSitiosRaw()).sitios;
   const nombreDe = (id) => sitios.find(s => s.id === id)?.nombre || id;
@@ -476,7 +692,7 @@ async function nlBase(texto) {
   if (/rojo|red|satur/.test(q)) {
     const rojos = pred.sitios.filter(r => r.estado === "rojo");
     return {
-      pregunta: texto,
+      pregunta: textoAnon,
       respuesta: `A las 18:00 hay ${rojos.length} sitios en rojo: ${rojos.map(r => nombreDe(r.sitio_id)).join(", ") || "ninguno"}.`,
       sql: null,
       filas: rojos.map(r => ({ sitio: nombreDe(r.sitio_id), visitantes: r.visitantes, ocupacion_pct: `${Math.round(r.ocupacion_pct * 100)} %`, estado: r.estado })),
@@ -490,7 +706,7 @@ async function nlBase(texto) {
     });
     const total = playa.reduce((s, r) => s + r.visitantes, 0);
     return {
-      pregunta: texto,
+      pregunta: textoAnon,
       respuesta: `Hay ${Math.round(total)} visitantes estimados en los sitios de playa a las 18:00.`,
       sql: null,
       filas: playa.map(r => ({ sitio: nombreDe(r.sitio_id), visitantes: r.visitantes, ocupacion_pct: `${Math.round(r.ocupacion_pct * 100)} %` })),
@@ -501,7 +717,7 @@ async function nlBase(texto) {
     const m = pred.sitios.find(r => r.sitio_id === "gran-malecon");
     const alt = pred.sitios.filter(r => r.estado === "verde" && r.sitio_id !== "gran-malecon").slice(0, 3);
     return {
-      pregunta: texto,
+      pregunta: textoAnon,
       respuesta: `El Malecon esta al ${Math.round(m.ocupacion_pct * 100)} % a las 18:00. Activa Transmetro hacia la zona, abre parqueaderos temporales y desvia a: ${alt.map(r => nombreDe(r.sitio_id)).join(", ")}.`,
       sql: null,
       filas: alt.map(r => ({ sitio: nombreDe(r.sitio_id), estado: r.estado, visitors: r.visitantes })),
@@ -511,7 +727,7 @@ async function nlBase(texto) {
   if (/parqueadero|parking/.test(q)) {
     const t = await getTransporteRaw();
     return {
-      pregunta: texto,
+      pregunta: textoAnon,
       respuesta: `Hay ${t.parqueaderos.length} parqueaderos en el mapa, ${t.parqueaderos.filter(p => p.temporal).length} de ellos temporales para eventos.`,
       sql: null,
       filas: t.parqueaderos.map(p => ({ nombre: p.nombre, cupos: p.cupos, temporal: p.temporal ? "si" : "no" })),
@@ -521,7 +737,7 @@ async function nlBase(texto) {
   if (/visitante|visitantes|cuanto|cuantas/.test(q)) {
     const total = pred.sitios.reduce((s, r) => s + r.visitantes, 0);
     return {
-      pregunta: texto,
+      pregunta: textoAnon,
       respuesta: `Se estiman ${Math.round(total)} visitantes en la ciudad a las 18:00 (simulado).`,
       sql: null,
       filas: pred.sitios.slice(0, 10).map(r => ({ sitio: nombreDe(r.sitio_id), visitantes: r.visitantes, estado: r.estado })),
@@ -529,7 +745,7 @@ async function nlBase(texto) {
     };
   }
   return {
-    pregunta: texto,
+    pregunta: textoAnon,
     respuesta: "No entendi, prueba con: que sitios estan en rojo, cuantos visitantes hay en playa, que hago con el Malecon a las 6 pm, o donde abro parqueaderos.",
     sql: null,
     filas: [],
@@ -626,5 +842,7 @@ export const mocks = {
     mae: null, mape: null, accuracy_semaforo: null,
     modelo: "simulado",
     nota: "Modelo no disponible en modo mock."
-  })
+  }),
+  postVoz: async (params = {}) => registrarVozLocal(params.texto, params),
+  getVocesAgregado: async () => getVocesAgregadoLocal()
 };

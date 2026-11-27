@@ -276,3 +276,25 @@ class CierreVia(Base):
     aproximado: Mapped[bool] = mapped_column(Boolean, default=True)
 
     evento: Mapped[Evento | None] = relationship(back_populates="cierres")
+
+
+class Voz(Base):
+    """Opinion de un turista. Solo texto YA anonimizado."""
+
+    __tablename__ = "voces"
+    __table_args__ = (
+        CheckConstraint("hora BETWEEN 0 AND 23", name="ck_voces_hora"),
+        CheckConstraint(
+            "tono IN ('positivo', 'neutral', 'negativo')",
+            name="ck_voces_tono",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    texto_anonimizado: Mapped[str] = mapped_column(String(500), nullable=False)
+    tema: Mapped[str] = mapped_column(String(40), nullable=False, default="otro")
+    tono: Mapped[str] = mapped_column(String(20), nullable=False, default="neutral")
+    sitio: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    zona: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    hora: Mapped[int] = mapped_column(Integer, nullable=False, default=18)
+    fecha: Mapped[str] = mapped_column(String(10), nullable=False, default="2026-11-26")

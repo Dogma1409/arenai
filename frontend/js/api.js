@@ -166,8 +166,32 @@ export async function chatAgente(params = {}) {
   return conBackend("chatAgente", "/agente/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(params)
+    body: JSON.stringify(params),
+    __args: [params]
   });
+}
+
+/** postVoz({texto, sitio, zona, hora, fecha}) -> voz anonimizada */
+export async function postVoz(params = {}) {
+  if (esMock("postVoz")) return mocks.postVoz(params);
+  return conBackend("postVoz", "/voces", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      texto: params.texto,
+      sitio: params.sitio,
+      zona: params.zona,
+      hora: params.hora,
+      fecha: params.fecha
+    }),
+    __args: [params]
+  });
+}
+
+/** getVocesAgregado() -> {total, por_tema, por_tono, por_zona} sin voces individuales */
+export async function getVocesAgregado(params = {}) {
+  if (esMock("getVocesAgregado")) return mocks.getVocesAgregado(params);
+  return conBackend("getVocesAgregado", `/voces/agregado?${qs(params)}`, { __args: [params] });
 }
 
 /** getRutaDatos({origenId, destinoId}) -> ruta a pie (simulada: seguridad y recomendacion) */

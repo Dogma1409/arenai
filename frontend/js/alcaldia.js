@@ -1,9 +1,16 @@
 // ArenAI · alcaldia.js — Centro de inteligencia (KPIs, graficas, alertas, NL)
 import { CATEGORIAS } from "./config.js";
-import { estado, emit } from "./state.js";
-import { getKpis, getAlertas, preguntarNL, atenderAlerta } from "./api.js";
+import { estado, emit, on } from "./state.js";
+import { getKpis, getAlertas, preguntarNL, atenderAlerta, getVocesAgregado } from "./api.js";
 import { t, getIdioma } from "./i18n.js";
 import { enfocarSitio, refrescarCapas } from "./map.js";
+function escaparHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 const $ = (id) => document.getElementById(id);
 let chartCat = null, chartHoras = null;
@@ -18,7 +25,91 @@ export async function pintarKpis() {
     <div class="kpi ${kpis.sitios_rojo ? "rojo" : "verde"}"><div class="val">${kpis.sitios_rojo}</div><div class="lbl">${t("alc.kpi.rojos")}</div></div>
     <div class="kpi ${kpis.ocupacion_promedio_pct > .6 ? "amarillo" : "verde"}"><div class="val">${Math.round(kpis.ocupacion_promedio_pct * 100)} %</div><div class="lbl">${t("alc.kpi.ocupacion")}</div></div>
     <div class="kpi ${kpis.alertas_activas ? "rojo" : "verde"}"><div class="val">${kpis.alertas_activas}</div><div class="lbl">${t("alc.kpi.alertas")}</div></div>`;
+  void pintarVoces();
   return kpis;
+}
+
+function asegurarBloqueVoces() {
+  let cont = $("alc-voces");
+  if (cont) return cont;
+  const vista = $("vista-alcaldia");
+  if (!vista) return null;
+  const sec = document.createElement("section");
+  sec.className = "bloque";
+  sec.id = "alc-voces-bloque";
+  sec.innerHTML = `
+    <h2><span id="alc-voces-titulo">${escaparHtml(t("alc.vocesTitulo"))}</span>
+      <span class="nota-sim">${escaparHtml(t("chip.simulado"))}</span></h2>
+    <p class="voces-nota" id="alc-voces-nota">${escaparHtml(t("alc.vocesNota"))}</p>
+    <div id="alc-voces"></div>`;
+  const primer = vista.querySelector(".bloque");
+  if (primer && primer.nextSibling) vista.insertBefore(sec, primer.nextSibling);
+  else vista.appendChild(sec);
+  return $("alc-voces");
+}
+
+export async function pintarVoces() {
+  let cont;
+  try {
+    cont = asegurarBloqueVoces();
+  } catch (e) {
+    console.warn("[arenai] no se pudo crear el bloque de voces", e);
+    return;
+  }
+  if (!cont) return;
+  const titulo = $("alc-voces-titulo");
+  const nota = $("alc-voces-nota");
+  if (titulo) titulo.textContent = t("alc.vocesTitulo");
+  if (nota) nota.textContent = t("alc.vocesNota");
+  try {
+    const agg = await getVocesAgregado({ fecha: estado.fecha });
+    if (!agg || !agg.total) {
+      cont.innerHTML = `<p class="voces-vacio">${escaparHtml(t("alc.vocesVacio"))}</p>`;
+      return;
+    }
+    const filasTema = (agg.por_tema || []).map((r) => `
+      <tr>
+        <td>${escaparHtml(r.tema)}</td>
+        <td>${Number(r.n)}</td>
+        <td>${Number(r.pct_negativo)} %</td>
+      </tr>`).join("");
+    const filasTono = (agg.por_tono || []).map((r) => `
+      <tr>
+        <td>${escaparHtml(r.tono)}</td>
+        <td>${Number(r.n)}</td>
+      </tr>`).join("");
+    const filasZona = (agg.por_zona || []).map((r) => `
+      <tr>
+        <td>${escaparHtml(r.zona)}</td>
+        <td>${escaparHtml(r.tema_dominante)}</td>
+        <td>${Number(r.n)}</td>
+        <td>${Number(r.pct_negativo)} %</td>
+      </tr>`).join("");
+    cont.innerHTML = `
+      <div class="voces-agregado">
+        <div class="voces-total">${Number(agg.total)} ${escaparHtml(t("alc.vocesN"))}</div>
+        <table class="tabla-simple">
+          <thead><tr><th>${escaparHtml(t("alc.vocesTema"))}</th>
+            <th>${escaparHtml(t("alc.vocesN"))}</th>
+            <th>${escaparHtml(t("alc.vocesNeg"))}</th></tr></thead>
+          <tbody>${filasTema}</tbody>
+        </table>
+        <table class="tabla-simple">
+          <thead><tr><th>${escaparHtml(t("alc.vocesTono"))}</th>
+            <th>${escaparHtml(t("alc.vocesN"))}</th></tr></thead>
+          <tbody>${filasTono}</tbody>
+        </table>
+        <table class="tabla-simple">
+          <thead><tr><th>${escaparHtml(t("alc.vocesZona"))}</th>
+            <th>${escaparHtml(t("alc.vocesTema"))}</th>
+            <th>${escaparHtml(t("alc.vocesN"))}</th>
+            <th>${escaparHtml(t("alc.vocesNeg"))}</th></tr></thead>
+          <tbody>${filasZona}</tbody>
+        </table>
+      </div>`;
+  } catch (e) {
+    cont.innerHTML = `<p class="voces-vacio">${escaparHtml(t("alc.vocesVacio"))}</p>`;
+  }
 }
 
 // ---------- graficas ----------
@@ -203,7 +294,7 @@ export function exportarCSV() {
     `alertas_activas,${k.alertas_activas}`
   ] : [];
   const csv = [cab.join(","), ...filas.map(f => f.join(",")), ...resumen].join("\n");
-  const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = `arenai-alertas-${estado.fecha}-${estado.hora}h.csv`;
@@ -211,3 +302,5 @@ export function exportarCSV() {
   URL.revokeObjectURL(a.href);
   emit("toast", t("alc.exportado"));
 }
+
+on("voces-nueva", () => pintarVoces());

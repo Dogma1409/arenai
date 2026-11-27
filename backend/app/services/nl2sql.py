@@ -19,6 +19,8 @@ import re
 import time
 from datetime import date
 
+from .privacidad import anonimizar, recortar
+
 # categorias que el usuario puede pedir en español
 CATEGORIAS_ES = {
     "playa": "playa", "playas": "playa", "mar": "playa",
@@ -229,6 +231,7 @@ def _consultar_llm(pregunta: str, contexto: str, proveedor: str, modelo: str) ->
 def responder(db, pregunta: str, fecha: str, hora: int, escenario: str) -> dict:
     """Responde una pregunta sobre la prediccion vigente."""
     t0 = time.time()
+    pregunta = anonimizar(recortar(pregunta))
     filtro = _interpretar(pregunta)
     if filtro["hora"] is not None:
         hora = filtro["hora"]

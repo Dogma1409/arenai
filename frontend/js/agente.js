@@ -2,6 +2,7 @@
 import { CATEGORIAS } from "./config.js";
 import { estado, emit } from "./state.js";
 import { planearItinerario, chatAgente } from "./api.js";
+import { anonimizar, recortarTexto, escaparHtml } from "./mocks.js";
 import { t, getIdioma } from "./i18n.js";
 import { refrescarCapas, enfocarSitio } from "./map.js";
 
@@ -103,10 +104,10 @@ export function pintarItinerario(it) {
               <div style="margin-top:3px"><span class="badge-estado ${it2.estado_prediccion}" style="color:${colorEstado(it2.estado_prediccion)};background:${colorEstado(it2.estado_prediccion)}22">${it2.estado_prediccion}</span></div>
               <div class="mot">${it2.motivo}</div>
               ${it2.costo_cop ? `<div class="costo">${Math.round(it2.costo_cop).toLocaleString("es-CO")} COP</div>` : `<div class="costo">Gratis</div>`}
-              ${it2.reemplazo_de ? `<div class="it-reemplazo">🔁 ${t("ag.reemplazo", { de: nombreDe(it2.reemplazo_de.sitio_id), a: nombreDe(it2.sitio_id) })}</div>` : ""}
+              ${it2.reemplazo_de ? `<div class="it-reemplazo">${t("ag.reemplazo", { de: nombreDe(it2.reemplazo_de.sitio_id), a: nombreDe(it2.sitio_id) })}</div>` : ""}
             </div>
           </div>
-          ${d.tramos && d.tramos[i] ? `<div class="it-tramo">↳ ${t("ag.tramo")}: ${d.tramos[i].modo === "a_pie" ? t("ag.modo.a_pie") : t("ag.modo.transmetro_taxi")} · ${(d.tramos[i].distancia_m / 1000).toFixed(1)} km</div>` : ""}
+          ${d.tramos && d.tramos[i] ? `<div class="it-tramo">-> ${t("ag.tramo")}: ${d.tramos[i].modo === "a_pie" ? t("ag.modo.a_pie") : t("ag.modo.transmetro_taxi")} · ${(d.tramos[i].distancia_m / 1000).toFixed(1)} km</div>` : ""}
         `).join("")}
       </div>`).join("")}
     ${it.notas && it.notas.length ? `<div class="it-dia"><h3>${t("ag.notas")}</h3>${it.notas.map(n => `<div style="font-size:11px;color:var(--muted)">• ${n}</div>`).join("")}</div>` : ""}`;
@@ -158,7 +159,7 @@ function descargar(it, nombreDe) {
 // ============================================================
 export async function enviarChat(texto) {
   const input = $("chat-input");
-  const pregunta = (texto ?? input.value).trim();
+  const pregunta = recortarTexto(texto ?? input.value);
   if (!pregunta) return;
   input.value = "";
 
@@ -169,8 +170,18 @@ export async function enviarChat(texto) {
   hist.scrollTop = hist.scrollHeight;
 
   try {
-    const r = await chatAgente({ mensajes: estado.mensajes, idioma: estado.idioma });
+    const paraModelo = estado.mensajes.map((m) => (
+      m.rol === "usuario" ? { ...m, texto: anonimizar(recortarTexto(m.texto)) } : m
+    ));
+    const r = await chatAgente({
+      mensajes: paraModelo,
+      idioma: estado.idioma,
+      hora: estado.hora,
+      fecha: estado.fecha,
+      sitio: estado.sitioSeleccionado
+    });
     estado.mensajes.push({ rol: "agente", texto: r.respuesta });
+    if (r.voz) emit("voces-nueva", r.voz);
     // acciones: mostrar sitio o ruta
     for (const a of r.acciones || []) {
       if (a.tipo === "mostrar_sitio" && a.payload?.sitio_id) {
@@ -188,7 +199,7 @@ export async function enviarChat(texto) {
 export function pintarChat() {
   const hist = $("chat-hist");
   hist.innerHTML = estado.mensajes.map(m =>
-    `<div class="msg ${m.rol === "usuario" ? "usuario" : "agente"}">${m.texto}</div>`
+    `<div class="msg ${m.rol === "usuario" ? "usuario" : "agente"}">${escaparHtml(m.texto)}</div>`
   ).join("");
   hist.scrollTop = hist.scrollHeight;
 }
