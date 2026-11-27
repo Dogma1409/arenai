@@ -6,13 +6,14 @@ const oyentes = new Map();
 export const estado = {
   // navegacion
   vista: "mapa",                 // mapa | alcaldia | agente
-  idioma: "es",                  // es | en
+  idioma: "es",                  // UI: es | en
+  idiomaMic: "es-CO",            // SpeechRecognition (selector junto al mic)
   modoAccesible: false,
 
   // tiempo y escenario
-  hora: 18,
-  fecha: "2026-11-26",
-  escenario: "boca",             // normal | boca | partido
+  hora: 15,
+  fecha: "2026-12-05",
+  escenario: "mundial",          // normal | mundial | partido
   reproduciendo: false,
 
   // filtros
@@ -29,10 +30,18 @@ export const estado = {
     transmetro: false,
     parqueaderos: false,
     seguridad: false,
-    satelite: false,       // Esri World Imagery a viewport completo (apagado por defecto)
-    eventos: true,        // encendida por defecto (anexo de David)
-    cierres: true         // encendida por defecto (anexo de David)
+    satelite: false,
+    eventos: true,
+    cierres: true,
+    vistaSemaforo: true,
+    vocesMapa: false
   },
+  chatAbierto: true,
+  vozSilenciada: false,
+  modoPresentacion: false,
+  guiaItin: { paso: 0 },
+  vocesSeed: [],
+  filtroHoraVoces: "todas",
 
   // eventos (Fase 2)
   eventos: [],
@@ -50,6 +59,13 @@ export const estado = {
   rutaActiva: null,
   itinerario: null,
   rutaEnMapa: null,
+  rutaGastroId: null,
+  paradasItinerario: [],
+  partidaItinerario: null,
+  itinerarioActivo: false,
+  eligiendoPartida: false,
+  origenUsuario: null,
+  origenPedido: false,
 
   // chat
   mensajes: [],

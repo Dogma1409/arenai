@@ -134,13 +134,84 @@ export function sitiosVisibles() {
   });
 }
 
+function sitioEsProx(s) {
+  const capa = String(s.capa || "").toLowerCase();
+  const est = String(s.estado || "").toLowerCase();
+  return capa === "proximamente" || est === "apertura_gradual" || est === "en_obra" || est === "planeado";
+}
+
+function agruparFilas(filas, zoom) {
+  if (zoom >= 13.6 || filas.length < 12) {
+    return { puntos: filas, clusters: [] };
+  }
+  const cell = zoom >= 12.8 ? 0.012 : 0.022;
+  const grupos = new Map();
+  for (const f of filas) {
+    const k = `${Math.round(f.posicion[1] / cell)}_${Math.round(f.posicion[0] / cell)}`;
+    if (!grupos.has(k)) grupos.set(k, []);
+    grupos.get(k).push(f);
+  }
+  const puntos = [];
+  const clusters = [];
+  for (const g of grupos.values()) {
+    if (g.length === 1) { puntos.push(g[0]); continue; }
+    const lng = g.reduce((s, x) => s + x.posicion[0], 0) / g.length;
+    const lat = g.reduce((s, x) => s + x.posicion[1], 0) / g.length;
+    clusters.push({
+      id: `cluster-${g[0].id}`,
+      posicion: [lng, lat],
+      n: g.length,
+      ids: g.map(x => x.id),
+      color: [214, 40, 40, 230]
+    });
+  }
+  return { puntos, clusters };
+}
+
+function sitiosParaFilas() {
+  if (!estado.itinerarioActivo) return sitiosVisibles();
+  const porId = new Map((datosSitios || []).map(s => [s.id, s]));
+  const lista = [];
+  const vistos = new Set();
+  for (const p of estado.paradasItinerario || []) {
+    if (!p?.id || vistos.has(p.id)) continue;
+    vistos.add(p.id);
+    lista.push(porId.get(p.id) || p);
+  }
+  const part = estado.partidaItinerario;
+  if (part?.sitioId && !vistos.has(part.sitioId)) {
+    const s = porId.get(part.sitioId);
+    if (s) lista.push(s);
+  }
+  return lista.filter(s => s && s.lat != null && s.lng != null);
+}
+
+function filaPartidaGps() {
+  const p = estado.partidaItinerario;
+  if (!estado.itinerarioActivo || !p || p.tipo !== "gps") return null;
+  if (p.lat == null || p.lng == null) return null;
+  return {
+    id: "__partida-gps__",
+    posicion: [p.lng, p.lat],
+    z: zFlotante("partida-gps"),
+    color: RGB_ESTADO.sin_datos,
+    estado: "sin_datos",
+    nombre: "Partida",
+    categoria: "partida",
+    visitantes: 0,
+    ocupacion_pct: 0,
+    capacidad: 0,
+    icono: iconoDe(null, "partida")
+  };
+}
+
 /** Une prediccion con los sitios visibles para las capas */
 function filasOcupacion() {
   const predMap = new Map();
   if (prediccionActual && Array.isArray(prediccionActual.sitios)) {
     for (const r of prediccionActual.sitios) predMap.set(r.sitio_id, r);
   }
-  return sitiosVisibles().map(s => {
+  const filas = sitiosParaFilas().map(s => {
     const r = predMap.get(s.id);
     const ocupacion_pct = r ? r.ocupacion_pct : 0;
     const est = r ? (r.estado || "sin_datos") : "sin_datos";
@@ -158,6 +229,9 @@ function filasOcupacion() {
       icono: iconoDe(s.id, s.categoria)
     };
   });
+  const gps = filaPartidaGps();
+  if (gps) filas.push(gps);
+  return filas;
 }
 
 function asegurarCapaSatelite() {
@@ -190,15 +264,39 @@ function asegurarCapaSatelite() {
 
 // ---------- capas deck.gl ----------
 function capasDeck() {
-  const filas = filasOcupacion();
-  const visibles = new Set(filas.map(f => f.id));
-  const zoom = mapa ? mapa.getZoom() : 12;
+  const todas = filasOcupacion();
+  const zoom = mapa ? mapa.getZoom() : 13;
+  const agrupado = estado.itinerarioActivo
+    ? { puntos: todas, clusters: [] }
+    : agruparFilas(todas, zoom);
+  const filas = agrupado.puntos;
+  const clusters = agrupado.clusters;
+  const visibles = new Set(todas.map(f => f.id));
+  const numerosItin = estado.itinerarioActivo
+    ? (estado.paradasItinerario || []).map((p, i) => {
+        const f = filas.find(x => x.id === p.id);
+        const lng = f ? f.posicion[0] : p.lng;
+        const lat = f ? f.posicion[1] : p.lat;
+        if (lng == null || lat == null) return null;
+        return {
+          id: `itin-n-${p.id}`,
+          posicion: [lng, lat],
+          z: f ? f.z : 78,
+          n: String(i + 1)
+        };
+      }).filter(Boolean)
+    : [];
   const pulso = !soloZoomAlto || zoom >= 13;
+  const semaforoOn = estado.vista !== "alcaldia" || estado.capas.vistaSemaforo !== false;
 
   const ruta = estado.rutaEnMapa;
-  const datosRuta = ruta && ruta.geometria
-    ? [{ path: ruta.geometria.map(p => [p[0], p[1]]) }]
-    : [];
+  let datosRuta = [];
+  if (ruta && Array.isArray(ruta.paths) && ruta.paths.length) {
+    datosRuta = ruta.paths;
+  } else if (ruta && ruta.geometria) {
+    const colorRuta = ruta.avisoSeguridad ? [244, 196, 48, 250] : [29, 111, 163, 250];
+    datosRuta = [{ path: ruta.geometria.map(p => [p[0], p[1]]), color: colorRuta }];
+  }
 
   const arcos = [];
   if (alternativaIds.size) {
@@ -217,29 +315,59 @@ function capasDeck() {
     }
   }
 
-  const capaSeguridad = estado.capas.seguridad
-    ? datosCapas.zonas.map(z => ({
-        posicion: [z.centro[0], z.centro[1]],
-        radio: z.radio_m,
-        color: z.puntaje >= 4 ? [214, 40, 40, 55] : z.puntaje <= 2 ? [42, 157, 75, 45] : [244, 196, 48, 48],
-        z
-      }))
+  const capaSeguridad = [];
+  const capaVoces = (estado.vista === "alcaldia" && estado.capas.vocesMapa && estado.vocesAgg)
+    ? (estado.vocesAgg.por_zona || []).map(z => {
+        const sitio = datosSitios.find(s => s.nombre === z.zona || s.id === z.zona);
+        if (!sitio) return null;
+        const t = z.tema_dominante;
+        const color = t === "transporte" ? [201, 132, 18, 90]
+          : t === "seguridad" ? [214, 40, 40, 90]
+          : t === "comida" ? [139, 69, 19, 90]
+          : [29, 111, 163, 80];
+        return { posicion: [sitio.lng, sitio.lat], n: z.n, color, zona: z.zona };
+      }).filter(Boolean)
     : [];
 
   const seleccionado = filas.filter(f => f.id === estado.sitioSeleccionado);
 
   const capas = [
     new deckgl.ScatterplotLayer({
-      id: "seguridad",
-      data: capaSeguridad,
+      id: "voces-zonas",
+      data: capaVoces,
       getPosition: d => d.posicion,
-      getRadius: d => d.radio,
+      getRadius: 90,
       radiusUnits: "meters",
       stroked: true,
       filled: true,
       getFillColor: d => d.color,
-      getLineColor: [90, 80, 55, 150],
+      getLineColor: [139, 69, 19, 180],
       lineWidthMinPixels: 1,
+      pickable: false
+    }),
+    new deckgl.ScatterplotLayer({
+      id: "clusters",
+      data: clusters,
+      getPosition: d => d.posicion,
+      getRadius: 22,
+      radiusUnits: "pixels",
+      filled: true,
+      stroked: true,
+      getFillColor: [214, 40, 40, 220],
+      getLineColor: [255, 255, 255, 255],
+      lineWidthMinPixels: 2,
+      pickable: true
+    }),
+    new deckgl.TextLayer({
+      id: "clusters-n",
+      data: clusters,
+      getPosition: d => d.posicion,
+      getText: d => String(d.n),
+      getSize: 14,
+      getColor: [255, 255, 255, 255],
+      fontFamily: "Montserrat, sans-serif",
+      fontWeight: 700,
+      billboard: true,
       pickable: true
     }),
     new deckgl.ScatterplotLayer({
@@ -258,7 +386,7 @@ function capasDeck() {
     }),
     new deckgl.ScatterplotLayer({
       id: "aros-sitios",
-      data: filas,
+      data: semaforoOn ? filas : [],
       getPosition: d => d.posicion,
       getRadius: d => {
         if (d.estado !== "rojo" || !pulso) return ARO_M;
@@ -301,10 +429,30 @@ function capasDeck() {
       getIcon: d => d.icono,
       getPosition: d => [d.posicion[0], d.posicion[1], d.z],
       getSize: d => (hoverId === d.id ? ICON_PX * 1.2 : ICON_PX),
+      getColor: d => d.estado === "proximamente" ? [155, 155, 155, 255] : [255, 255, 255, 255],
       sizeUnits: "pixels",
       sizeMinPixels: 28,
       sizeMaxPixels: 72,
-      updateTriggers: { getPosition: tiempoAnim, getSize: hoverId }
+      updateTriggers: { getPosition: tiempoAnim, getSize: hoverId, getColor: [estado.hora, estado.escenario] }
+    }),
+    new deckgl.TextLayer({
+      id: "itin-numeros",
+      data: numerosItin,
+      parameters: { depthTest: false },
+      getPosition: d => [d.posicion[0], d.posicion[1], d.z],
+      getText: d => d.n,
+      getSize: 15,
+      getColor: [255, 255, 255, 255],
+      getPixelOffset: [0, 22],
+      fontFamily: "Montserrat, sans-serif",
+      fontWeight: 700,
+      characterSet: "0123456789",
+      billboard: true,
+      background: true,
+      getBackgroundColor: [29, 111, 163, 235],
+      backgroundPadding: [6, 3, 6, 3],
+      pickable: false,
+      updateTriggers: { getPosition: tiempoAnim, getText: numerosItin.map(d => d.n).join(",") }
     }),
     new deckgl.TextLayer({
       id: "nombres",
@@ -330,12 +478,13 @@ function capasDeck() {
       id: "rutas",
       data: datosRuta,
       getPath: d => d.path,
-      getColor: [29, 111, 163, 250],
+      getColor: d => d.color || [29, 111, 163, 250],
       getWidth: 5,
       widthUnits: "pixels",
       widthMinPixels: 3,
       jointRounded: true,
-      capRounded: true
+      capRounded: true,
+      pickable: false
     }),
     new deckgl.ArcLayer({
       id: "desvios",
@@ -357,8 +506,8 @@ function capasDeck() {
       id: "informal",
       data: datosCapas.negocios.filter(n => visibles.has(n.sitio_id)),
       getPosition: d => [d.lng, d.lat],
-      getRadius: 42,
-      radiusUnits: "meters",
+      getRadius: 7,
+      radiusUnits: "pixels",
       getFillColor: [233, 216, 166, 235],
       getLineColor: [255, 255, 255, 240],
       lineWidthMinPixels: 1,
@@ -371,8 +520,8 @@ function capasDeck() {
       id: "reciclaje",
       data: datosCapas.reciclaje,
       getPosition: d => [d.lng, d.lat],
-      getRadius: 58,
-      radiusUnits: "meters",
+      getRadius: 7,
+      radiusUnits: "pixels",
       getFillColor: [42, 157, 75, 230],
       getLineColor: [255, 255, 255, 255],
       lineWidthMinPixels: 2.5,
@@ -385,8 +534,8 @@ function capasDeck() {
       id: "transmetro",
       data: datosCapas.transmetro,
       getPosition: d => [d.lng, d.lat],
-      getRadius: 52,
-      radiusUnits: "meters",
+      getRadius: 7,
+      radiusUnits: "pixels",
       getFillColor: [214, 40, 40, 235],
       getLineColor: [255, 255, 255, 220],
       lineWidthMinPixels: 1.5,
@@ -399,8 +548,8 @@ function capasDeck() {
       id: "parqueaderos",
       data: datosCapas.parqueaderos,
       getPosition: d => [d.lng, d.lat],
-      getRadius: 66,
-      radiusUnits: "meters",
+      getRadius: 8,
+      radiusUnits: "pixels",
       getFillColor: [29, 111, 163, 230],
       getLineColor: [90, 80, 55, 190],
       lineWidthMinPixels: 1.5,
@@ -513,8 +662,7 @@ export function iniciarMapa() {
     if (iniciado || !mapa) return;
     if (!mapa.isStyleLoaded()) return;
     iniciado = true;
-    try { agregarEdificios3D(); } catch (e) { console.warn("[mapa] edificios 3D:", e.message); }
-    try { asegurarCapaSatelite(); } catch (e) { console.warn("[mapa] satelite:", e.message); }
+        try { asegurarCapaSatelite(); } catch (e) { console.warn("[mapa] satelite:", e.message); }
     try {
       overlay = new deckgl.MapboxOverlay({ interleaved: true, layers: capasDeck() });
       mapa.addControl(overlay);
@@ -532,7 +680,6 @@ export function iniciarMapa() {
   };
 
   mapa.on("style.load", () => {
-    try { agregarEdificios3D(); } catch (e) { console.warn("[mapa] edificios 3D:", e.message); }
     try { asegurarCapaSatelite(); } catch (e) { console.warn("[mapa] satelite:", e.message); }
     iniciar();
   });
@@ -600,7 +747,7 @@ function agregarEdificios3D() {
   }
 }
 
-const LAYER_SITIOS = ["iconos-sitios", "aros-sitios", "flechas-sitios"];
+const LAYER_SITIOS = ["iconos-sitios", "aros-sitios", "flechas-sitios", "clusters", "clusters-n"];
 
 // ---------- interaccion ----------
 function conectarInteraccion() {
@@ -633,7 +780,11 @@ function conectarInteraccion() {
   mapa.on("click", (e) => {
     if (!overlay) return;
     const info = overlay.pickObject({ x: e.point.x, y: e.point.y, radius: 10, layerIds: LAYER_SITIOS });
-    if (info && info.object && info.object.id) {
+    if (info && info.object && info.object.ids) {
+      mapa.flyTo({ center: info.object.posicion, zoom: Math.max(mapa.getZoom(), 14.2), duration: 700 });
+      return;
+    }
+    if (info && info.object && info.object.id && !String(info.object.id).startsWith("cluster-")) {
       emit("sitio-click", info.object.id);
       return;
     }
@@ -663,6 +814,24 @@ export function enfocarSitio(id) {
   const s = datosSitios.find(x => x.id === id);
   if (!s) return;
   mapa.flyTo({ center: [s.lng, s.lat], zoom: Math.max(mapa.getZoom(), 15), duration: 1200 });
+}
+
+/** Ajusta el mapa a los trazos de ruta (itinerario o gastro) sin tapar clics. */
+export function ajustarARuta(paths) {
+  if (!mapa || !Array.isArray(paths) || !paths.length) return;
+  const b = new maplibregl.LngLatBounds();
+  let n = 0;
+  for (const p of paths) {
+    const coords = p && p.path;
+    if (!Array.isArray(coords)) continue;
+    for (const c of coords) {
+      if (!c || c.length < 2) continue;
+      b.extend([c[0], c[1]]);
+      n++;
+    }
+  }
+  if (!n) return;
+  mapa.fitBounds(b, { padding: 72, duration: 1100, maxZoom: 15 });
 }
 
 /** Marca los 3 sitios alternativos en verde del escenario Boca */
