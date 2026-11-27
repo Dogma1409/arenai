@@ -627,3 +627,38 @@ body.accesible .aviso-offline { color: #16161A; }
 .voces-agregado .tabla-simple td {
   color: var(--texto);
 }
+
+.chip-gastro { background: #F7EFE4; color: #5A3A1C; border-color: #D9C4A3; }
+.chip-gastro[aria-pressed="true"] { background: #E8D3B5; color: #3D2412; }
+.gastro-titulo { font-size: 13px; font-weight: 700; color: #16161A; margin-bottom: 6px; }
+.gastro-desc, .gastro-meta, .gastro-aviso { font-size: 11px; color: #4A4A52; line-height: 1.45; margin: 0 0 8px; }
+.gastro-aviso { background: #FFF6E8; border: 1px solid #E8D3B5; border-radius: 8px; padding: 8px 10px; color: #5A3A1C; }
+.gastro-lbl { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #6E6E78; font-weight: 700; margin: 8px 0 4px; }
+.gastro-ol, .gastro-ul { margin: 0 0 8px; padding-left: 18px; font-size: 12px; color: #16161A; }
+.gastro-prox { color: #6E6E78; }
+.link-sitio { background: none; border: 0; padding: 0; color: #8A4B12; font-weight: 650; cursor: pointer; text-decoration: underline; }
+
+
+/* Ficha: Como llegar (servicio publico + a pie < 2 km) */
+.llegar-ficha { display: flex; flex-direction: column; gap: 8px; }
+.llegar-lbl {
+  font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted-2); font-weight: 700;
+}
+.llegar-fila { display: flex; flex-wrap: wrap; gap: 6px; }
+.llegar-fila a, .llegar-fila button {
+  flex: 1 1 30%; min-width: 88px; padding: 8px 10px;
+  border-radius: var(--radio-sm); border: 1px solid var(--borde);
+  background: var(--blanco); color: #16161A;
+  font-size: 11.5px; font-weight: 600; text-align: center;
+  text-decoration: none; cursor: pointer;
+}
+.llegar-fila a:hover, .llegar-fila button:hover {
+  background: var(--fondo-arena); border-color: var(--borde-fuerte);
+}
+.llegar-maps { display: block; text-align: center; }
+.llegar-nota { font-size: 10.5px; color: var(--muted-2); line-height: 1.4; }
+.sugerencia-rojo {
+  background: #FFF8E8; border: 1px solid #E8D3B5; border-radius: 8px;
+  padding: 8px 10px; font-size: 11px; color: #16161A; line-height: 1.45;
+}

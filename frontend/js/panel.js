@@ -1,12 +1,99 @@
 // ArenAI · panel.js — panel izquierdo (filtros y capas) y ficha del sitio
-import { CATEGORIAS, ETIQUETA_SEGURIDAD } from "./config.js";
+import { CATEGORIAS, ETIQUETA_SEGURIDAD, MAPA } from "./config.js";
 import { estado, on, emit, alternarCategoria, limpiarCategorias, alternarCapa } from "./state.js";
-import { getNegocios, getPrecios, getReciclaje, getSerie } from "./api.js";
-import { tramarRuta } from "./rutas.js";
+import { getNegocios, getPrecios, getReciclaje, getSerie, getVocesAgregado } from "./api.js";
+import { tramarRutaDesdeCoords } from "./rutas.js";
 import { t, tCategoria, getIdioma } from "./i18n.js";
 import { sitiosVisibles, enfocarSitio, refrescarCapas, getDatosCapas } from "./map.js";
 
 const $ = (id) => document.getElementById(id);
+
+const DIST_PIE_M = 2000;
+const RADIO_ORIGEN_USUARIO_M = 40000;
+
+function escHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function haversineM(a, b) {
+  const R = 6371000;
+  const rad = d => d * Math.PI / 180;
+  const dLat = rad(b.lat - a.lat);
+  const dLng = rad(b.lng - a.lng);
+  const x = Math.sin(dLat / 2) ** 2
+    + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(x)));
+}
+
+function origenCentro() {
+  const c = MAPA.barranquilla.centro;
+  return { lat: c[1], lng: c[0], fuente: "centro" };
+}
+
+/** Partida: geolocalizacion si esta cerca de Barranquilla; si no, centro de la ciudad. */
+function origenPartida() {
+  const centro = origenCentro();
+  const u = estado.origenUsuario;
+  if (u && u.lat != null && u.lng != null && haversineM(u, centro) <= RADIO_ORIGEN_USUARIO_M) {
+    return { lat: u.lat, lng: u.lng, fuente: "usuario" };
+  }
+  return centro;
+}
+
+function pedirOrigenUsuario() {
+  if (estado.origenPedido || !navigator.geolocation) return;
+  estado.origenPedido = true;
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      estado.origenUsuario = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      if (estado.sitioSeleccionado) pintarFicha(estado.sitioSeleccionado);
+    },
+    () => {},
+    { enableHighAccuracy: false, timeout: 4000, maximumAge: 300000 }
+  );
+}
+
+function parseHoraToken(tok) {
+  const m = String(tok).trim().match(/(\d{1,2})(?::(\d{2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)?/i);
+  if (!m) return null;
+  let h = Number(m[1]);
+  const min = m[2] ? Number(m[2]) : 0;
+  const ap = (m[3] || "").toLowerCase().replace(/[\s.]/g, "");
+  if (ap === "pm" && h < 12) h += 12;
+  if (ap === "am" && h === 12) h = 0;
+  return h + min / 60;
+}
+
+function sitioAbiertoAhora(horario, hora, fecha) {
+  if (!horario) return null;
+  const h = String(horario).toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+  if (h.includes("24 hora")) return true;
+  const re = /(\d{1,2}(?::\d{2})?\s*(?:a\.?\s*m\.?|p\.?\s*m\.?)?)\s*[-–]\s*(\d{1,2}(?::\d{2})?\s*(?:a\.?\s*m\.?|p\.?\s*m\.?))/gi;
+  const rangos = [];
+  let m;
+  while ((m = re.exec(h))) {
+    const a = parseHoraToken(m[1]);
+    const b = parseHoraToken(m[2]);
+    if (a != null && b != null) rangos.push([a, b]);
+  }
+  if (!rangos.length) return null;
+  for (const [a, b] of rangos) {
+    if (b > a) {
+      if (hora >= a && hora < b) return true;
+    } else if (hora >= a || hora < b) return true;
+  }
+  return false;
+}
+
+function etiquetaSemaforo(estadoS) {
+  if (estadoS === "verde") return t("sitio.semaforoVerde");
+  if (estadoS === "amarillo") return t("sitio.semaforoAmarillo");
+  if (estadoS === "rojo") return t("sitio.semaforoRojo");
+  return estadoS;
+}
+
 
 // ============================================================
 // PANEL IZQUIERDO
@@ -108,6 +195,18 @@ export async function pintarFicha(id) {
     ? sitio.foto
     : "./img/sitios/placeholder.svg";
 
+  const abierto = sitioAbiertoAhora(sitio.horario, estado.hora, estado.fecha);
+  const abiertoTxt = abierto == null
+    ? ""
+    : ` · ${abierto ? t("sitio.abiertoAhora") : t("sitio.cerradoAhora")}`;
+  const dest = `${sitio.lat},${sitio.lng}`;
+  const origen = origenPartida();
+  const originQ = `&origin=${origen.lat},${origen.lng}`;
+  const urlTransit = `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=transit${originQ}`;
+  const urlDriving = `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=driving${originQ}`;
+  const urlMaps = `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
+  pedirOrigenUsuario();
+
   cont.innerHTML = `
     <div style="padding:14px 14px 0">
       <img class="foto-sitio" src="${foto}" alt="Foto de ${sitio.nombre}" onerror="this.src='./img/sitios/placeholder.svg'">
@@ -120,19 +219,20 @@ export async function pintarFicha(id) {
 
       <div style="margin-top:12px">
         <div style="display:flex;justify-content:space-between;font-size:11px">
-          <span style="color:var(--muted-2)">${t("sitio.ocupacion")}</span>
-          <b style="color:${color}">${pred ? Math.round(pred.visitantes) : 0} / ${sitio.capacidad} · ${Math.round(occ * 100)} %</b>
+          <span style="color:var(--muted-2)">${t("sitio.ocupacion")} (${etiquetaSemaforo(estadoS)})</span>
+          <b style="color:${color}">${Math.round(occ * 100)} %</b>
         </div>
         <div class="barra-ocup"><i style="width:${Math.min(100, occ * 100)}%;background:${color}"></i></div>
       </div>
 
       <div style="margin-top:10px">
-        <div class="fila-dato"><span>${t("sitio.direccion")}</span><b>${sitio.direccion || "—"}</b></div>
-        <div class="fila-dato"><span>${t("sitio.horario")}</span><b>${sitio.horario || "—"}</b></div>
-        <div class="fila-dato"><span>${t("sitio.tarifa")}</span><b id="ficha-precios">${sitio.tarifa || "—"}</b></div>
-        <div class="fila-dato"><span>${t("sitio.accesible")}</span><b>${sitio.accesible ? "✅ " + t("sitio.accesible") : "⛔ " + t("sitio.noAccesible")}</b></div>
-        <div class="fila-dato"><span>${t("sitio.accesibleDetalle")}</span><b>${sitio.accesible_detalle || "—"}</b></div>
-        <div class="fila-dato"><span>${t("sitio.fuente")}</span><b>${sitio.fuente || "—"}</b></div>
+        <div class="fila-dato"><span>${t("sitio.calificacion")}</span><b>${escHtml(sitio.calificacion || sitio.rating || t("sitio.sinCalificacion"))}</b></div>
+        <div class="fila-dato"><span>${t("sitio.horario")}</span><b>${escHtml(sitio.horario || t("sitio.horarioSinDato"))}${abiertoTxt}</b></div>
+        <div class="fila-dato"><span>${t("sitio.tarifa")}</span><b id="ficha-precios">${escHtml(sitio.tarifa || "—")}</b></div>
+        <div class="fila-dato"><span>${t("sitio.direccion")}</span><b>${escHtml(sitio.direccion || "—")}</b></div>
+        <div class="fila-dato"><span>${t("sitio.accesible")}</span><b>${sitio.accesible ? t("sitio.accesible") : t("sitio.noAccesible")}</b></div>
+        <div class="fila-dato"><span>${t("sitio.accesibleDetalle")}</span><b>${escHtml(sitio.accesible_detalle || "—")}</b></div>
+        <div class="fila-dato"><span>${t("sitio.fuente")}</span><b>${escHtml(sitio.fuente || "—")}</b></div>
       </div>
     </div>
 
@@ -154,16 +254,27 @@ export async function pintarFicha(id) {
     <section class="bloque">
       <div style="display:flex;flex-direction:column;gap:7px">
         <button class="btn-accion primario" id="btn-agregar-itin">
-          <span>${t("sitio.agregarItinerario")}</span><span>＋</span>
+          <span>${t("sitio.agregarItinerario")}</span><span></span>
         </button>
-        <div>
-          <label class="campo" style="margin-bottom:6px"><span>${t("sitio.comoLlegar")}</span>
-            <select class="sel" id="sel-origen-ruta"></select>
-          </label>
-          <button class="btn-accion" id="btn-calcular-ruta"><span>${t("ruta.calcular")}</span><span>🚶</span></button>
-          <div id="ruta-resultado" style="margin-top:9px"></div>
+        <div class="llegar-ficha">
+          <div class="llegar-lbl">${t("sitio.comoLlegar")}</div>
+          <div class="llegar-lbl">${t("sitio.servicioPublico")}</div>
+          <div class="llegar-fila">
+            <a href="${urlTransit}" target="_blank" rel="noopener">${t("sitio.llegarBus")}</a>
+            <a href="${urlTransit}" target="_blank" rel="noopener">${t("sitio.llegarTransmetro")}</a>
+            <a href="${urlDriving}" target="_blank" rel="noopener">${t("sitio.llegarTaxi")}</a>
+          </div>
+          <div id="llegar-pie"></div>
+          <a class="btn-accion llegar-maps" href="${urlMaps}" target="_blank" rel="noopener">
+            <span>${t("sitio.abrirMaps")}</span><span></span>
+          </a>
+          <p class="llegar-nota" id="llegar-partida"></p>
         </div>
-        <button class="btn-accion" id="btn-alternativas"><span>${t("sitio.alternativas")}</span><span>🟢</span></button>
+        <section class="bloque" style="padding:0;margin:0">
+          <h2>${t("sitio.vocesTuristas")}</h2>
+          <p id="ficha-voces" class="llegar-nota">${t("sitio.vocesVacio")}</p>
+        </section>
+        <div id="sugerencia-rojo"></div>
         <div id="alternativas-lista"></div>
       </div>
     </section>`;
@@ -188,10 +299,9 @@ export async function pintarFicha(id) {
   try {
     const { precios } = await getPrecios(id);
     const el = $("ficha-precios");
-    if (!el) return;
-    if (!precios) {
+    if (el && !precios) {
       el.textContent = sitio.tarifa || "—";
-    } else {
+    } else if (el && precios) {
       const prom = precios.precio_promedio_cop || 0;
       const rango = precios.rango || {};
       const rangoTxt = rango.min === rango.max
@@ -214,44 +324,104 @@ export async function pintarFicha(id) {
       : `<li>—</li>`;
   } catch (e) { /* silencioso */ }
 
-  // selector de origen para la ruta
-  const sel = $("sel-origen-ruta");
-  const otros = sitiosVisibles().filter(s => s.id !== id);
-  sel.innerHTML = `<option value="">${t("ruta.origen")}…</option>` +
-    otros.map(s => `<option value="${s.id}">${s.nombre}</option>`).join("");
-
   $("btn-agregar-itin").addEventListener("click", () => {
     emit("agregar-itinerario", id);
   });
-  $("btn-calcular-ruta").addEventListener("click", async () => {
-    const origen = sel.value;
-    if (!origen) { $("ruta-resultado").innerHTML = `<p style="font-size:11px;color:var(--amarillo)">${t("ruta.sinRuta")}</p>`; return; }
-    try {
-      const ruta = await tramarRuta(origen, id);
-      estado.rutaEnMapa = ruta;
-      refrescarCapas();
-      const notaRuta = ruta.ruta_real
-        ? `<span class="nota-sim">${t("ruta.real")}</span>`
-        : `<span class="nota-approx">${ruta.nota_ruta || t("ruta.aproximada")}</span>`;
-      $("ruta-resultado").innerHTML = `
-        <div class="ruta-card">
-          <div class="ruta-metricas">
-            <div class="ruta-met"><div class="val">${(ruta.distancia_m / 1000).toFixed(1)} km</div><div class="lbl">${t("ag.distancia")}</div></div>
-            <div class="ruta-met"><div class="val">${ruta.tiempo_min} min</div><div class="lbl">${t("ag.tiempo")}</div></div>
-            <div class="ruta-met"><div class="val">${ruta.seguridad.puntaje}/5</div><div class="lbl">${t("ag.seguridad")}</div></div>
-          </div>
-          <div style="font-size:10.5px;color:var(--muted)">${ruta.recomendacion}</div>
-          <div style="margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-            ${notaRuta}
-            <span class="nota-approx">${ruta.seguridad.nota}</span>
-          </div>
-        </div>`;
-    } catch (e) {
-      $("ruta-resultado").innerHTML = `<p style="font-size:11px;color:var(--rojo)">${e.message}</p>`;
-    }
-  });
-  $("btn-alternativas").addEventListener("click", () => mostrarAlternativas(id));
+
+  const notaPartida = $("llegar-partida");
+  if (notaPartida) {
+    notaPartida.textContent = origen.fuente === "usuario"
+      ? t("sitio.partidaUsuario")
+      : t("sitio.partidaCentro");
+  }
+  pintarPieSiCerca(origen, sitio);
+  pintarVocesFicha(sitio);
+  if (estadoS === "rojo") {
+    mostrarSugerenciaRojo(id, sitio);
+  }
 }
+
+async function pintarPieSiCerca(origen, sitio) {
+  const box = $("llegar-pie");
+  if (!box) return;
+  const metros = haversineM(origen, { lat: sitio.lat, lng: sitio.lng });
+  if (metros > DIST_PIE_M) {
+    box.innerHTML = "";
+    return;
+  }
+  box.innerHTML = `<div class="llegar-lbl">${t("sitio.llegarPie")}</div>
+    <p class="llegar-nota">${t("cargando")}</p>`;
+  try {
+    const ruta = await tramarRutaDesdeCoords(origen, { lat: sitio.lat, lng: sitio.lng });
+    const km = (ruta.distancia_m / 1000).toFixed(1);
+    box.innerHTML = `<div class="llegar-lbl">${t("sitio.llegarPie")}</div>
+      <div class="ruta-card">
+        <div class="ruta-metricas">
+          <div class="ruta-met"><div class="val">${km} km</div><div class="lbl">${t("ag.distancia")}</div></div>
+          <div class="ruta-met"><div class="val">${ruta.tiempo_min} min</div><div class="lbl">${t("ag.tiempo")}</div></div>
+        </div>
+        <div class="llegar-nota">${t("ruta.real")}</div>
+      </div>`;
+  } catch (e) {
+    box.innerHTML = `<div class="llegar-lbl">${t("sitio.llegarPie")}</div>
+      <p class="llegar-nota">${t("sitio.pieError")}</p>`;
+  }
+}
+
+async function pintarVocesFicha(sitio) {
+  const setTxt = (s) => {
+    const el = $("ficha-voces");
+    if (el) el.textContent = s;
+  };
+  try {
+    const agg = await getVocesAgregado({ fecha: estado.fecha });
+    const nombre = (sitio.nombre || "").toLowerCase();
+    const id = (sitio.id || "").toLowerCase();
+    const zona = (agg.por_zona || []).find(z => {
+      const n = String(z.zona || z.sitio || "").toLowerCase();
+      return n && (n.includes(nombre) || nombre.includes(n) || n.includes(id));
+    });
+    if (!zona || !zona.n) {
+      setTxt(t("sitio.vocesVacio"));
+      return;
+    }
+    let tono = "neutral";
+    if (zona.pct_negativo >= 50) tono = "negativo";
+    else if (zona.pct_negativo <= 20) tono = "positivo";
+    const tema = zona.tema_dominante || (agg.por_tema && agg.por_tema[0] && agg.por_tema[0].tema) || "otro";
+    setTxt(t("sitio.vocesTemaTono", { tema, tono }));
+  } catch (e) {
+    setTxt(t("sitio.vocesVacio"));
+  }
+}
+
+async function mostrarSugerenciaRojo(origenId, origenSitio) {
+  const caja = $("sugerencia-rojo");
+  if (caja) {
+    caja.className = "sugerencia-rojo";
+    caja.textContent = t("sitio.sugerenciaRojo");
+  }
+  mostrarAlternativas(origenId, 2);
+  try {
+    const serie = await getSerie({ sitioId: origenId, fecha: estado.fecha, escenario: estado.escenario });
+    const puntos = serie?.puntos || [];
+    const verdes = puntos
+      .filter(p => p.ocupacion_pct < 0.6)
+      .map(p => ({ ...p, dist: Math.abs(p.hora - estado.hora) }))
+      .sort((a, b) => a.dist - b.dist || a.hora - b.hora);
+    if (verdes.length && caja) {
+      const m = verdes[0];
+      const extra = document.createElement("div");
+      extra.style.marginTop = "6px";
+      extra.textContent = t("sitio.mejorHora", {
+        hora: String(m.hora).padStart(2, "0"),
+        pct: Math.round(m.ocupacion_pct * 100)
+      });
+      caja.appendChild(extra);
+    }
+  } catch (e) { /* silencioso */ }
+}
+
 
 // ---------- grafica de serie ----------
 let chartSerie = null;
@@ -296,8 +466,9 @@ export function actualizarSerie(hora) {
 }
 
 // ---------- alternativas en verde ----------
-async function mostrarAlternativas(origenId) {
+async function mostrarAlternativas(origenId, limite = 2) {
   const cont = $("alternativas-lista");
+  if (!cont) return;
   cont.innerHTML = `<p style="font-size:11px;color:var(--muted-2)">${t("cargando")}</p>`;
   const origen = estado.sitios.find(s => s.id === origenId);
   const pred = estado.prediccion?.sitios || [];
@@ -305,16 +476,18 @@ async function mostrarAlternativas(origenId) {
     .filter(r => r.estado === "verde" && r.sitio_id !== origenId)
     .map(r => {
       const s = estado.sitios.find(x => x.id === r.sitio_id);
+      if (!s) return null;
       const km = Math.hypot((s.lat - origen.lat) * 111, (s.lng - origen.lng) * 102);
       return { s, r, km };
     })
+    .filter(Boolean)
     .sort((a, b) => a.km - b.km);
 
   if (!verdes.length) {
     cont.innerHTML = `<p style="font-size:11px;color:var(--muted-2)">${t("sitio.sinAlternativas")}</p>`;
     return;
   }
-  cont.innerHTML = `<ul class="lista-mini">${verdes.slice(0, 6).map(g => `
+  cont.innerHTML = `<ul class="lista-mini">${verdes.slice(0, limite).map(g => `
     <li style="cursor:pointer" data-id="${g.s.id}">
       <b>${g.s.nombre}</b>
       <span class="sub">${t("sitio.cercano", { km: g.km.toFixed(1) })} · ${Math.round(g.r.visitantes)} visitantes</span>

@@ -81,3 +81,18 @@ export function pintarTarjetaRuta(ruta, cont) {
       <div style="margin-top:7px"><span class="nota-approx">${ruta.seguridad.nota}</span></div>
     </div>`;
 }
+
+
+/** Ruta peatonal OSRM entre coordenadas (ficha Como llegar). */
+export async function tramarRutaDesdeCoords(origen, destino) {
+  const real = await getRuta(origen, destino, "foot");
+  const ruta = {
+    geometria: real.geometria,
+    distancia_m: real.distancia_m,
+    tiempo_min: Math.round(real.duracion_min),
+    ruta_real: true
+  };
+  estado.rutaEnMapa = ruta;
+  refrescarCapas();
+  return ruta;
+}
