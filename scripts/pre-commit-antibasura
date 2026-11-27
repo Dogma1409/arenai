@@ -1,0 +1,8 @@
+#!/bin/sh
+# Anti-basura: bloquea caracteres fuera de ASCII+espanol en lo que se committea.
+# El set incluye los simbolos y emojis que este proyecto usa a proposito
+# (identidad ArenAI: icons de categoria, estados y datos del equipo).
+if git diff --cached --name-only | grep -E '\.(md|py|js|html|css|json|sql|yaml|yml)$' | xargs -r grep -nP '[^\x00-\x7FáéíóúÁÉÍÓÚñÑüÜ¿¡°–—·“”‘’…←→↗«»⋮•−±≈≠≤≥☰²×＋©⚽⛔✅🌳🌿🍽🎪🎭🏖🏛📍🚶🛍🟢🧶🌴🍴🏞⛲️]'; then
+  echo "Caracteres raros en lo que vas a commitear. Revisa antes."
+  exit 1
+fi

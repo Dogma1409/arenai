@@ -60,6 +60,7 @@ En el codigo `ocupacion_pct` es una **razon** (1.0 = 100 %), por eso los umbrale
 | Coordenadas de los 26 sitios | OSM/Nominatim, 26-nov-2026 | alta; 5 marcados `verificar: true` |
 | Nombres, direcciones, horarios | OSM + sitio oficial | referencia |
 | Montserrat 400/500/600/700 | `ArenAI_kit/identidad/fonts/` (self-hosted) | real |
+| Trazado de rutas peatonales | OSRM peatonal, routing.openstreetmap.de | real |
 
 Las coordenadas son **aproximadas** (error estimado de 200-400 m): alcanzan para un
 mapa de ciudad, no para señalizacion vial.

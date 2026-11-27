@@ -37,3 +37,19 @@ Requisito: Python 3 y un navegador con WebGL (Chrome o Edge). Sin build, sin `np
 
 Tema claro: fondo `#FBF8F1`, texto `#16161A`, acentos `#D62828` `#F4C430` `#2A9D4B` `#1D6FA3`.
 Montserrat. Promesa: "La ciudad inteligente que se anticipa".
+
+## Hook anti-basura
+
+El hook `scripts/pre-commit-antibasura` bloquea caracteres fuera de ASCII+espanol
+en lo que se va a commitear (deja pasar tildes, eñes y los emojis del proyecto).
+
+Instalarlo (una vez, en este repo):
+
+```bash
+cp scripts/pre-commit-antibasura .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit
+```
+
+Tras copiarlo, `git commit` lo corre solo. Tambien se puede ejecutar a mano sobre
+lo ya en stage.
+
