@@ -1,22 +1,22 @@
 [
   {
-    "id": "ev-boca",
-    "nombre": "Banderazo Boca Juniors",
-    "tipo": "hinchada",
-    "fecha": "2026-11-26",
-    "inicio": "2026-11-26T16:00:00",
-    "fin": "2026-11-26T22:00:00",
-    "hora_inicio": 16,
-    "hora_fin": 22,
-    "asistentes_estimados": 25000,
-    "sitio_id": "gran-malecon",
-    "radio_influencia_m": 1800,
+    "id": "ev-colombia-japon",
+    "nombre": "Mundial · Colombia vs Japón",
+    "tipo": "partido",
+    "fecha": "2026-12-05",
+    "inicio": "2026-12-05T15:00:00",
+    "fin": "2026-12-05T17:00:00",
+    "hora_inicio": 15,
+    "hora_fin": 17,
+    "asistentes_estimados": 46000,
+    "sitio_id": "estadio-metropolitano-roberto-melendez",
+    "radio_influencia_m": 2200,
     "sitios_impactados": [
-      { "sitio_id": "gran-malecon", "impacto": 1.0, "boost": 0.5 },
-      { "sitio_id": "ventana-de-campeones", "impacto": 0.6, "boost": 1.0 },
-      { "sitio_id": "barrio-abajo", "impacto": 0.3, "boost": 1.0 }
+      { "sitio_id": "estadio-metropolitano-roberto-melendez", "impacto": 1.0, "boost": 1.0 },
+      { "sitio_id": "gran-malecon-del-rio", "impacto": 0.55, "boost": 0.9 },
+      { "sitio_id": "plaza-de-la-paz", "impacto": 0.4, "boost": 0.8 }
     ],
-    "fuente": "Caso real de referencia (El Heraldo, 21-nov-2026); cifras simuladas",
+    "fuente": "Escenario simulado Mundial 2026 Colombia vs Japón",
     "aproximado": true,
     "simulado": true
   },

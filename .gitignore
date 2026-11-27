@@ -29,7 +29,11 @@ Thumbs.db
 
 # Datos y material de trabajo
 _viejo/
+frontend/tmp-voces/
 
 # Artefactos regenerables del modelo (se entrena con app/ml/entrenar.py)
 backend/app/ml/ocupacion_sintetica.csv
 backend/app/ml/encoders.joblib
+
+# Scripts temporales y capturas de trabajo
+scripts_tmp/

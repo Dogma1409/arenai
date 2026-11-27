@@ -23,7 +23,8 @@ export const MOCK_OVERRIDES = {
   preguntarNL: false,
   postVoz: false,
   getVocesAgregado: false,
-  chatAgente: false
+  chatAgente: false,
+  generarVoz: false
 };
 
 // Semaforo de ocupacion (umbrales del kit de identidad)
@@ -45,11 +46,12 @@ export const RGB_ESTADO = {
   verde: [42, 157, 75, 235],
   amarillo: [244, 196, 48, 235],
   rojo: [214, 40, 40, 240],
-  sin_datos: [29, 111, 163, 200]
+  sin_datos: [29, 111, 163, 200],
+  proximamente: [140, 140, 140, 230]
 };
 
 export const CATEGORIAS = {
-  gastronomico: { nombre: "Gastronomico", en: "Food",       color: "#F4C430", icono: "🍽️" },
+  gastronomico: { nombre: "Gastronomico", en: "Food",       color: "#8B4513", icono: "🍽️" },
   playa:        { nombre: "Playa",        en: "Beach",      color: "#1D6FA3", icono: "🏖️" },
   natural:      { nombre: "Natural",      en: "Nature",     color: "#2A9D4B", icono: "🌿" },
   parque:       { nombre: "Parque",       en: "Park",       color: "#6BBF59", icono: "🌳" },
@@ -62,8 +64,8 @@ export const CATEGORIAS = {
 
 // Mapa — estilo claro (identidad ArenAI: fondo #FBF8F1)
 export const MAPA = {
-  barranquilla: { centro: [-74.7813, 10.9900], zoom: 12.5, pitch: 60, bearing: -20 },
-  puertoColombia: { centro: [-74.9580, 10.9920], zoom: 13.5, pitch: 55, bearing: -15 },
+  barranquilla: { centro: [-74.7960, 10.9870], zoom: 13.15, pitch: 38, bearing: -12 },
+  puertoColombia: { centro: [-74.9580, 10.9920], zoom: 13.6, pitch: 35, bearing: -10 },
   estiloPrimario: "https://tiles.openfreemap.org/styles/positron",
   estiloRespaldo: "https://tiles.openfreemap.org/styles/liberty"
 };
@@ -71,12 +73,12 @@ export const MAPA = {
 // Escenarios disponibles en el conmutador de la barra inferior
 export const ESCENARIOS = {
   normal: { id: "normal", eventoId: null, etiqueta: "Dia normal" },
-  boca:   { id: "boca",   eventoId: "ev-boca", etiqueta: "Banderazo Boca" },
   partido:{ id: "partido",eventoId: "ev-partido", etiqueta: "Partido Junior" },
-  mundial:{ id: "mundial",eventoId: null, etiqueta: "Mundial 2026" }
+  mundial:{ id: "mundial",eventoId: "ev-colombia-japon", etiqueta: "Mundial Colombia vs Japon" }
 };
 
-export const FECHA_EVENTO_BOCA = "2026-11-26";
+export const FECHA_MUNDIAL = "2026-12-05";
+export const FECHA_EVENTO_BOCA = "2026-12-05";
 
 // Categorias afines: si una categoria se satura, se ofrece la mas parecida
 export const AFINIDAD_CATEGORIA = {
