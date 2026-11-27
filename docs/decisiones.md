@@ -77,9 +77,10 @@ mapa de ciudad, no para señalizacion vial.
 | Paradas de Transmetro y parqueaderos | coordenadas aproximadas | "verificar: true" en el dato |
 | Negocios informales (61) | generados con `simulado: true` | "simulado" en el bloque y en cada ficha |
 | Puntos de reciclaje (11) | generados con `simulado: true` | idem |
-| Respuestas del chat y del NL | reglas por palabras clave | "respuesta por reglas (simulado)" |
+| Respuestas del chat y del NL | MiniMax si hay clave en `.env`; si no, reglas | chip de datos simulados; el prompt no sale al front |
 | Itinerarios | reglas de planificacion | "datos simulados" |
-| Transcripcion de voz | mock | el boton de voz usa la Web Speech API real del navegador |
+| Transcripcion de voz | Web Speech API (Chrome, es-CO / en-US) | texto en vivo en el chat |
+| Voz del agente | MiniMax T2A en el backend; a los 6 s o si falla, `speechSynthesis` | claves solo en `backend/.env` |
 
 ### Por que la seguridad NO dice "simulado"
 

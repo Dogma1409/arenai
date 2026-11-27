@@ -27,12 +27,36 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 LLM_MODEL = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
 
+# MiniMax (chat + T2A). Solo backend. Nunca el front.
+MINIMAX_API_KEY = os.getenv("MINIMAX_API_KEY", "").strip()
+MINIMAX_VOICE_ID = os.getenv("MINIMAX_VOICE_ID", "").strip()
+MINIMAX_VOICE_ES = (os.getenv("MINIMAX_VOICE_ES") or MINIMAX_VOICE_ID).strip()
+MINIMAX_VOICE_EN = os.getenv("MINIMAX_VOICE_EN", "").strip()
+MINIMAX_VOICE_PT = os.getenv("MINIMAX_VOICE_PT", "").strip()
+MINIMAX_VOICE_FR = os.getenv("MINIMAX_VOICE_FR", "").strip()
+MINIMAX_BASE_URL = (os.getenv("MINIMAX_BASE_URL") or "https://api.minimax.io").strip()
+MINIMAX_GROUP_ID = os.getenv("MINIMAX_GROUP_ID", "").strip()
+MINIMAX_CHAT_MODEL = os.getenv("MINIMAX_CHAT_MODEL", "MiniMax-M3").strip()
+MINIMAX_TTS_MODEL = os.getenv("MINIMAX_TTS_MODEL", "speech-02-hd").strip()
+
 # --- CORS ----------------------------------------------------------------
 CORS_ORIGINS = [
     o.strip()
     for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
     if o.strip()
 ]
+for _origen in (
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5176",
+    "http://127.0.0.1:5176",
+    "http://localhost:5188",
+    "http://127.0.0.1:5188",
+    "http://localhost:5199",
+    "http://127.0.0.1:5199",
+):
+    if _origen not in CORS_ORIGINS:
+        CORS_ORIGINS.append(_origen)
 
 # --- modelo --------------------------------------------------------------
 RUTA_MODELO = BASE_DIR / "app" / "ml" / "modelo_xgb.json"

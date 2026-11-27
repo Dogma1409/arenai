@@ -1,11 +1,11 @@
-// ArenAI · voz.js — Web Speech API (dictado + lectura)
-// Todo del navegador: sin claves, sin instalar nada. Si no hay soporte, no rompe.
-
+// ArenAI · voz.js — microfono (Web Speech) + lectura (MiniMax T2A o navegador)
 import { estado, emit } from "./state.js";
-import { transcribir } from "./api.js";
-import { t, getIdioma } from "./i18n.js";
+import { generarVoz } from "./api.js";
+import { t } from "./i18n.js";
+import { bcp47, normalizarIdioma } from "./idioma.js";
 
 const Reconocimiento = window.SpeechRecognition || window.webkitSpeechRecognition;
+const TTS_MS = 6000;
 
 export function haySoporteVoz() {
   return !!Reconocimiento;
@@ -13,9 +13,40 @@ export function haySoporteVoz() {
 
 let reconocimiento = null;
 let leyendo = false;
+let audioActual = null;
+let acumulado = "";
+let quieroEscuchar = false;
+
+/** Quita chino/japones/coreano que a veces llega mezclado en el texto. */
+export function quitarCjk(texto) {
+  return String(texto || "")
+    .replace(/<think>[\s\S]*?<\/think>/gi, " ")
+    .replace(/[\u1100-\u11FF\u2E80-\u2FD5\u3000-\u303F\u3040-\u30FF\u3130-\u318F\u31F0-\u31FF\u3400-\u4DBF\u4E00-\u9FFF\uA960-\uA97F\uAC00-\uD7AF\uF900-\uFAFF\uFF00-\uFFEF]+/g, " ")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
 
 export function iniciarVoz() {
   const btn = document.getElementById("btn-voz");
+  const sel = document.getElementById("sel-mic-lang");
+  if (sel) {
+    sel.value = estado.idiomaMic || "es-CO";
+    sel.addEventListener("change", () => {
+      estado.idiomaMic = sel.value || "es-CO";
+    });
+  }
+  const sil = document.getElementById("btn-silenciar");
+  if (sil) {
+    sil.addEventListener("click", () => {
+      estado.vozSilenciada = !estado.vozSilenciada;
+      sil.setAttribute("aria-pressed", String(estado.vozSilenciada));
+      sil.title = estado.vozSilenciada ? t("voz.activarSonido") : t("voz.silenciar");
+      sil.textContent = estado.vozSilenciada ? t("voz.sonidoOff") : t("voz.sonidoOn");
+      if (estado.vozSilenciada) pararHabla();
+    });
+    sil.textContent = t("voz.sonidoOn");
+  }
   if (!btn) return;
 
   if (!haySoporteVoz()) {
@@ -27,86 +58,148 @@ export function iniciarVoz() {
   }
 
   btn.addEventListener("click", () => {
-    if (reconocimiento) { detenerVoz(); return; }
+    if (reconocimiento) { detenerVoz(true); return; }
     empezarVoz(btn);
   });
 }
 
+function pintarVivo(texto) {
+  const el = document.getElementById("chat-vivo");
+  if (!el) return;
+  if (!texto) {
+    el.hidden = true;
+    el.textContent = "";
+    return;
+  }
+  el.hidden = false;
+  el.textContent = texto;
+}
+
 function empezarVoz(btn) {
-  const lang = getIdioma() === "en" ? "en-US" : "es-CO";
+  const lang = estado.idiomaMic || "es-CO";
+  acumulado = "";
+  quieroEscuchar = true;
   try {
     reconocimiento = new Reconocimiento();
     reconocimiento.lang = lang;
-    reconocimiento.continuous = false;
-    reconocimiento.interimResults = false;
+    reconocimiento.continuous = true;
+    reconocimiento.interimResults = true;
     reconocimiento.maxAlternatives = 1;
 
     btn.setAttribute("aria-pressed", "true");
+    btn.classList.add("escuchando");
     btn.title = t("voz.escuchando");
-    btn.textContent = "🔴";
     emit("toast", t("voz.habla"));
+    pintarVivo(t("voz.escuchando"));
 
-    reconocimiento.onresult = async (ev) => {
-      const texto = ev.results[0][0].transcript;
-      btn.textContent = "🎤";
-      // el texto puede ir al chat del agente o a la caja NL
-      const destino = estado.vista === "agente" ? "chat" : "nl";
-      if (destino === "chat") {
-        emit("voz-texto", { texto, destino });
-      } else {
-        const input = document.getElementById("nl-input");
-        if (input) { input.value = texto; emit("nl-preguntar"); }
+    reconocimiento.onresult = (ev) => {
+      let inter = "";
+      let finales = "";
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        const t0 = ev.results[i][0].transcript;
+        if (ev.results[i].isFinal) finales += t0;
+        else inter += t0;
       }
-      // si el backend no esta, transcribir() devuelve el mock
-      try {
-        const r = await transcribir(new Blob());
-        if (r?.texto && r.texto !== texto) {
-          // el backend tiene transcripcion propia: la usamos
-          emit("voz-backend", r);
-        }
-      } catch (e) { /* el mock local ya cubrio */ }
+      if (finales) acumulado = `${acumulado} ${finales}`.trim();
+      const vivo = `${acumulado} ${inter}`.trim();
+      pintarVivo(vivo);
     };
 
     reconocimiento.onerror = (ev) => {
       if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
         emit("toast", t("voz.sinPermiso"));
       }
-      detenerVoz();
+      detenerVoz(false);
     };
 
     reconocimiento.onend = () => {
-      btn.setAttribute("aria-pressed", "false");
-      btn.textContent = "🎤";
-      btn.title = t("btn.voz");
-      reconocimiento = null;
+      if (quieroEscuchar && reconocimiento) {
+        try { reconocimiento.start(); return; } catch (e) { /* fin */ }
+      }
+      if (quieroEscuchar) detenerVoz(true);
     };
 
     reconocimiento.start();
   } catch (e) {
     emit("toast", t("voz.sinPermiso"));
-    detenerVoz();
+    detenerVoz(false);
   }
 }
 
-export function detenerVoz() {
-  if (reconocimiento) {
-    try { reconocimiento.stop(); } catch (e) { /* ignora */ }
-    reconocimiento = null;
+/** enviar=true manda el texto al chat al soltar el microfono. */
+export function detenerVoz(enviar) {
+  quieroEscuchar = false;
+  const rec = reconocimiento;
+  reconocimiento = null;
+  if (rec) {
+    try { rec.onend = null; rec.stop(); } catch (e) { /* ignora */ }
   }
   const btn = document.getElementById("btn-voz");
   if (btn) {
     btn.setAttribute("aria-pressed", "false");
-    btn.textContent = "🎤";
+    btn.classList.remove("escuchando");
     btn.title = t("btn.voz");
   }
+  const dicho = acumulado.trim();
+  acumulado = "";
+  pintarVivo("");
+  if (enviar && dicho) emit("voz-texto", { texto: dicho, destino: "chat" });
 }
 
-/** Lee en voz alta la respuesta del agente o de la caja NL */
-export function leer(texto) {
-  if (!("speechSynthesis" in window) || leyendo) return;
-  if (!texto) return;
-  const u = new SpeechSynthesisUtterance(texto);
-  u.lang = getIdioma() === "en" ? "en-US" : "es-CO";
+export function pararHabla() {
+  if (audioActual) {
+    try { audioActual.pause(); audioActual.removeAttribute("src"); } catch (e) { /* ignora */ }
+    audioActual = null;
+  }
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) { /* ignora */ }
+  }
+  leyendo = false;
+}
+
+/** Lee en voz alta: MiniMax T2A (backend) o speechSynthesis a los 6 s / si falla. */
+export async function hablarRespuesta(texto, idioma = "es") {
+  const limpio = quitarCjk(texto);
+  if (!limpio || estado.vozSilenciada) return;
+  pararHabla();
+  const code = normalizarIdioma(idioma);
+  const blob = await generarVoz(limpio, code, TTS_MS);
+  if (blob && !estado.vozSilenciada) {
+    const url = URL.createObjectURL(blob);
+    const a = new Audio(url);
+    audioActual = a;
+    try {
+      await a.play();
+      await new Promise((resolve) => {
+        a.onended = resolve;
+        a.onerror = resolve;
+      });
+    } catch (e) {
+      leer(limpio, code);
+    } finally {
+      URL.revokeObjectURL(url);
+      if (audioActual === a) audioActual = null;
+    }
+    return;
+  }
+  leer(limpio, code);
+}
+
+export function leer(texto, idioma = "es") {
+  if (!("speechSynthesis" in window) || estado.vozSilenciada) return;
+  const limpio = quitarCjk(texto);
+  if (!limpio) return;
+  try { window.speechSynthesis.cancel(); } catch (e) { /* ignora */ }
+  const u = new SpeechSynthesisUtterance(limpio);
+  const lang = bcp47(idioma);
+  u.lang = lang;
+  try {
+    const pref = normalizarIdioma(idioma);
+    const v = (window.speechSynthesis.getVoices() || []).find(
+      (x) => (x.lang || "").toLowerCase().startsWith(pref)
+    );
+    if (v) u.voice = v;
+  } catch (e) { /* ignora */ }
   u.rate = 1.02;
   u.pitch = 1;
   leyendo = true;

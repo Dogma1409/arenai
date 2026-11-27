@@ -75,7 +75,7 @@ const qs = (obj) => new URLSearchParams(
 // que dependen del momento que se esta mirando.
 function estadoFecha() {
   const el = document.getElementById("sel-fecha");
-  return (el && el.value) || "2026-11-26";
+  return (el && el.value) || "2026-12-05";
 }
 function estadoHora() {
   const el = document.getElementById("slider-hora");
@@ -84,7 +84,7 @@ function estadoHora() {
 function estadoEscenario() {
   const el = document.getElementById("escenario-txt") || document.getElementById("btn-escenario");
   const txt = (el && el.textContent || "").toLowerCase();
-  if (txt.includes("boca")) return "boca";
+  if (txt.includes("mundial") || txt.includes("jap")) return "mundial";
   if (txt.includes("partido")) return "partido";
   return "normal";
 }
@@ -289,6 +289,30 @@ export async function transcribir(blob) {
   const fd = new FormData();
   fd.append("audio", blob, "audio.webm");
   return conBackend("transcribir", "/voz/transcribir", { method: "POST", body: fd });
+}
+
+/** generarVoz(texto, idioma, timeoutMs) -> Blob MP3 o null (el front usa el navegador). */
+export async function generarVoz(texto, idioma = "es", timeoutMs = 6000) {
+  if (!texto) return null;
+  if (esMock("generarVoz")) return mocks.generarVoz ? mocks.generarVoz(texto, idioma) : null;
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${API_BASE}/agente/voz`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ texto, idioma }),
+      signal: ctrl.signal
+    });
+    if (!res.ok) return null;
+    const blob = await res.blob();
+    if (!blob || blob.size < 40) return null;
+    return blob;
+  } catch (err) {
+    return null;
+  } finally {
+    clearTimeout(t);
+  }
 }
 
 /** getEventos({desde, hasta}) -> {eventos:[...]} */
