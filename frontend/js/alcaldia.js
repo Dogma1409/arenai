@@ -14,6 +14,90 @@ function escaparHtml(s) {
 
 const $ = (id) => document.getElementById(id);
 let chartCat = null, chartHoras = null;
+let vocesTablaAbierta = false;
+
+const TEMAS_VOZ = [
+  "transporte", "seguridad", "limpieza", "comida", "informacion",
+  "atencion", "precios", "accesibilidad", "ruido", "otro"
+];
+
+function nTono(agg, tono) {
+  const fila = (agg.por_tono || []).find((r) => String(r.tono) === tono);
+  return Number(fila?.n) || 0;
+}
+
+function pctDe(parte, total) {
+  if (!total) return 0;
+  return Math.round((1000 * parte) / total) / 10;
+}
+
+function vocesNegativasTema(r) {
+  const n = Number(r.n) || 0;
+  const pct = Number(r.pct_negativo) || 0;
+  return Math.round((n * pct) / 100);
+}
+
+function accionPorTema(tema) {
+  const clave = TEMAS_VOZ.includes(tema) ? tema : "otro";
+  return {
+    accion: t(`alc.vocesAccion.${clave}`),
+    dependencia: t(`alc.vocesDep.${clave}`)
+  };
+}
+
+function agregarFilasVoces(filas) {
+  const porTema = {};
+  const porTono = {};
+  for (const f of filas) {
+    const tema = TEMAS_VOZ.includes(f.tema) ? f.tema : "otro";
+    const tono = f.tono === "positivo" || f.tono === "negativo" ? f.tono : "neutral";
+    porTema[tema] ||= { n: 0, negativos: 0 };
+    porTema[tema].n += 1;
+    if (tono === "negativo") porTema[tema].negativos += 1;
+    porTono[tono] = (porTono[tono] || 0) + 1;
+  }
+  return {
+    total: filas.length,
+    por_tema: Object.entries(porTema)
+      .map(([tema, v]) => ({
+        tema, n: v.n, pct_negativo: v.n ? Math.round((1000 * v.negativos) / v.n) / 10 : 0
+      }))
+      .sort((a, b) => b.n - a.n),
+    por_tono: Object.entries(porTono).map(([tono, n]) => ({ tono, n })),
+    simulado: true
+  };
+}
+
+async function cargarAgregadoVoces(fecha, hora) {
+  let api = null;
+  try {
+    api = await getVocesAgregado({
+      fecha,
+      hora: hora && hora !== "todas" ? Number(hora) : undefined
+    });
+  } catch (e) {
+    api = null;
+  }
+  let mock = null;
+  try {
+    const r = await fetch("./data/voces_mock.json", { cache: "no-store" });
+    if (r.ok) {
+      const data = await r.json();
+      let filas = data.voces || [];
+      if (fecha) filas = filas.filter((v) => !v.fecha || v.fecha === fecha);
+      if (hora && hora !== "todas") {
+        filas = filas.filter((v) => Number(v.hora) === Number(hora));
+      }
+      mock = agregarFilasVoces(filas);
+    }
+  } catch (e) {
+    mock = null;
+  }
+  const nApi = Number(api?.total) || 0;
+  const nMock = Number(mock?.total) || 0;
+  if (nMock > nApi) return mock;
+  return api;
+}
 
 // ---------- KPIs ----------
 export async function pintarKpis() {
@@ -25,6 +109,23 @@ export async function pintarKpis() {
     <div class="kpi ${kpis.sitios_rojo ? "rojo" : "verde"}"><div class="val">${kpis.sitios_rojo}</div><div class="lbl">${t("alc.kpi.rojos")}</div></div>
     <div class="kpi ${kpis.ocupacion_promedio_pct > .6 ? "amarillo" : "verde"}"><div class="val">${Math.round(kpis.ocupacion_promedio_pct * 100)} %</div><div class="lbl">${t("alc.kpi.ocupacion")}</div></div>
     <div class="kpi ${kpis.alertas_activas ? "rojo" : "verde"}"><div class="val">${kpis.alertas_activas}</div><div class="lbl">${t("alc.kpi.alertas")}</div></div>`;
+  const selH = $("alc-filtro-hora");
+  if (selH && !selH.childElementCount) {
+    const o0 = document.createElement("option");
+    o0.value = "todas";
+    o0.textContent = t("alc.todasHoras");
+    selH.appendChild(o0);
+    for (let h = 0; h < 24; h++) {
+      const o = document.createElement("option");
+      o.value = String(h);
+      o.textContent = `${String(h).padStart(2, "0")}:00`;
+      selH.appendChild(o);
+    }
+    selH.addEventListener("change", () => {
+      estado.filtroHoraVoces = selH.value;
+      pintarVoces();
+    });
+  }
   void pintarVoces();
   return kpis;
 }
@@ -41,6 +142,9 @@ function asegurarBloqueVoces() {
     <h2><span id="alc-voces-titulo">${escaparHtml(t("alc.vocesTitulo"))}</span>
       <span class="nota-sim">${escaparHtml(t("chip.simulado"))}</span></h2>
     <p class="voces-nota" id="alc-voces-nota">${escaparHtml(t("alc.vocesNota"))}</p>
+    <label class="campo"><span>${escaparHtml(t("alc.filtroHora"))}</span>
+      <select class="sel" id="alc-filtro-hora"></select>
+    </label>
     <div id="alc-voces"></div>`;
   const primer = vista.querySelector(".bloque");
   if (primer && primer.nextSibling) vista.insertBefore(sec, primer.nextSibling);
@@ -62,51 +166,82 @@ export async function pintarVoces() {
   if (titulo) titulo.textContent = t("alc.vocesTitulo");
   if (nota) nota.textContent = t("alc.vocesNota");
   try {
-    const agg = await getVocesAgregado({ fecha: estado.fecha });
+    const hora = estado.filtroHoraVoces;
+    const agg = await cargarAgregadoVoces(estado.fecha, hora);
+    estado.vocesAgg = agg;
     if (!agg || !agg.total) {
       cont.innerHTML = `<p class="voces-vacio">${escaparHtml(t("alc.vocesVacio"))}</p>`;
       return;
     }
+    const total = Number(agg.total) || 0;
+    const nPos = nTono(agg, "positivo");
+    const nNeu = nTono(agg, "neutral");
+    const nNeg = nTono(agg, "negativo");
+    const pNeg = pctDe(nNeg, total);
+    const pPos = pctDe(nPos, total);
+    const pNeuBar = pctDe(nNeu, total);
+    const resumen = t("alc.vocesResumen", { n: String(total), p: String(pNeg) });
+    const ariaBarra = t("alc.vocesBarra", {
+      pos: String(pPos), neu: String(pNeuBar), neg: String(pNeg)
+    });
+    const urgentes = [...(agg.por_tema || [])]
+      .sort((a, b) => vocesNegativasTema(b) - vocesNegativasTema(a)
+        || Number(b.pct_negativo) - Number(a.pct_negativo)
+        || Number(b.n) - Number(a.n))
+      .slice(0, 3);
+    const tarjetas = urgentes.map((r) => {
+      const rec = accionPorTema(String(r.tema));
+      return `
+        <article class="voces-tarjeta">
+          <div class="voces-tarjeta-cab">
+            <b>${escaparHtml(r.tema)}</b>
+            <span class="voces-tarjeta-neg">${Number(r.pct_negativo)} ${escaparHtml(t("alc.vocesNeg"))}</span>
+          </div>
+          <p class="voces-tarjeta-accion"><b>${escaparHtml(t("alc.vocesAccion"))}:</b> ${escaparHtml(rec.accion)}</p>
+          <p class="voces-tarjeta-dep">${escaparHtml(t("alc.vocesDep"))}: ${escaparHtml(rec.dependencia)}
+            <span class="nota-sim">${escaparHtml(t("chip.simulado"))}</span></p>
+        </article>`;
+    }).join("");
     const filasTema = (agg.por_tema || []).map((r) => `
       <tr>
         <td>${escaparHtml(r.tema)}</td>
         <td>${Number(r.n)}</td>
         <td>${Number(r.pct_negativo)} %</td>
       </tr>`).join("");
-    const filasTono = (agg.por_tono || []).map((r) => `
-      <tr>
-        <td>${escaparHtml(r.tono)}</td>
-        <td>${Number(r.n)}</td>
-      </tr>`).join("");
-    const filasZona = (agg.por_zona || []).map((r) => `
-      <tr>
-        <td>${escaparHtml(r.zona)}</td>
-        <td>${escaparHtml(r.tema_dominante)}</td>
-        <td>${Number(r.n)}</td>
-        <td>${Number(r.pct_negativo)} %</td>
-      </tr>`).join("");
+    const abierta = vocesTablaAbierta;
     cont.innerHTML = `
       <div class="voces-agregado">
-        <div class="voces-total">${Number(agg.total)} ${escaparHtml(t("alc.vocesN"))}</div>
-        <table class="tabla-simple">
-          <thead><tr><th>${escaparHtml(t("alc.vocesTema"))}</th>
-            <th>${escaparHtml(t("alc.vocesN"))}</th>
-            <th>${escaparHtml(t("alc.vocesNeg"))}</th></tr></thead>
-          <tbody>${filasTema}</tbody>
-        </table>
-        <table class="tabla-simple">
-          <thead><tr><th>${escaparHtml(t("alc.vocesTono"))}</th>
-            <th>${escaparHtml(t("alc.vocesN"))}</th></tr></thead>
-          <tbody>${filasTono}</tbody>
-        </table>
-        <table class="tabla-simple">
-          <thead><tr><th>${escaparHtml(t("alc.vocesZona"))}</th>
-            <th>${escaparHtml(t("alc.vocesTema"))}</th>
-            <th>${escaparHtml(t("alc.vocesN"))}</th>
-            <th>${escaparHtml(t("alc.vocesNeg"))}</th></tr></thead>
-          <tbody>${filasZona}</tbody>
-        </table>
+        <div class="voces-total">${escaparHtml(resumen)}</div>
+        <div class="voces-barra" role="img" aria-label="${escaparHtml(ariaBarra)}">
+          <span class="voces-seg pos" style="width:${pPos}%"></span>
+          <span class="voces-seg neu" style="width:${pNeuBar}%"></span>
+          <span class="voces-seg neg" style="width:${pNeg}%"></span>
+        </div>
+        <p class="voces-urgentes-lbl">${escaparHtml(t("alc.vocesUrgentes"))}</p>
+        <div class="voces-tarjetas">${tarjetas}</div>
+        <button type="button" class="voces-ver-todos" id="alc-voces-ver-todos"
+          aria-expanded="${abierta ? "true" : "false"}">
+          ${escaparHtml(abierta ? t("alc.vocesOcultarTemas") : t("alc.vocesVerTodos"))}
+        </button>
+        <div id="alc-voces-tabla" class="voces-tabla-completa" ${abierta ? "" : "hidden"}>
+          <table class="tabla-simple">
+            <thead><tr><th>${escaparHtml(t("alc.vocesTema"))}</th>
+              <th>${escaparHtml(t("alc.vocesN"))}</th>
+              <th>${escaparHtml(t("alc.vocesNeg"))}</th></tr></thead>
+            <tbody>${filasTema}</tbody>
+          </table>
+        </div>
       </div>`;
+    const btn = $("alc-voces-ver-todos");
+    const tabla = $("alc-voces-tabla");
+    if (btn && tabla) {
+      btn.addEventListener("click", () => {
+        vocesTablaAbierta = !vocesTablaAbierta;
+        tabla.hidden = !vocesTablaAbierta;
+        btn.setAttribute("aria-expanded", vocesTablaAbierta ? "true" : "false");
+        btn.textContent = vocesTablaAbierta ? t("alc.vocesOcultarTemas") : t("alc.vocesVerTodos");
+      });
+    }
   } catch (e) {
     cont.innerHTML = `<p class="voces-vacio">${escaparHtml(t("alc.vocesVacio"))}</p>`;
   }
@@ -189,6 +324,20 @@ export async function pintarGraficas() {
 // ---------- alertas ----------
 export async function pintarAlertas() {
   const { alertas } = await getAlertas({ hora: estado.hora, escenario: estado.escenario });
+  let agg = estado.vocesAgg;
+  try {
+    if (!agg) agg = await getVocesAgregado({ fecha: estado.fecha });
+  } catch (e) { agg = null; }
+  for (const a of alertas) {
+    const zona = (agg?.por_zona || []).find(z =>
+      String(z.zona || "").toLowerCase().includes(String(a.sitio_nombre || "").toLowerCase().slice(0, 10))
+    );
+    const tema = (agg?.por_tema || []).find(t => t.tema === "transporte") || (agg?.por_tema || [])[0];
+    const nQuejas = zona ? Math.round((zona.pct_negativo / 100) * zona.n) : (tema ? tema.n : 0);
+    const temaNom = zona?.tema_dominante || tema?.tema || "transporte";
+    a.por_que = `ocupación ${Math.round((estado.prediccion?.sitios.find(s => s.sitio_id === a.sitio_id)?.ocupacion_pct || 0) * 100)} % prevista a las ${String(a.hora).padStart(2, "0")}:00 + ${nQuejas} voces negativas de ${temaNom}`;
+    a.efecto = a.efecto || "Alivia el pico de la siguiente hora y reduce quejas de movilidad.";
+  }
   estado.alertas = alertas;
   const cont = $("alc-alertas");
   if (!alertas.length) {
@@ -207,10 +356,11 @@ export async function pintarAlertas() {
         <span style="margin-left:auto;font-size:10px;color:var(--muted-2)">${String(a.hora).padStart(2, "0")}:00</span>
         ${atendida ? `<span class="badge-ok">${t("alerta.atendida")}</span>` : ""}
       </div>
-      <div class="msg">${a.mensaje}</div>
-      <div class="accion"><span class="ico">→</span><span><b style="color:var(--arena)">${t("alerta.accion")}:</b> ${a.accion}<br><span style="color:var(--muted-2)">${t("alerta.entidad")}: ${a.entidad}</span></span></div>
+      <div class="msg"><b>${t("alc.que")}:</b> ${escaparHtml(a.mensaje)}</div>
+      <div class="msg"><b>${t("alc.porQue")}:</b> ${escaparHtml(a.por_que || a.mensaje)}</div>
+      <div class="accion"><span class="ico">→</span><span><b style="color:var(--arena)">${t("alerta.accion")}:</b> ${escaparHtml(a.accion)}<br><span style="color:var(--muted-2)">${t("alerta.entidad")}: ${escaparHtml(a.entidad)}</span><br><span>${t("alc.efecto")}: ${escaparHtml(a.efecto || "Baja la saturación prevista en la siguiente hora.")}</span></span></div>
       <div class="acciones">
-        <button data-accion="atender" ${atendida ? "disabled" : ""}>${t("alerta.marcar")}</button>
+        <button data-accion="atender" ${atendida ? "disabled" : ""}>${t("alerta.atender")}</button>
         <button data-accion="ver">${t("alerta.verMapa")}</button>
       </div>
     </div>`;
@@ -293,7 +443,15 @@ export function exportarCSV() {
     `ocupacion_promedio_pct,${k.ocupacion_promedio_pct}`,
     `alertas_activas,${k.alertas_activas}`
   ] : [];
-  const csv = [cab.join(","), ...filas.map(f => f.join(",")), ...resumen].join("\n");
+  const voces = estado.vocesAgg;
+  const vocesCsv = voces ? [
+    "", "voces_agregadas (sin PII, simulado)",
+    "tema,n,pct_negativo",
+    ...(voces.por_tema || []).map(r => `${r.tema},${r.n},${r.pct_negativo}`),
+    "zona,tema_dominante,n,pct_negativo",
+    ...(voces.por_zona || []).map(r => `"${r.zona}",${r.tema_dominante},${r.n},${r.pct_negativo}`)
+  ] : [];
+  const csv = [cab.join(","), ...filas.map(f => f.join(",")), ...resumen, ...vocesCsv].join("\n");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);

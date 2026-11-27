@@ -1,0 +1,1508 @@
+{
+  "simulado": true,
+  "semilla": 20261205,
+  "fecha": "2026-12-05",
+  "nota": "Voces simuladas del dia Mundial Colombia vs Japon. No son opiniones reales. Semilla fija 20261205.",
+  "voces": [
+    {
+      "texto_anonimizado": "la informacion del mapa ayudo",
+      "tema": "informacion",
+      "tono": "positivo",
+      "sitio": "plaza-de-la-paz",
+      "zona": "Plaza de la Paz",
+      "hora": 19,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "no supe por donde entrar al Fan Fest",
+      "tema": "informacion",
+      "tono": "negativo",
+      "sitio": "gran-malecon-del-rio",
+      "zona": "Gran Malecón del Río",
+      "hora": 12,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "hace mucho calor al sol sin sombra",
+      "tema": "otro",
+      "tono": "negativo",
+      "sitio": "jardin-del-rio",
+      "zona": "Jardín del Río",
+      "hora": 22,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "ambiente ruidoso pero alegre",
+      "tema": "ruido",
+      "tono": "positivo",
+      "sitio": "estadio-romelio-martinez",
+      "zona": "Estadio Romelio Martínez",
+      "hora": 13,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "mucho ruido de pitos y vuvuzelas",
+      "tema": "ruido",
+      "tono": "negativo",
+      "sitio": "parque-la-arboleda-soledad",
+      "zona": "Parque La Arboleda",
+      "hora": 10,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "no supe por donde entrar al Fan Fest",
+      "tema": "informacion",
+      "tono": "negativo",
+      "sitio": "mercado-de-granos",
+      "zona": "Mercado de Granos",
+      "hora": 14,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "los banos estaban sucios",
+      "tema": "limpieza",
+      "tono": "negativo",
+      "sitio": "pescaye-barrio-abajo",
+      "zona": "Pescayé Barrio Abajo",
+      "hora": 20,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "faltan puntos de hidratacion",
+      "tema": "otro",
+      "tono": "negativo",
+      "sitio": "estadio-romelio-martinez",
+      "zona": "Estadio Romelio Martínez",
+      "hora": 12,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "hace mucho calor al sol sin sombra",
+      "tema": "otro",
+      "tono": "negativo",
+      "sitio": "zona-gastronomica-calle-84",
+      "zona": "Zona Gastronómica Calle 84",
+      "hora": 16,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "buena fritanga cerca del malecon",
+      "tema": "comida",
+      "tono": "neutral",
+      "sitio": "plazoleta-mallplaza-buenavista",
+      "zona": "Plazoleta MallPlaza Buenavista",
+      "hora": 9,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "con silla de ruedas fue dificil entrar",
+      "tema": "accesibilidad",
+      "tono": "negativo",
+      "sitio": "estadio-metropolitano-roberto-melendez",
+      "zona": "Estadio Metropolitano Roberto Meléndez",
+      "hora": 12,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "me senti inseguro en la salida del partido",
+      "tema": "seguridad",
+      "tono": "negativo",
+      "sitio": "mercado-sredni",
+      "zona": "Mercado / Galería Comercial Sredni",
+      "hora": 11,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "no habia letreros claros para el desvio",
+      "tema": "informacion",
+      "tono": "negativo",
+      "sitio": "palo-de-mango",
+      "zona": "Palo de Mango",
+      "hora": 15,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca iluminacion en el camino al parqueadero",
+      "tema": "seguridad",
+      "tono": "negativo",
+      "sitio": "museo-tomas-arrieta-museo-del-beisbol",
+      "zona": "Museo Tomás Arrieta (Museo del Béisbol)",
+      "hora": 10,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "habia policia visible y se sentia mas seguro",
+      "tema": "seguridad",
+      "tono": "positivo",
+      "sitio": "estadio-romelio-martinez",
+      "zona": "Estadio Romelio Martínez",
+      "hora": 16,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la arepa estaba rica pero la fila era eterna",
+      "tema": "comida",
+      "tono": "positivo",
+      "sitio": "museo-arqueologico-galapa-muga",
+      "zona": "Museo Arqueológico de Galapa (MUGA)",
+      "hora": 21,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la arepa estaba rica pero la fila era eterna",
+      "tema": "comida",
+      "tono": "positivo",
+      "sitio": "stadium-sports-bar-entretenimiento",
+      "zona": "Stadium (Sports Bar / Entretenimiento)",
+      "hora": 19,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca iluminacion en el camino al parqueadero",
+      "tema": "seguridad",
+      "tono": "negativo",
+      "sitio": "mercado-el-playon",
+      "zona": "Mercado El Playón",
+      "hora": 11,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "me atendieron con mala cara",
+      "tema": "atencion",
+      "tono": "negativo",
+      "sitio": "plaza-mx-viva-norte",
+      "zona": "Plaza MX (Viva / Norte)",
+      "hora": 11,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca comida tipica cerca del estadio",
+      "tema": "comida",
+      "tono": "negativo",
+      "sitio": "estadio-edgar-renteria-antiguo-tomas-arrieta",
+      "zona": "Estadio Édgar Rentería (Antiguo Tomás Arrieta)",
+      "hora": 12,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "me atendieron con mala cara",
+      "tema": "atencion",
+      "tono": "negativo",
+      "sitio": "estacion-ferrocarril-puerto-colombia",
+      "zona": "Estación del Ferrocarril de Bolívar",
+      "hora": 13,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la informacion del mapa ayudo",
+      "tema": "informacion",
+      "tono": "positivo",
+      "sitio": "estadio-metropolitano-roberto-melendez",
+      "zona": "Estadio Metropolitano Roberto Meléndez",
+      "hora": 12,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la informacion del mapa ayudo",
+      "tema": "informacion",
+      "tono": "positivo",
+      "sitio": "estadio-metropolitano-roberto-melendez",
+      "zona": "Estadio Metropolitano Roberto Meléndez",
+      "hora": 15,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "cobran de mas en los puestos de afuera",
+      "tema": "precios",
+      "tono": "neutral",
+      "sitio": "museo-del-atlantico",
+      "zona": "Museo del Atlántico",
+      "hora": 19,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "habia mucha basura despues del partido",
+      "tema": "limpieza",
+      "tono": "negativo",
+      "sitio": "mercado-publico-del-caribe",
+      "zona": "Mercado Público del Caribe",
+      "hora": 12,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la musica alta no dejaba hablar",
+      "tema": "ruido",
+      "tono": "negativo",
+      "sitio": "mercado-sazon-atlantico",
+      "zona": "Mercado Sazón Atlántico (Sazón y las Artesanías)",
+      "hora": 19,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "hace mucho calor al sol sin sombra",
+      "tema": "otro",
+      "tono": "negativo",
+      "sitio": "plaza-de-la-paz",
+      "zona": "Plaza de la Paz",
+      "hora": 8,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "buena fritanga cerca del malecon",
+      "tema": "comida",
+      "tono": "neutral",
+      "sitio": "teatro-jose-consuegra-higgins",
+      "zona": "Teatro José Consuegra Higgins",
+      "hora": 11,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "los banos estaban sucios",
+      "tema": "limpieza",
+      "tono": "negativo",
+      "sitio": "museo-del-atlantico",
+      "zona": "Museo del Atlántico",
+      "hora": 12,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el personal fue amable",
+      "tema": "atencion",
+      "tono": "positivo",
+      "sitio": "mamb",
+      "zona": "Museo de Arte Moderno de Barranquilla (MAMB)",
+      "hora": 12,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "los banos estaban sucios",
+      "tema": "limpieza",
+      "tono": "negativo",
+      "sitio": "estacion-ferrocarril-puerto-colombia",
+      "zona": "Estación del Ferrocarril de Bolívar",
+      "hora": 21,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el bus para el estadio no pasa y hace mucho calor",
+      "tema": "transporte",
+      "tono": "negativo",
+      "sitio": "coliseo-sport-bar-84",
+      "zona": "Coliseo Sport Bar 84",
+      "hora": 10,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca iluminacion en el camino al parqueadero",
+      "tema": "seguridad",
+      "tono": "negativo",
+      "sitio": "estatua-de-sofia-vergara",
+      "zona": "Estatua de Sofía Vergara",
+      "hora": 22,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca iluminacion en el camino al parqueadero",
+      "tema": "seguridad",
+      "tono": "negativo",
+      "sitio": "iglesia-de-san-nicolas",
+      "zona": "Iglesia de San Nicolás",
+      "hora": 15,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el personal fue amable",
+      "tema": "atencion",
+      "tono": "positivo",
+      "sitio": "plaza-del-cabrito",
+      "zona": "Plaza del Cabrito (Islita Cabrito Express)",
+      "hora": 15,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la arepa estaba rica pero la fila era eterna",
+      "tema": "comida",
+      "tono": "positivo",
+      "sitio": "stadium-sports-bar-entretenimiento",
+      "zona": "Stadium (Sports Bar / Entretenimiento)",
+      "hora": 20,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la arepa estaba rica pero la fila era eterna",
+      "tema": "comida",
+      "tono": "positivo",
+      "sitio": "pescaye-barrio-abajo",
+      "zona": "Pescayé Barrio Abajo",
+      "hora": 13,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "buena atencion en taquilla",
+      "tema": "atencion",
+      "tono": "neutral",
+      "sitio": "parque-biotematico-megua",
+      "zona": "Parque Biotemático Megua",
+      "hora": 8,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "habia mucha basura despues del partido",
+      "tema": "limpieza",
+      "tono": "negativo",
+      "sitio": "frutera-el-compadre",
+      "zona": "Frutera El Compadre",
+      "hora": 22,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "precios razonables en el mercado",
+      "tema": "precios",
+      "tono": "positivo",
+      "sitio": "cc-unico-outlet",
+      "zona": "CC Único Outlet",
+      "hora": 19,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "ambiente ruidoso pero alegre",
+      "tema": "ruido",
+      "tono": "positivo",
+      "sitio": "plaza-de-la-paz",
+      "zona": "Plaza de la Paz",
+      "hora": 15,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la informacion del mapa ayudo",
+      "tema": "informacion",
+      "tono": "positivo",
+      "sitio": "mercado-la-magola",
+      "zona": "Mercado La Magola",
+      "hora": 21,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca comida tipica cerca del estadio",
+      "tema": "comida",
+      "tono": "negativo",
+      "sitio": "la-luna-del-rio-noria",
+      "zona": "La Luna del Río (Noria)",
+      "hora": 22,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el taxi hasta el Malecon tardo demasiado",
+      "tema": "transporte",
+      "tono": "negativo",
+      "sitio": "coliseo-sport-bar-84",
+      "zona": "Coliseo Sport Bar 84",
+      "hora": 20,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "los banos estaban sucios",
+      "tema": "limpieza",
+      "tono": "negativo",
+      "sitio": "plaza-de-la-paz",
+      "zona": "Plaza de la Paz",
+      "hora": 14,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "buena fritanga cerca del malecon",
+      "tema": "comida",
+      "tono": "neutral",
+      "sitio": "iglesia-de-san-roque",
+      "zona": "Iglesia de San Roque",
+      "hora": 16,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el personal ayudo con la rampa",
+      "tema": "accesibilidad",
+      "tono": "positivo",
+      "sitio": "calle-del-hambre-soledad",
+      "zona": "Calle del Hambre (Villa Rosa, Soledad)",
+      "hora": 10,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca comida tipica cerca del estadio",
+      "tema": "comida",
+      "tono": "negativo",
+      "sitio": "mercado-publico-de-soledad",
+      "zona": "Mercado Público de Soledad",
+      "hora": 18,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el bus para el estadio no pasa y hace mucho calor",
+      "tema": "transporte",
+      "tono": "negativo",
+      "sitio": "estadio-romelio-martinez",
+      "zona": "Estadio Romelio Martínez",
+      "hora": 12,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "precios razonables en el mercado",
+      "tema": "precios",
+      "tono": "positivo",
+      "sitio": "gran-malecon-del-rio",
+      "zona": "Gran Malecón del Río",
+      "hora": 16,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "habia mucha basura despues del partido",
+      "tema": "limpieza",
+      "tono": "negativo",
+      "sitio": "galeria-72",
+      "zona": "Galería Artesanal y Comercial 72",
+      "hora": 21,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la experiencia fue distinta a lo que esperaba",
+      "tema": "otro",
+      "tono": "neutral",
+      "sitio": "parque-venezuela",
+      "zona": "Parque Venezuela",
+      "hora": 14,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "con silla de ruedas fue dificil entrar",
+      "tema": "accesibilidad",
+      "tono": "negativo",
+      "sitio": "iglesia-santa-maria-magdalena-malambo",
+      "zona": "Iglesia Santa María Magdalena",
+      "hora": 14,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la informacion del mapa ayudo",
+      "tema": "informacion",
+      "tono": "positivo",
+      "sitio": "mercado-gran-bazar",
+      "zona": "Mercado Gran Bazar",
+      "hora": 11,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca iluminacion en el camino al parqueadero",
+      "tema": "seguridad",
+      "tono": "negativo",
+      "sitio": "parque-los-fundadores",
+      "zona": "Parque Los Fundadores",
+      "hora": 13,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "ambiente ruidoso pero alegre",
+      "tema": "ruido",
+      "tono": "positivo",
+      "sitio": "mercado-sazon-atlantico",
+      "zona": "Mercado Sazón Atlántico (Sazón y las Artesanías)",
+      "hora": 22,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la musica alta no dejaba hablar",
+      "tema": "ruido",
+      "tono": "negativo",
+      "sitio": "malecon-de-puerto-colombia",
+      "zona": "Malecón de Puerto Colombia",
+      "hora": 12,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el bus para el estadio no pasa y hace mucho calor",
+      "tema": "transporte",
+      "tono": "negativo",
+      "sitio": "museo-del-caribe",
+      "zona": "Museo del Caribe (Parque Cultural del Caribe)",
+      "hora": 10,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca comida tipica cerca del estadio",
+      "tema": "comida",
+      "tono": "negativo",
+      "sitio": "mirador-de-miramar",
+      "zona": "Mirador de Miramar",
+      "hora": 16,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la experiencia fue distinta a lo que esperaba",
+      "tema": "otro",
+      "tono": "neutral",
+      "sitio": "mancora-cocina-fusion",
+      "zona": "Mancora Cocina Fusión",
+      "hora": 22,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "cobran de mas en los puestos de afuera",
+      "tema": "precios",
+      "tono": "neutral",
+      "sitio": "plaza-del-parque",
+      "zona": "Plaza del Parque",
+      "hora": 15,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el personal fue amable",
+      "tema": "atencion",
+      "tono": "positivo",
+      "sitio": "museo-del-atlantico",
+      "zona": "Museo del Atlántico",
+      "hora": 22,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "habia mucha basura despues del partido",
+      "tema": "limpieza",
+      "tono": "negativo",
+      "sitio": "muelle-1888",
+      "zona": "Muelle 1888 (Centro Gastronómico)",
+      "hora": 14,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la experiencia fue distinta a lo que esperaba",
+      "tema": "otro",
+      "tono": "neutral",
+      "sitio": "estatua-de-sofia-vergara",
+      "zona": "Estatua de Sofía Vergara",
+      "hora": 16,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "habia policia visible y se sentia mas seguro",
+      "tema": "seguridad",
+      "tono": "positivo",
+      "sitio": "gran-malecon-del-rio",
+      "zona": "Gran Malecón del Río",
+      "hora": 16,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "precios razonables en el mercado",
+      "tema": "precios",
+      "tono": "positivo",
+      "sitio": "mancora-cocina-fusion",
+      "zona": "Mancora Cocina Fusión",
+      "hora": 22,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "los banos estaban sucios",
+      "tema": "limpieza",
+      "tono": "negativo",
+      "sitio": "plazoleta-comidas-san-nicolas",
+      "zona": "Plazoleta de comidas Galería San Nicolás",
+      "hora": 17,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el personal fue amable",
+      "tema": "atencion",
+      "tono": "positivo",
+      "sitio": "mercado-publico-de-soledad",
+      "zona": "Mercado Público de Soledad",
+      "hora": 21,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el personal fue amable",
+      "tema": "atencion",
+      "tono": "positivo",
+      "sitio": "mercado-la-magola",
+      "zona": "Mercado La Magola",
+      "hora": 10,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "con silla de ruedas fue dificil entrar",
+      "tema": "accesibilidad",
+      "tono": "negativo",
+      "sitio": "estacion-ferrocarril-puerto-colombia",
+      "zona": "Estación del Ferrocarril de Bolívar",
+      "hora": 8,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "me senti inseguro en la salida del partido",
+      "tema": "seguridad",
+      "tono": "negativo",
+      "sitio": "deliciosas-fritangas-la-84",
+      "zona": "Deliciosas Fritangas La 84",
+      "hora": 21,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "habia policia visible y se sentia mas seguro",
+      "tema": "seguridad",
+      "tono": "positivo",
+      "sitio": "mirador-de-miramar",
+      "zona": "Mirador de Miramar",
+      "hora": 17,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el malecon se veia limpio esta manana",
+      "tema": "limpieza",
+      "tono": "positivo",
+      "sitio": "estadio-metropolitano-roberto-melendez",
+      "zona": "Estadio Metropolitano Roberto Meléndez",
+      "hora": 12,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la musica alta no dejaba hablar",
+      "tema": "ruido",
+      "tono": "negativo",
+      "sitio": "plaza-de-la-paz",
+      "zona": "Plaza de la Paz",
+      "hora": 22,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "mucho ruido de pitos y vuvuzelas",
+      "tema": "ruido",
+      "tono": "negativo",
+      "sitio": "parque-sagrado-corazon",
+      "zona": "Parque Sagrado Corazón",
+      "hora": 14,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "ambiente ruidoso pero alegre",
+      "tema": "ruido",
+      "tono": "positivo",
+      "sitio": "a-bocas-del-rio",
+      "zona": "A Bocas del Río",
+      "hora": 10,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el personal fue amable",
+      "tema": "atencion",
+      "tono": "positivo",
+      "sitio": "parque-cultura-fabio-miranda",
+      "zona": "Parque de la Cultura Fabio Miranda Varela",
+      "hora": 21,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el personal fue amable",
+      "tema": "atencion",
+      "tono": "positivo",
+      "sitio": "museo-arqueologico-galapa-muga",
+      "zona": "Museo Arqueológico de Galapa (MUGA)",
+      "hora": 21,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "con silla de ruedas fue dificil entrar",
+      "tema": "accesibilidad",
+      "tono": "negativo",
+      "sitio": "santuario-nuestra-senora-del-carmen",
+      "zona": "Santuario Mariano Nuestra Señora del Carmen",
+      "hora": 8,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "cobran de mas en los puestos de afuera",
+      "tema": "precios",
+      "tono": "neutral",
+      "sitio": "pescaye-barrio-abajo",
+      "zona": "Pescayé Barrio Abajo",
+      "hora": 14,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "no supe por donde entrar al Fan Fest",
+      "tema": "informacion",
+      "tono": "negativo",
+      "sitio": "casa-museo-bolivariano-soledad",
+      "zona": "Casa Museo Bolivariano de Soledad",
+      "hora": 19,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "faltan rampas en el acceso",
+      "tema": "accesibilidad",
+      "tono": "negativo",
+      "sitio": "plaza-mayor-soledad",
+      "zona": "Plaza Mayor de Soledad (Plaza Simón Bolívar)",
+      "hora": 16,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el bus para el estadio no pasa y hace mucho calor",
+      "tema": "transporte",
+      "tono": "negativo",
+      "sitio": "iglesia-santa-maria-magdalena-malambo",
+      "zona": "Iglesia Santa María Magdalena",
+      "hora": 17,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca comida tipica cerca del estadio",
+      "tema": "comida",
+      "tono": "negativo",
+      "sitio": "la-cueva",
+      "zona": "La Cueva",
+      "hora": 16,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca iluminacion en el camino al parqueadero",
+      "tema": "seguridad",
+      "tono": "negativo",
+      "sitio": "estadio-metropolitano-roberto-melendez",
+      "zona": "Estadio Metropolitano Roberto Meléndez",
+      "hora": 12,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "precios razonables en el mercado",
+      "tema": "precios",
+      "tono": "positivo",
+      "sitio": "bellas-artes-facultad-uniatlantico",
+      "zona": "Bellas Artes (Facultad UniAtlántico)",
+      "hora": 22,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "buena atencion en taquilla",
+      "tema": "atencion",
+      "tono": "neutral",
+      "sitio": "stadium-sports-bar-entretenimiento",
+      "zona": "Stadium (Sports Bar / Entretenimiento)",
+      "hora": 14,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el bus para el estadio no pasa y hace mucho calor",
+      "tema": "transporte",
+      "tono": "negativo",
+      "sitio": "estadio-metropolitano-roberto-melendez",
+      "zona": "Estadio Metropolitano Roberto Meléndez",
+      "hora": 15,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "no supe por donde entrar al Fan Fest",
+      "tema": "informacion",
+      "tono": "negativo",
+      "sitio": "playa-de-puerto-mocho",
+      "zona": "Playa de Puerto Mocho",
+      "hora": 13,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "habia policia visible y se sentia mas seguro",
+      "tema": "seguridad",
+      "tono": "positivo",
+      "sitio": "estadio-romelio-martinez",
+      "zona": "Estadio Romelio Martínez",
+      "hora": 16,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la arepa estaba rica pero la fila era eterna",
+      "tema": "comida",
+      "tono": "positivo",
+      "sitio": "lago-del-cisne",
+      "zona": "Lago del Cisne (Ciénaga El Rincón)",
+      "hora": 11,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el personal ayudo con la rampa",
+      "tema": "accesibilidad",
+      "tono": "positivo",
+      "sitio": "bellas-artes-facultad-uniatlantico",
+      "zona": "Bellas Artes (Facultad UniAtlántico)",
+      "hora": 19,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "habia mucha basura despues del partido",
+      "tema": "limpieza",
+      "tono": "negativo",
+      "sitio": "casa-museo-bolivariano-soledad",
+      "zona": "Casa Museo Bolivariano de Soledad",
+      "hora": 14,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca iluminacion en el camino al parqueadero",
+      "tema": "seguridad",
+      "tono": "negativo",
+      "sitio": "mancora-cocina-fusion",
+      "zona": "Mancora Cocina Fusión",
+      "hora": 9,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "no habia letreros claros para el desvio",
+      "tema": "informacion",
+      "tono": "negativo",
+      "sitio": "varadero",
+      "zona": "Varadero",
+      "hora": 14,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca iluminacion en el camino al parqueadero",
+      "tema": "seguridad",
+      "tono": "negativo",
+      "sitio": "estadio-edgar-renteria-antiguo-tomas-arrieta",
+      "zona": "Estadio Édgar Rentería (Antiguo Tomás Arrieta)",
+      "hora": 17,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la arepa estaba rica pero la fila era eterna",
+      "tema": "comida",
+      "tono": "positivo",
+      "sitio": "parque-muvdi",
+      "zona": "Parque Muvdi",
+      "hora": 14,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "buena fritanga cerca del malecon",
+      "tema": "comida",
+      "tono": "neutral",
+      "sitio": "plaza-del-cabrito",
+      "zona": "Plaza del Cabrito (Islita Cabrito Express)",
+      "hora": 18,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca comida tipica cerca del estadio",
+      "tema": "comida",
+      "tono": "negativo",
+      "sitio": "viejo-muelle",
+      "zona": "Restaurante Viejo Muelle",
+      "hora": 9,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "no habia letreros claros para el desvio",
+      "tema": "informacion",
+      "tono": "negativo",
+      "sitio": "palo-de-mango",
+      "zona": "Palo de Mango",
+      "hora": 22,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "cobran de mas en los puestos de afuera",
+      "tema": "precios",
+      "tono": "neutral",
+      "sitio": "cc-parque-central",
+      "zona": "CC Parque Central",
+      "hora": 22,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "los banos estaban sucios",
+      "tema": "limpieza",
+      "tono": "negativo",
+      "sitio": "museo-a-cielo-abierto",
+      "zona": "Museo a Cielo Abierto",
+      "hora": 15,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el malecon se veia limpio esta manana",
+      "tema": "limpieza",
+      "tono": "positivo",
+      "sitio": "butifarras-monsa",
+      "zona": "Butifarras Monsa",
+      "hora": 20,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "habia mucha basura despues del partido",
+      "tema": "limpieza",
+      "tono": "negativo",
+      "sitio": "estadio-metropolitano-roberto-melendez",
+      "zona": "Estadio Metropolitano Roberto Meléndez",
+      "hora": 17,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la fila para el bus era larga",
+      "tema": "transporte",
+      "tono": "neutral",
+      "sitio": "mancora-cocina-fusion",
+      "zona": "Mancora Cocina Fusión",
+      "hora": 8,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "ambiente ruidoso pero alegre",
+      "tema": "ruido",
+      "tono": "positivo",
+      "sitio": "hotel-del-prado",
+      "zona": "Hotel del Prado",
+      "hora": 13,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "buena fritanga cerca del malecon",
+      "tema": "comida",
+      "tono": "neutral",
+      "sitio": "parque-washington",
+      "zona": "Parque Washington",
+      "hora": 19,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca iluminacion en el camino al parqueadero",
+      "tema": "seguridad",
+      "tono": "negativo",
+      "sitio": "museo-tomas-arrieta-museo-del-beisbol",
+      "zona": "Museo Tomás Arrieta (Museo del Béisbol)",
+      "hora": 9,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "faltan rampas en el acceso",
+      "tema": "accesibilidad",
+      "tono": "negativo",
+      "sitio": "galeria-72",
+      "zona": "Galería Artesanal y Comercial 72",
+      "hora": 15,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "Transmetro iba lleno hacia el Metropolitano",
+      "tema": "transporte",
+      "tono": "negativo",
+      "sitio": "galeria-robertico",
+      "zona": "Galería Comercial Robertico (zona de comidas)",
+      "hora": 18,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca comida tipica cerca del estadio",
+      "tema": "comida",
+      "tono": "negativo",
+      "sitio": "manglares-del-rio",
+      "zona": "Manglares del Río",
+      "hora": 17,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "no habia letreros claros para el desvio",
+      "tema": "informacion",
+      "tono": "negativo",
+      "sitio": "muelle-1888",
+      "zona": "Muelle 1888 (Centro Gastronómico)",
+      "hora": 21,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "faltan puntos de hidratacion",
+      "tema": "otro",
+      "tono": "negativo",
+      "sitio": "plaza-de-la-paz",
+      "zona": "Plaza de la Paz",
+      "hora": 22,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "no habia letreros claros para el desvio",
+      "tema": "informacion",
+      "tono": "negativo",
+      "sitio": "estacion-ferrocarril-puerto-colombia",
+      "zona": "Estación del Ferrocarril de Bolívar",
+      "hora": 9,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "habia mucha basura despues del partido",
+      "tema": "limpieza",
+      "tono": "negativo",
+      "sitio": "zona-gastronomica-calle-84",
+      "zona": "Zona Gastronómica Calle 84",
+      "hora": 10,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "mucho ruido de pitos y vuvuzelas",
+      "tema": "ruido",
+      "tono": "negativo",
+      "sitio": "plazoleta-mallplaza-buenavista",
+      "zona": "Plazoleta MallPlaza Buenavista",
+      "hora": 20,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "Transmetro iba lleno hacia el Metropolitano",
+      "tema": "transporte",
+      "tono": "negativo",
+      "sitio": "paseo-de-bolivar",
+      "zona": "Paseo de Bolívar",
+      "hora": 18,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "mucho ruido de pitos y vuvuzelas",
+      "tema": "ruido",
+      "tono": "negativo",
+      "sitio": "narcobollo",
+      "zona": "Narcobollo",
+      "hora": 15,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el bus para el estadio no pasa y hace mucho calor",
+      "tema": "transporte",
+      "tono": "negativo",
+      "sitio": "stadium-sports-bar-entretenimiento",
+      "zona": "Stadium (Sports Bar / Entretenimiento)",
+      "hora": 20,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "hace mucho calor al sol sin sombra",
+      "tema": "otro",
+      "tono": "negativo",
+      "sitio": "jardin-del-rio",
+      "zona": "Jardín del Río",
+      "hora": 21,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "me senti inseguro en la salida del partido",
+      "tema": "seguridad",
+      "tono": "negativo",
+      "sitio": "museo-arqueologico-galapa-muga",
+      "zona": "Museo Arqueológico de Galapa (MUGA)",
+      "hora": 12,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "hace mucho calor al sol sin sombra",
+      "tema": "otro",
+      "tono": "negativo",
+      "sitio": "zona-gastronomica-calle-84",
+      "zona": "Zona Gastronómica Calle 84",
+      "hora": 16,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "precios razonables en el mercado",
+      "tema": "precios",
+      "tono": "positivo",
+      "sitio": "estatua-del-joe-arroyo",
+      "zona": "Estatua del Joe Arroyo",
+      "hora": 20,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la musica alta no dejaba hablar",
+      "tema": "ruido",
+      "tono": "negativo",
+      "sitio": "mercado-el-playon",
+      "zona": "Mercado El Playón",
+      "hora": 19,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la experiencia fue distinta a lo que esperaba",
+      "tema": "otro",
+      "tono": "neutral",
+      "sitio": "muelle-de-puerto-colombia",
+      "zona": "Muelle de Puerto Colombia",
+      "hora": 19,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "me atendieron con mala cara",
+      "tema": "atencion",
+      "tono": "negativo",
+      "sitio": "plaza-del-cabrito",
+      "zona": "Plaza del Cabrito (Islita Cabrito Express)",
+      "hora": 17,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "me atendieron con mala cara",
+      "tema": "atencion",
+      "tono": "negativo",
+      "sitio": "templo-san-antonio-de-padua-soledad",
+      "zona": "Templo de San Antonio de Padua",
+      "hora": 17,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el taxi hasta el Malecon tardo demasiado",
+      "tema": "transporte",
+      "tono": "negativo",
+      "sitio": "a-bocas-del-rio",
+      "zona": "A Bocas del Río",
+      "hora": 19,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el bus para el estadio no pasa y hace mucho calor",
+      "tema": "transporte",
+      "tono": "negativo",
+      "sitio": "estadio-romelio-martinez",
+      "zona": "Estadio Romelio Martínez",
+      "hora": 17,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "precios razonables en el mercado",
+      "tema": "precios",
+      "tono": "positivo",
+      "sitio": "estacion-ferrocarril-puerto-colombia",
+      "zona": "Estación del Ferrocarril de Bolívar",
+      "hora": 11,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "me atendieron con mala cara",
+      "tema": "atencion",
+      "tono": "negativo",
+      "sitio": "faro-de-puerto-colombia",
+      "zona": "Faro de Puerto Colombia",
+      "hora": 13,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "buena fritanga cerca del malecon",
+      "tema": "comida",
+      "tono": "neutral",
+      "sitio": "jardin-del-rio",
+      "zona": "Jardín del Río",
+      "hora": 8,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "los banos estaban sucios",
+      "tema": "limpieza",
+      "tono": "negativo",
+      "sitio": "estatua-del-joe-arroyo",
+      "zona": "Estatua del Joe Arroyo",
+      "hora": 16,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "faltan rampas en el acceso",
+      "tema": "accesibilidad",
+      "tono": "negativo",
+      "sitio": "estadio-romelio-martinez",
+      "zona": "Estadio Romelio Martínez",
+      "hora": 15,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la informacion del mapa ayudo",
+      "tema": "informacion",
+      "tono": "positivo",
+      "sitio": "plaza-de-la-paz",
+      "zona": "Plaza de la Paz",
+      "hora": 18,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "faltan rampas en el acceso",
+      "tema": "accesibilidad",
+      "tono": "negativo",
+      "sitio": "plazoleta-mallplaza-buenavista",
+      "zona": "Plazoleta MallPlaza Buenavista",
+      "hora": 10,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "no habia letreros claros para el desvio",
+      "tema": "informacion",
+      "tono": "negativo",
+      "sitio": "manuel-cocina",
+      "zona": "Manuel Cocina",
+      "hora": 13,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "poca iluminacion en el camino al parqueadero",
+      "tema": "seguridad",
+      "tono": "negativo",
+      "sitio": "calle-del-hambre-soledad",
+      "zona": "Calle del Hambre (Villa Rosa, Soledad)",
+      "hora": 12,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "hace mucho calor al sol sin sombra",
+      "tema": "otro",
+      "tono": "negativo",
+      "sitio": "mercado-sazon-atlantico",
+      "zona": "Mercado Sazón Atlántico (Sazón y las Artesanías)",
+      "hora": 14,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "buena atencion en taquilla",
+      "tema": "atencion",
+      "tono": "neutral",
+      "sitio": "parque-muvdi",
+      "zona": "Parque Muvdi",
+      "hora": 22,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el bus para el estadio no pasa y hace mucho calor",
+      "tema": "transporte",
+      "tono": "negativo",
+      "sitio": "zona-gastronomica-calle-84",
+      "zona": "Zona Gastronómica Calle 84",
+      "hora": 15,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "buena atencion en taquilla",
+      "tema": "atencion",
+      "tono": "neutral",
+      "sitio": "iglesia-de-san-nicolas",
+      "zona": "Iglesia de San Nicolás",
+      "hora": 14,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "la fila para el bus era larga",
+      "tema": "transporte",
+      "tono": "neutral",
+      "sitio": "varadero",
+      "zona": "Varadero",
+      "hora": 11,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "faltan puntos de hidratacion",
+      "tema": "otro",
+      "tono": "negativo",
+      "sitio": "mercado-la-magola",
+      "zona": "Mercado La Magola",
+      "hora": 18,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "el personal fue amable",
+      "tema": "atencion",
+      "tono": "positivo",
+      "sitio": "estadio-metropolitano-roberto-melendez",
+      "zona": "Estadio Metropolitano Roberto Meléndez",
+      "hora": 17,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "hace mucho calor al sol sin sombra",
+      "tema": "otro",
+      "tono": "negativo",
+      "sitio": "via-parque-isla-de-salamanca",
+      "zona": "Vía Parque Isla de Salamanca",
+      "hora": 16,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "no habia letreros claros para el desvio",
+      "tema": "informacion",
+      "tono": "negativo",
+      "sitio": "frutera-el-compadre",
+      "zona": "Frutera El Compadre",
+      "hora": 16,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "cobran de mas en los puestos de afuera",
+      "tema": "precios",
+      "tono": "neutral",
+      "sitio": "coliseo-sport-bar-84",
+      "zona": "Coliseo Sport Bar 84",
+      "hora": 20,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "no habia alimentador a esta hora",
+      "tema": "transporte",
+      "tono": "negativo",
+      "sitio": "cucayo",
+      "zona": "Cucayo",
+      "hora": 8,
+      "fecha": "2026-12-05",
+      "simulado": true
+    },
+    {
+      "texto_anonimizado": "mucho ruido de pitos y vuvuzelas",
+      "tema": "ruido",
+      "tono": "negativo",
+      "sitio": "malecon-de-puerto-colombia",
+      "zona": "Malecón de Puerto Colombia",
+      "hora": 17,
+      "fecha": "2026-12-05",
+      "simulado": true
+    }
+  ]
+}

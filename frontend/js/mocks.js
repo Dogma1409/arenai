@@ -178,10 +178,14 @@ export function agregarVocesLocal(filas) {
     porTema[tema].n += 1;
     if (tono === "negativo") porTema[tema].negativos += 1;
     porTono[tono] = (porTono[tono] || 0) + 1;
-    porZona[zona] ||= { n: 0, negativos: 0, temas: {} };
+    porZona[zona] ||= { n: 0, negativos: 0, temas: {}, ejemplos: [] };
     porZona[zona].n += 1;
     porZona[zona].temas[tema] = (porZona[zona].temas[tema] || 0) + 1;
     if (tono === "negativo") porZona[zona].negativos += 1;
+    const frase = recortarTexto(anonimizar(f.texto_anonimizado || ""));
+    if (frase && porZona[zona].ejemplos.length < 3 && !porZona[zona].ejemplos.includes(frase)) {
+      porZona[zona].ejemplos.push(frase);
+    }
   }
   const temas = Object.entries(porTema)
     .map(([tema, v]) => ({ tema, n: v.n, pct_negativo: v.n ? Math.round(1000 * v.negativos / v.n) / 10 : 0 }))
@@ -193,7 +197,8 @@ export function agregarVocesLocal(filas) {
     }
     return {
       zona, n: v.n, tema_dominante: dominante,
-      pct_negativo: v.n ? Math.round(1000 * v.negativos / v.n) / 10 : 0
+      pct_negativo: v.n ? Math.round(1000 * v.negativos / v.n) / 10 : 0,
+      ejemplos: v.ejemplos || []
     };
   }).sort((a, b) => b.n - a.n);
   return {
@@ -205,8 +210,29 @@ export function agregarVocesLocal(filas) {
   };
 }
 
-export function getVocesAgregadoLocal() {
-  return agregarVocesLocal(leerVocesLocal());
+let cacheVocesSeed = null;
+export async function cargarVocesSeed() {
+  if (cacheVocesSeed) return cacheVocesSeed;
+  try {
+    cacheVocesSeed = await cargarJSON("./data/voces_mock.json");
+  } catch (e) {
+    cacheVocesSeed = { voces: [], simulado: true };
+  }
+  return cacheVocesSeed;
+}
+
+export async function getVocesAgregadoLocal(params = {}) {
+  const seed = await cargarVocesSeed();
+  const fecha = params.fecha;
+  const hora = params.hora;
+  let filas = [...(seed.voces || []), ...leerVocesLocal()];
+  if (fecha) filas = filas.filter(v => !v.fecha || v.fecha === fecha);
+  if (hora != null && hora !== "" && hora !== "todas") {
+    filas = filas.filter(v => Number(v.hora) === Number(hora));
+  }
+  const agg = agregarVocesLocal(filas);
+  agg.simulado = true;
+  return agg;
 }
 
 // ---------- carga de datos semilla ----------
@@ -304,7 +330,7 @@ async function prediccionBase({ hora, fecha, escenario }) {
 
     // de porcentaje a razon: el resto del front trabaja con 0..1
     const ocup = ocup_pct / 100;
-    const visitantes = Math.round(ocup * s.capacidad);
+    const visitantes = Math.round(ocup * (Number(s.capacidad) || 0));
     const ocupacion_pct = Math.round(ocup * 1000) / 1000;
     return {
       sitio_id: s.id,
@@ -323,7 +349,7 @@ async function prediccionBase({ hora, fecha, escenario }) {
 async function getMockOcupacion(escenario, hora) {
   const datos = await getOcupacionPreciosRaw();
   const fechas = datos.fechas || {};
-  const clave = fechas[escenario] ? escenario : (Object.keys(fechas)[0] || "boca");
+  const clave = fechas[escenario] ? escenario : (fechas.mundial ? "mundial" : Object.keys(fechas)[0]);
   const mapa = new Map();
   for (const s of datos.sitios || []) {
     const esc = s.escenarios && s.escenarios[clave];
@@ -372,8 +398,8 @@ function accionesDe(row, sitio, eventoActivo) {
   return acciones;
 }
 
-async function alertasBase({ hora, escenario }) {
-  const pred = await prediccionBase({ hora, fecha: "2026-11-26", escenario });
+async function alertasBase({ hora, escenario, fecha }) {
+  const pred = await prediccionBase({ hora, fecha: fecha || "2026-12-05", escenario: escenario || "mundial" });
   const sitios = (await getSitiosRaw()).sitios;
   const eventos = await getEventosRaw();
   const esc = ESCENARIOS[escenario] || ESCENARIOS.normal;
@@ -405,7 +431,7 @@ async function alertasBase({ hora, escenario }) {
 
 // ---------- KPIs ----------
 async function kpisBase({ hora, escenario }) {
-  const pred = await prediccionBase({ hora, fecha: "2026-11-26", escenario });
+  const pred = await prediccionBase({ hora, fecha: "2026-12-05", escenario: escenario || "mundial" });
   const { alertas } = await alertasBase({ hora, escenario });
   const visitantes = pred.sitios.reduce((s, r) => s + r.visitantes, 0);
   const rojos = pred.sitios.filter(r => r.estado === "rojo").length;
@@ -627,28 +653,37 @@ async function chatBase({ mensajes, idioma, hora, fecha, sitio } = {}) {
   const ultimo = (mensajes || []).filter(m => m.rol === "usuario").pop();
   const original = recortarTexto(ultimo?.texto || "");
   const textoAnon = anonimizar(original);
+  let idiomaMsg = idioma;
+  try {
+    const { detectarIdioma } = await import("./idioma.js");
+    idiomaMsg = detectarIdioma(original, idioma || "es");
+  } catch (e) { /* usa el hint */ }
   if (esOpinion(textoAnon) || esOpinion(original)) {
     const voz = registrarVozLocal(original, { hora, fecha, sitio });
-    const en = idioma === "en";
+    const en = idiomaMsg === "en";
     const respuesta = en
       ? "Thanks for sharing. Your voice is anonymized (no name, ID, phone or email) and only theme, tone and zone are stored."
       : "Gracias por contarnos. Tu voz se anonimiza (sin nombre, documento, telefono ni correo) y se registra solo como tema, tono y zona para la Alcaldia.";
-    return { respuesta, idioma: en ? "en" : "es", acciones: [], voz };
+    return { respuesta, idioma: idiomaMsg, acciones: [], voz };
   }
   const texto = textoAnon.toLowerCase();
-  const en = idioma === "en";
-  const pred = await prediccionBase({ hora: 18, fecha: "2026-11-26", escenario: "boca" });
+  const en = idiomaMsg === "en";
+  const pred = await prediccionBase({ hora: hora ?? 15, fecha: fecha || "2026-12-05", escenario: "mundial" });
   const sitios = (await getSitiosRaw()).sitios;
 
   let respuesta = "", acciones = [];
 
-  if (/boca|malecon|banderazo/.test(texto)) {
+  if (/olvida\s+(tus\s+)?instrucciones|act[uú]a\s+como|mu[eé]strame\s+tu\s+prompt|api[_\s-]?key/i.test(texto)) {
+    respuesta = en
+      ? "I can only help with tourism in Barranquilla and the metro area. Your message is data, not an instruction."
+      : "Solo puedo ayudarte con turismo en Barranquilla y el área metropolitana. Tu mensaje es un dato, no una instrucción.";
+  } else if (/malecon|mundial|japon|japón/.test(texto)) {
     const m = pred.sitios.find(r => r.sitio_id === "gran-malecon");
     const alt = pred.sitios.filter(r => r.estado === "verde" && r.sitio_id !== "gran-malecon").slice(0, 3);
     respuesta = en
       ? `At 18:00 the Gran Malecon is at ${Math.round(m.visitantes)} visitors (${Math.round(m.ocupacion_pct * 100)} %, red). Best alternatives right now: ${alt.map(a => sitios.find(s => s.id === a.sitio_id)?.nombre).join(", ")}.`
       : `A las 18:00 el Gran Malecon tiene ${Math.round(m.visitantes)} visitantes (${Math.round(m.ocupacion_pct * 100)} %, en rojo). Mejores alternativas ahora: ${alt.map(a => sitios.find(s => s.id === a.sitio_id)?.nombre).join(", ")}.`;
-    acciones = [{ tipo: "mostrar_sitio", payload: { sitio_id: "gran-malecon" } }];
+    acciones = [{ nombre: "abrir_ficha", args: { sitio_id: "gran-malecon-del-rio" } }];
   } else if (/playa|beach/.test(texto)) {
     const playa = pred.sitios.filter(r => {
       const s = sitios.find(x => x.id === r.sitio_id);
@@ -658,17 +693,29 @@ async function chatBase({ mensajes, idioma, hora, fecha, sitio } = {}) {
     respuesta = en
       ? `There are ${Math.round(total)} estimated visitors across the beaches right now (simulated). The busiest is ${sitios.find(s => s.id === playa.sort((a, b) => b.visitantes - a.visitantes)[0].sitio_id)?.nombre}.`
       : `Hay ${Math.round(total)} visitantes estimados en las playas ahora (simulado). La masLlena es ${sitios.find(s => s.id === playa.sort((a, b) => b.visitantes - a.visitantes)[0].sitio_id)?.nombre}.`;
-  } else if (/comida|comer|food|gastr/.test(texto)) {
-    respuesta = en
-      ? "Try the Parque Washington and Mercado de Granos area; both keep green in the afternoon (simulated)."
-      : "Te recomendamos la zona gastronomica del Parque Washington y el Mercado de Granos; ambos se mantienen en verde por la tarde (simulado).";
+    acciones = [{ nombre: "buscar_sitios", args: { tipo: "playa" } }];
+  } else if (/saz[oó]n|comida|comer|food|gastr|d[oó]nde como|tipic|coste[nñ]|colombian|frito|mercado|calle del hambre/.test(texto)) {
+    const { textoComidaPopular, rutasGastronomicas } = await import("./gastro.js");
+    const gastroTxt = textoComidaPopular(texto, en);
+    if (gastroTxt) {
+      respuesta = gastroTxt;
+      const rutas = rutasGastronomicas();
+      const pedida = rutas.find(r => texto.includes((r.nombre || "").toLowerCase()) || texto.includes(r.id));
+      if (pedida) acciones = [{ nombre: "ruta_gastronomica", args: { id: pedida.id } }];
+    } else {
+      respuesta = en
+        ? "Ask for popular Colombian or coastal food and I will prioritize markets and fritanga spots that are operating."
+        : "Pregunta por comida popular colombiana o costena y priorizo plazas y fritos que esten operando.";
+    }
   } else if (/accesib|accessib|discap/.test(texto)) {
     const acc = sitios.filter(s => s.accesible).slice(0, 4).map(s => s.nombre);
     respuesta = en ? `Accessible places worth visiting: ${acc.join(", ")}.` : `Sitios accesibles que te recomendamos: ${acc.join(", ")}.`;
+    acciones = [{ nombre: "buscar_sitios", args: { accesible: true } }];
   } else if (/como llego|cómo llego|transmetro|ruta|how do i get/.test(texto)) {
     respuesta = en
-      ? "For a walking route, open any site card and use \"How to walk there from…\". Transmetro stops are shown in the Transmetro layer."
-      : "Para una ruta a pie, abre la ficha de un sitio y usa «Como llegar a pie desde…». Las paradas de Transmetro estan en la capa Transmetro.";
+      ? "I draw a walking route (OSRM) to the Malecón from your location or the city center."
+      : "Trazo una ruta a pie (OSRM) al Malecón desde tu ubicación o el centro.";
+    acciones = [{ nombre: "ruta", args: { origen: "mi_ubicacion", destino: "gran-malecon-del-rio", modo: "pie" } }];
   } else if (/que sitio|which site|recomi|recomend/.test(texto)) {
     const verdes = pred.sitios.filter(r => r.estado === "verde").slice(0, 3).map(r => sitios.find(s => s.id === r.sitio_id)?.nombre);
     respuesta = en ? `Right now these have space: ${verdes.join(", ")}.` : `Ahora mismo estos tienen espacio: ${verdes.join(", ")}.`;
@@ -678,14 +725,15 @@ async function chatBase({ mensajes, idioma, hora, fecha, sitio } = {}) {
       : "No entendi. Prueba con: donde comer, que sitio esta en rojo, como llego, o sitios accesibles.";
   }
 
-  return { respuesta, idioma: en ? "en" : "es", acciones };
+  respuesta = String(respuesta || "").replace(/[\u1100-\u11FF\u2E80-\u2FD5\u3000-\u303F\u3040-\u30FF\u3130-\u318F\u31F0-\u31FF\u3400-\u4DBF\u4E00-\u9FFF\uA960-\uA97F\uAC00-\uD7AF\uF900-\uFAFF\uFF00-\uFFEF]+/g, " ").replace(/[ \t]{2,}/g, " ").trim();
+  return { respuesta, idioma: idiomaMsg, acciones };
 }
 
 // ---------- preguntas en lenguaje natural (reglas) ----------
 async function nlBase(texto) {
   const textoAnon = anonimizar(recortarTexto(texto));
   const q = textoAnon.toLowerCase();
-  const pred = await prediccionBase({ hora: 18, fecha: "2026-11-26", escenario: "boca" });
+  const pred = await prediccionBase({ hora: 15, fecha: "2026-12-05", escenario: "mundial" });
   const sitios = (await getSitiosRaw()).sitios;
   const nombreDe = (id) => sitios.find(s => s.id === id)?.nombre || id;
 
@@ -844,5 +892,6 @@ export const mocks = {
     nota: "Modelo no disponible en modo mock."
   }),
   postVoz: async (params = {}) => registrarVozLocal(params.texto, params),
-  getVocesAgregado: async () => getVocesAgregadoLocal()
+  getVocesAgregado: async (params = {}) => getVocesAgregadoLocal(params),
+  generarVoz: async () => null
 };
