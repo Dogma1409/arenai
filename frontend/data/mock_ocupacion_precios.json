@@ -201,37 +201,37 @@
             },
             {
               "hora": 8,
-              "ocupacion_pct": 52.8,
+              "ocupacion_pct": 53.9,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 95.0,
+              "ocupacion_pct": 97.8,
               "semaforo": "rojo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 92.9,
+              "ocupacion_pct": 99.5,
               "semaforo": "rojo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 81.4,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 92.4,
+              "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 63.4,
+              "ocupacion_pct": 70.1,
               "semaforo": "amarillo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 50.9,
+              "ocupacion_pct": 53.7,
               "semaforo": "verde"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 64.2,
+              "ocupacion_pct": 65.3,
               "semaforo": "amarillo"
             },
             {
@@ -459,82 +459,82 @@
             },
             {
               "hora": 6,
-              "ocupacion_pct": 0.0,
+              "ocupacion_pct": 0.8,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 2.3,
+              "ocupacion_pct": 4.4,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 12.1,
+              "ocupacion_pct": 17.4,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 38.1,
+              "ocupacion_pct": 47.4,
               "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 90.5,
+              "ocupacion_pct": 98.0,
               "semaforo": "rojo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 149.4,
+              "ocupacion_pct": 156.3,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 158.5,
+              "ocupacion_pct": 164.2,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 116.2,
+              "ocupacion_pct": 118.9,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 89.4,
+              "ocupacion_pct": 90.5,
               "semaforo": "rojo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 86.2,
+              "ocupacion_pct": 85.9,
               "semaforo": "rojo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 98.9,
+              "ocupacion_pct": 97.4,
               "semaforo": "rojo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 126.2,
+              "ocupacion_pct": 122.6,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 161.4,
+              "ocupacion_pct": 155.4,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 119.4,
+              "ocupacion_pct": 115.8,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 64.0,
+              "ocupacion_pct": 62.5,
               "semaforo": "amarillo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 18.4,
+              "ocupacion_pct": 17.8,
               "semaforo": "verde"
             },
             {
@@ -727,27 +727,27 @@
             },
             {
               "hora": 6,
-              "ocupacion_pct": 1.3,
+              "ocupacion_pct": 1.8,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 8.9,
+              "ocupacion_pct": 10.1,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 38.4,
+              "ocupacion_pct": 41.2,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 83.5,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 88.3,
+              "semaforo": "rojo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 126.9,
+              "ocupacion_pct": 129.7,
               "semaforo": "rojo"
             },
             {
@@ -757,7 +757,7 @@
             },
             {
               "hora": 12,
-              "ocupacion_pct": 160.6,
+              "ocupacion_pct": 161.1,
               "semaforo": "rojo"
             },
             {
@@ -772,37 +772,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 81.7,
+              "ocupacion_pct": 81.3,
               "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 71.4,
+              "ocupacion_pct": 70.4,
               "semaforo": "amarillo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 69.9,
+              "ocupacion_pct": 67.6,
               "semaforo": "amarillo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 70.5,
+              "ocupacion_pct": 66.6,
               "semaforo": "amarillo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 35.5,
+              "ocupacion_pct": 33.1,
               "semaforo": "verde"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 14.8,
+              "ocupacion_pct": 13.8,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 5.9,
+              "ocupacion_pct": 5.5,
               "semaforo": "verde"
             },
             {
@@ -2335,37 +2335,37 @@
             },
             {
               "hora": 6,
-              "ocupacion_pct": 13.8,
+              "ocupacion_pct": 17.0,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 35.4,
+              "ocupacion_pct": 43.4,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 60.9,
+              "ocupacion_pct": 80.1,
               "semaforo": "amarillo"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 50.8,
-              "semaforo": "verde"
+              "ocupacion_pct": 83.0,
+              "semaforo": "amarillo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 55.7,
-              "semaforo": "verde"
+              "ocupacion_pct": 75.0,
+              "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 64.6,
+              "ocupacion_pct": 72.6,
               "semaforo": "amarillo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 72.7,
+              "ocupacion_pct": 75.9,
               "semaforo": "amarillo"
             },
             {
@@ -2380,37 +2380,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 85.8,
-              "semaforo": "rojo"
+              "ocupacion_pct": 80.2,
+              "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 98.6,
-              "semaforo": "rojo"
+              "ocupacion_pct": 84.6,
+              "semaforo": "amarillo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 129.6,
+              "ocupacion_pct": 96.0,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 158.9,
+              "ocupacion_pct": 102.8,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 122.3,
+              "ocupacion_pct": 88.6,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 62.8,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 48.8,
+              "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 18.0,
+              "ocupacion_pct": 12.4,
               "semaforo": "verde"
             },
             {
@@ -2598,37 +2598,37 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 0.0,
+              "ocupacion_pct": 3.3,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 5.0,
+              "ocupacion_pct": 13.3,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 14.9,
+              "ocupacion_pct": 34.8,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 36.1,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 9,
-              "ocupacion_pct": 68.2,
+              "ocupacion_pct": 69.3,
               "semaforo": "amarillo"
             },
             {
+              "hora": 9,
+              "ocupacion_pct": 88.1,
+              "semaforo": "rojo"
+            },
+            {
               "hora": 10,
-              "ocupacion_pct": 71.4,
+              "ocupacion_pct": 79.7,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 72.3,
+              "ocupacion_pct": 75.6,
               "semaforo": "amarillo"
             },
             {
@@ -2866,37 +2866,37 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 19.5,
+              "ocupacion_pct": 22.8,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 43.3,
+              "ocupacion_pct": 51.6,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 58.1,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 8,
-              "ocupacion_pct": 67.6,
+              "ocupacion_pct": 78.0,
               "semaforo": "amarillo"
             },
             {
+              "hora": 8,
+              "ocupacion_pct": 100.7,
+              "semaforo": "rojo"
+            },
+            {
               "hora": 9,
-              "ocupacion_pct": 89.1,
+              "ocupacion_pct": 108.9,
               "semaforo": "rojo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 87.6,
+              "ocupacion_pct": 95.9,
               "semaforo": "rojo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 103.5,
+              "ocupacion_pct": 106.8,
               "semaforo": "rojo"
             },
             {
@@ -3134,52 +3134,52 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 0.0,
+              "ocupacion_pct": 2.0,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 7,
               "ocupacion_pct": 5.0,
               "semaforo": "verde"
             },
             {
+              "hora": 7,
+              "ocupacion_pct": 17.0,
+              "semaforo": "verde"
+            },
+            {
               "hora": 8,
-              "ocupacion_pct": 22.1,
+              "ocupacion_pct": 40.4,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 43.8,
+              "ocupacion_pct": 51.6,
               "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 65.4,
+              "ocupacion_pct": 60.3,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 76.3,
+              "ocupacion_pct": 61.4,
               "semaforo": "amarillo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 58.5,
+              "ocupacion_pct": 48.4,
               "semaforo": "verde"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 50.1,
+              "ocupacion_pct": 45.9,
               "semaforo": "verde"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 57.3,
+              "ocupacion_pct": 55.6,
               "semaforo": "verde"
             },
             {
@@ -3432,37 +3432,37 @@
             },
             {
               "hora": 11,
-              "ocupacion_pct": 74.9,
+              "ocupacion_pct": 74.7,
               "semaforo": "amarillo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 115.1,
+              "ocupacion_pct": 114.8,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 102.6,
+              "ocupacion_pct": 102.3,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 114.7,
+              "ocupacion_pct": 114.5,
               "semaforo": "rojo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 159.8,
+              "ocupacion_pct": 159.5,
               "semaforo": "rojo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 121.3,
+              "ocupacion_pct": 121.1,
               "semaforo": "rojo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 90.7,
+              "ocupacion_pct": 90.6,
               "semaforo": "rojo"
             },
             {
@@ -3670,37 +3670,37 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 12.2,
+              "ocupacion_pct": 12.8,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 30.7,
+              "ocupacion_pct": 32.1,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 47.6,
+              "ocupacion_pct": 50.9,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 48.6,
+              "ocupacion_pct": 54.0,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 36.0,
+              "ocupacion_pct": 39.3,
               "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 36.1,
+              "ocupacion_pct": 37.5,
               "semaforo": "verde"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 43.4,
+              "ocupacion_pct": 43.9,
               "semaforo": "verde"
             },
             {
@@ -3943,37 +3943,37 @@
             },
             {
               "hora": 6,
-              "ocupacion_pct": 3.8,
+              "ocupacion_pct": 4.0,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 15.0,
+              "ocupacion_pct": 15.4,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 44.4,
+              "ocupacion_pct": 45.5,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 81.4,
+              "ocupacion_pct": 83.3,
               "semaforo": "amarillo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 83.0,
+              "ocupacion_pct": 84.1,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 74.7,
+              "ocupacion_pct": 75.2,
               "semaforo": "amarillo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 59.5,
+              "ocupacion_pct": 59.7,
               "semaforo": "verde"
             },
             {
@@ -4216,43 +4216,43 @@
             },
             {
               "hora": 7,
-              "ocupacion_pct": 17.6,
+              "ocupacion_pct": 17.5,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 51.3,
+              "ocupacion_pct": 52.7,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 92.3,
+              "ocupacion_pct": 95.8,
               "semaforo": "rojo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 86.5,
+              "ocupacion_pct": 95.7,
               "semaforo": "rojo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 75.5,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 91.0,
+              "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 57.8,
-              "semaforo": "verde"
+              "ocupacion_pct": 67.2,
+              "semaforo": "amarillo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 48.2,
+              "ocupacion_pct": 52.1,
               "semaforo": "verde"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 59.5,
-              "semaforo": "verde"
+              "ocupacion_pct": 61.1,
+              "semaforo": "amarillo"
             },
             {
               "hora": 15,
@@ -4494,52 +4494,52 @@
             },
             {
               "hora": 9,
-              "ocupacion_pct": 47.8,
+              "ocupacion_pct": 46.0,
               "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 61.0,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 56.5,
+              "semaforo": "verde"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 88.7,
-              "semaforo": "rojo"
+              "ocupacion_pct": 77.9,
+              "semaforo": "amarillo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 116.5,
+              "ocupacion_pct": 91.8,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 99.2,
-              "semaforo": "rojo"
+              "ocupacion_pct": 71.6,
+              "semaforo": "amarillo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 99.2,
-              "semaforo": "rojo"
+              "ocupacion_pct": 54.5,
+              "semaforo": "verde"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 130.0,
-              "semaforo": "rojo"
+              "ocupacion_pct": 61.1,
+              "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 113.6,
-              "semaforo": "rojo"
+              "ocupacion_pct": 73.3,
+              "semaforo": "amarillo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 100.4,
-              "semaforo": "rojo"
+              "ocupacion_pct": 83.6,
+              "semaforo": "amarillo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 75.1,
+              "ocupacion_pct": 68.4,
               "semaforo": "amarillo"
             },
             {
@@ -4757,47 +4757,47 @@
             },
             {
               "hora": 8,
-              "ocupacion_pct": 38.1,
+              "ocupacion_pct": 37.6,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 73.1,
+              "ocupacion_pct": 71.6,
               "semaforo": "amarillo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 83.8,
+              "ocupacion_pct": 80.5,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 96.9,
+              "ocupacion_pct": 91.2,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 87.4,
-              "semaforo": "rojo"
+              "ocupacion_pct": 84.2,
+              "semaforo": "amarillo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 70.1,
+              "ocupacion_pct": 71.9,
               "semaforo": "amarillo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 66.6,
+              "ocupacion_pct": 68.2,
               "semaforo": "amarillo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 69.0,
+              "ocupacion_pct": 69.9,
               "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 73.9,
+              "ocupacion_pct": 74.4,
               "semaforo": "amarillo"
             },
             {
@@ -5010,37 +5010,37 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 28.0,
+              "ocupacion_pct": 23.6,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 63.2,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 52.2,
+              "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 90.8,
-              "semaforo": "rojo"
+              "ocupacion_pct": 64.5,
+              "semaforo": "amarillo"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 98.5,
-              "semaforo": "rojo"
+              "ocupacion_pct": 54.6,
+              "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 76.8,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 50.5,
+              "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 64.3,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 53.3,
+              "semaforo": "verde"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 72.3,
+              "ocupacion_pct": 67.9,
               "semaforo": "amarillo"
             },
             {
@@ -5278,37 +5278,37 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 28.0,
+              "ocupacion_pct": 27.8,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 63.6,
+              "ocupacion_pct": 63.3,
               "semaforo": "amarillo"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 94.1,
+              "ocupacion_pct": 93.5,
               "semaforo": "rojo"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 101.5,
+              "ocupacion_pct": 100.4,
               "semaforo": "rojo"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 78.0,
+              "ocupacion_pct": 77.4,
               "semaforo": "amarillo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 66.7,
+              "ocupacion_pct": 66.4,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 72.0,
+              "ocupacion_pct": 71.9,
               "semaforo": "amarillo"
             },
             {
@@ -5328,37 +5328,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 69.6,
+              "ocupacion_pct": 66.7,
               "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 99.7,
+              "ocupacion_pct": 92.7,
               "semaforo": "rojo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 133.2,
+              "ocupacion_pct": 116.4,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 151.2,
+              "ocupacion_pct": 123.1,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 94.2,
-              "semaforo": "rojo"
+              "ocupacion_pct": 77.4,
+              "semaforo": "amarillo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 45.2,
+              "ocupacion_pct": 38.2,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 19.7,
+              "ocupacion_pct": 16.9,
               "semaforo": "verde"
             },
             {
@@ -5546,42 +5546,42 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 24.9,
+              "ocupacion_pct": 25.7,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 59.8,
+              "ocupacion_pct": 58.0,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 88.3,
-              "semaforo": "rojo"
+              "ocupacion_pct": 83.5,
+              "semaforo": "amarillo"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 100.3,
+              "ocupacion_pct": 85.3,
               "semaforo": "rojo"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 101.7,
-              "semaforo": "rojo"
+              "ocupacion_pct": 68.1,
+              "semaforo": "amarillo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 82.0,
+              "ocupacion_pct": 60.9,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 80.1,
+              "ocupacion_pct": 71.3,
               "semaforo": "amarillo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 74.1,
+              "ocupacion_pct": 70.3,
               "semaforo": "amarillo"
             },
             {
@@ -5596,37 +5596,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 69.6,
+              "ocupacion_pct": 70.0,
               "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 97.7,
+              "ocupacion_pct": 98.8,
               "semaforo": "rojo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 121.1,
+              "ocupacion_pct": 123.7,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 128.9,
+              "ocupacion_pct": 133.2,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 81.2,
+              "ocupacion_pct": 83.7,
               "semaforo": "amarillo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 40.5,
+              "ocupacion_pct": 41.6,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 17.5,
+              "ocupacion_pct": 17.9,
               "semaforo": "verde"
             },
             {
@@ -5849,52 +5849,52 @@
             },
             {
               "hora": 12,
-              "ocupacion_pct": 110.4,
+              "ocupacion_pct": 110.3,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 140.0,
+              "ocupacion_pct": 139.8,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 119.9,
+              "ocupacion_pct": 119.8,
               "semaforo": "rojo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 100.4,
+              "ocupacion_pct": 102.7,
               "semaforo": "rojo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 82.2,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 88.1,
+              "semaforo": "rojo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 69.6,
+              "ocupacion_pct": 83.9,
               "semaforo": "amarillo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 68.1,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 91.9,
+              "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 33.7,
+              "ocupacion_pct": 47.9,
               "semaforo": "verde"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 14.0,
+              "ocupacion_pct": 20.0,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 5.6,
+              "ocupacion_pct": 8.0,
               "semaforo": "verde"
             },
             {
@@ -6087,82 +6087,82 @@
             },
             {
               "hora": 6,
-              "ocupacion_pct": 9.7,
+              "ocupacion_pct": 6.7,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 21.2,
+              "ocupacion_pct": 13.5,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 51.4,
+              "ocupacion_pct": 32.5,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 91.8,
-              "semaforo": "rojo"
+              "ocupacion_pct": 59.3,
+              "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 115.6,
+              "ocupacion_pct": 94.6,
               "semaforo": "rojo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 151.5,
+              "ocupacion_pct": 140.0,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 142.4,
+              "ocupacion_pct": 142.5,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 99.0,
+              "ocupacion_pct": 114.3,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 78.7,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 88.8,
+              "semaforo": "rojo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 75.6,
+              "ocupacion_pct": 81.3,
               "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 84.3,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 89.3,
+              "semaforo": "rojo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 107.8,
+              "ocupacion_pct": 115.0,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 121.4,
+              "ocupacion_pct": 133.5,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 87.9,
+              "ocupacion_pct": 95.2,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 58.3,
-              "semaforo": "verde"
+              "ocupacion_pct": 61.3,
+              "semaforo": "amarillo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 31.1,
+              "ocupacion_pct": 32.3,
               "semaforo": "verde"
             },
             {
@@ -6355,82 +6355,82 @@
             },
             {
               "hora": 6,
-              "ocupacion_pct": 9.8,
+              "ocupacion_pct": 9.4,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 21.7,
+              "ocupacion_pct": 20.8,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 51.9,
+              "ocupacion_pct": 49.6,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 91.5,
+              "ocupacion_pct": 87.7,
               "semaforo": "rojo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 110.0,
+              "ocupacion_pct": 111.8,
               "semaforo": "rojo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 144.9,
+              "ocupacion_pct": 154.4,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 135.6,
+              "ocupacion_pct": 159.9,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 93.7,
+              "ocupacion_pct": 134.7,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 76.5,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 101.0,
+              "semaforo": "rojo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 74.2,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 85.5,
+              "semaforo": "rojo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 80.1,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 87.1,
+              "semaforo": "rojo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 100.4,
+              "ocupacion_pct": 107.4,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 112.9,
+              "ocupacion_pct": 124.5,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 83.8,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 90.8,
+              "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 54.5,
+              "ocupacion_pct": 57.4,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 29.4,
+              "ocupacion_pct": 30.5,
               "semaforo": "verde"
             },
             {
@@ -6623,82 +6623,82 @@
             },
             {
               "hora": 6,
-              "ocupacion_pct": 3.2,
+              "ocupacion_pct": 1.5,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 10.2,
+              "ocupacion_pct": 6.1,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 31.0,
+              "ocupacion_pct": 21.3,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 68.9,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 53.5,
+              "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 107.3,
+              "ocupacion_pct": 100.3,
               "semaforo": "rojo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 154.5,
+              "ocupacion_pct": 156.0,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 160.0,
+              "ocupacion_pct": 164.0,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 116.1,
+              "ocupacion_pct": 119.1,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 86.7,
+              "ocupacion_pct": 87.9,
               "semaforo": "rojo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 85.7,
+              "ocupacion_pct": 86.1,
               "semaforo": "rojo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 93.9,
+              "ocupacion_pct": 93.8,
               "semaforo": "rojo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 118.1,
+              "ocupacion_pct": 117.9,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 142.1,
+              "ocupacion_pct": 141.9,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 113.7,
+              "ocupacion_pct": 113.6,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 57.9,
+              "ocupacion_pct": 57.8,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 17.0,
+              "ocupacion_pct": 16.9,
               "semaforo": "verde"
             },
             {
@@ -6886,37 +6886,37 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 2.0,
+              "ocupacion_pct": 3.1,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 4.9,
+              "ocupacion_pct": 7.7,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 17.1,
+              "ocupacion_pct": 23.8,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 40.6,
+              "ocupacion_pct": 51.7,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 54.0,
-              "semaforo": "verde"
+              "ocupacion_pct": 60.7,
+              "semaforo": "amarillo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 60.8,
+              "ocupacion_pct": 63.6,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 64.0,
+              "ocupacion_pct": 65.1,
               "semaforo": "amarillo"
             },
             {
@@ -6936,37 +6936,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 71.1,
+              "ocupacion_pct": 70.9,
               "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 72.4,
+              "ocupacion_pct": 72.1,
               "semaforo": "amarillo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 77.5,
+              "ocupacion_pct": 76.8,
               "semaforo": "amarillo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 88.1,
+              "ocupacion_pct": 86.9,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 46.5,
+              "ocupacion_pct": 45.8,
               "semaforo": "verde"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 19.4,
+              "ocupacion_pct": 19.1,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 7.8,
+              "ocupacion_pct": 7.6,
               "semaforo": "verde"
             },
             {
@@ -7154,37 +7154,37 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 3.7,
+              "ocupacion_pct": 2.4,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 9.2,
+              "ocupacion_pct": 6.0,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 28.1,
+              "ocupacion_pct": 20.4,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 60.5,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 47.6,
+              "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 70.8,
+              "ocupacion_pct": 63.1,
               "semaforo": "amarillo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 74.0,
+              "ocupacion_pct": 70.8,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 73.1,
+              "ocupacion_pct": 71.8,
               "semaforo": "amarillo"
             },
             {
@@ -7204,37 +7204,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 79.1,
+              "ocupacion_pct": 79.4,
               "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 77.4,
+              "ocupacion_pct": 78.2,
               "semaforo": "amarillo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 79.7,
+              "ocupacion_pct": 81.7,
               "semaforo": "amarillo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 83.6,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 87.0,
+              "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 43.2,
+              "ocupacion_pct": 45.3,
               "semaforo": "verde"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 18.0,
+              "ocupacion_pct": 18.9,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 7.2,
+              "ocupacion_pct": 7.5,
               "semaforo": "verde"
             },
             {
@@ -7422,37 +7422,37 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 0.7,
+              "ocupacion_pct": 0.0,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 1.7,
+              "ocupacion_pct": 0.0,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 6.4,
+              "ocupacion_pct": 2.4,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 12.4,
+              "ocupacion_pct": 5.7,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 21.3,
+              "ocupacion_pct": 17.4,
               "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 42.9,
+              "ocupacion_pct": 41.3,
               "semaforo": "verde"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 58.6,
+              "ocupacion_pct": 57.9,
               "semaforo": "verde"
             },
             {
@@ -7482,17 +7482,17 @@
             },
             {
               "hora": 17,
-              "ocupacion_pct": 123.2,
+              "ocupacion_pct": 123.3,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 152.2,
+              "ocupacion_pct": 152.5,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 120.2,
+              "ocupacion_pct": 120.3,
               "semaforo": "rojo"
             },
             {
@@ -7690,37 +7690,37 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 3.4,
+              "ocupacion_pct": 0.0,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 8.4,
+              "ocupacion_pct": 0.0,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 22.8,
+              "ocupacion_pct": 2.5,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 40.1,
+              "ocupacion_pct": 6.3,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 39.7,
+              "ocupacion_pct": 19.4,
               "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 52.7,
+              "ocupacion_pct": 44.3,
               "semaforo": "verde"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 68.8,
+              "ocupacion_pct": 65.4,
               "semaforo": "amarillo"
             },
             {
@@ -7740,37 +7740,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 90.7,
+              "ocupacion_pct": 88.8,
               "semaforo": "rojo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 108.7,
+              "ocupacion_pct": 104.0,
               "semaforo": "rojo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 142.9,
+              "ocupacion_pct": 131.6,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 175.3,
+              "ocupacion_pct": 156.4,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 135.1,
+              "ocupacion_pct": 123.8,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 71.4,
+              "ocupacion_pct": 66.6,
               "semaforo": "amarillo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 20.4,
+              "ocupacion_pct": 18.5,
               "semaforo": "verde"
             },
             {
@@ -7963,82 +7963,82 @@
             },
             {
               "hora": 6,
-              "ocupacion_pct": 9.4,
+              "ocupacion_pct": 6.4,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 20.2,
+              "ocupacion_pct": 12.8,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 50.1,
+              "ocupacion_pct": 31.6,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 89.3,
-              "semaforo": "rojo"
+              "ocupacion_pct": 57.2,
+              "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 114.0,
+              "ocupacion_pct": 92.6,
               "semaforo": "rojo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 150.0,
+              "ocupacion_pct": 137.1,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 142.6,
+              "ocupacion_pct": 141.1,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 97.0,
+              "ocupacion_pct": 111.4,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 74.0,
+              "ocupacion_pct": 83.7,
               "semaforo": "amarillo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 71.4,
+              "ocupacion_pct": 76.9,
               "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 80.9,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 85.7,
+              "semaforo": "rojo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 105.4,
+              "ocupacion_pct": 112.1,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 122.3,
+              "ocupacion_pct": 133.4,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 89.2,
+              "ocupacion_pct": 95.9,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 57.3,
-              "semaforo": "verde"
+              "ocupacion_pct": 60.1,
+              "semaforo": "amarillo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 30.4,
+              "ocupacion_pct": 31.5,
               "semaforo": "verde"
             },
             {
@@ -8231,82 +8231,82 @@
             },
             {
               "hora": 6,
-              "ocupacion_pct": 3.6,
+              "ocupacion_pct": 3.3,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 14.2,
+              "ocupacion_pct": 13.4,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 48.8,
+              "ocupacion_pct": 45.8,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 96.9,
+              "ocupacion_pct": 89.9,
               "semaforo": "rojo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 123.8,
+              "ocupacion_pct": 119.0,
               "semaforo": "rojo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 152.4,
+              "ocupacion_pct": 149.6,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 132.1,
+              "ocupacion_pct": 148.7,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 88.7,
+              "ocupacion_pct": 137.4,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 73.6,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 104.7,
+              "semaforo": "rojo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 71.0,
+              "ocupacion_pct": 84.5,
               "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 60.8,
+              "ocupacion_pct": 67.1,
               "semaforo": "amarillo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 53.2,
+              "ocupacion_pct": 54.3,
               "semaforo": "verde"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 45.5,
+              "ocupacion_pct": 47.3,
               "semaforo": "verde"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 20.7,
+              "ocupacion_pct": 21.8,
               "semaforo": "verde"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 8.6,
+              "ocupacion_pct": 9.1,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 3.5,
+              "ocupacion_pct": 3.6,
               "semaforo": "verde"
             },
             {
@@ -8494,37 +8494,37 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 24.2,
+              "ocupacion_pct": 23.7,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 51.3,
+              "ocupacion_pct": 50.0,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 74.5,
+              "ocupacion_pct": 71.6,
               "semaforo": "amarillo"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 91.8,
+              "ocupacion_pct": 86.9,
               "semaforo": "rojo"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 69.6,
+              "ocupacion_pct": 66.6,
               "semaforo": "amarillo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 68.4,
+              "ocupacion_pct": 67.2,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 94.0,
+              "ocupacion_pct": 93.5,
               "semaforo": "rojo"
             },
             {
@@ -8544,38 +8544,38 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 43.5,
+              "ocupacion_pct": 42.5,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 58.2,
+              "ocupacion_pct": 55.6,
               "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 107.3,
+              "ocupacion_pct": 100.7,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 158.0,
+              "ocupacion_pct": 146.9,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 154.4,
+              "ocupacion_pct": 147.7,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 107.3,
+              "ocupacion_pct": 104.5,
               "semaforo": "rojo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 60.5,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 59.4,
+              "semaforo": "verde"
             },
             {
               "hora": 22,
@@ -8767,47 +8767,47 @@
             },
             {
               "hora": 6,
-              "ocupacion_pct": 4.6,
+              "ocupacion_pct": 4.4,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 17.3,
+              "ocupacion_pct": 16.7,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 51.9,
+              "ocupacion_pct": 49.8,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 97.1,
+              "ocupacion_pct": 93.3,
               "semaforo": "rojo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 100.0,
+              "ocupacion_pct": 95.4,
               "semaforo": "rojo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 98.9,
+              "ocupacion_pct": 93.0,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 73.2,
+              "ocupacion_pct": 69.8,
               "semaforo": "amarillo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 56.6,
+              "ocupacion_pct": 55.3,
               "semaforo": "verde"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 64.4,
+              "ocupacion_pct": 63.9,
               "semaforo": "amarillo"
             },
             {
@@ -9030,42 +9030,42 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 21.3,
+              "ocupacion_pct": 20.5,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 51.5,
+              "ocupacion_pct": 45.8,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 78.6,
+              "ocupacion_pct": 64.6,
               "semaforo": "amarillo"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 98.1,
-              "semaforo": "rojo"
+              "ocupacion_pct": 68.4,
+              "semaforo": "amarillo"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 93.1,
-              "semaforo": "rojo"
+              "ocupacion_pct": 53.1,
+              "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 72.9,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 49.9,
+              "semaforo": "verde"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 65.0,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 55.4,
+              "semaforo": "verde"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 57.0,
+              "ocupacion_pct": 53.6,
               "semaforo": "verde"
             },
             {
@@ -9080,37 +9080,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 54.9,
+              "ocupacion_pct": 50.6,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 79.4,
+              "ocupacion_pct": 68.5,
               "semaforo": "amarillo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 102.1,
-              "semaforo": "rojo"
-            },
-            {
-              "hora": 18,
-              "ocupacion_pct": 111.9,
-              "semaforo": "rojo"
-            },
-            {
-              "hora": 19,
-              "ocupacion_pct": 70.6,
+              "ocupacion_pct": 76.2,
               "semaforo": "amarillo"
             },
             {
+              "hora": 18,
+              "ocupacion_pct": 68.6,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 19,
+              "ocupacion_pct": 44.7,
+              "semaforo": "verde"
+            },
+            {
               "hora": 20,
-              "ocupacion_pct": 34.5,
+              "ocupacion_pct": 23.7,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 14.9,
+              "ocupacion_pct": 10.5,
               "semaforo": "verde"
             },
             {
@@ -9313,42 +9313,42 @@
             },
             {
               "hora": 8,
-              "ocupacion_pct": 29.0,
+              "ocupacion_pct": 28.8,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 65.3,
+              "ocupacion_pct": 64.5,
               "semaforo": "amarillo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 107.2,
+              "ocupacion_pct": 105.3,
               "semaforo": "rojo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 148.5,
+              "ocupacion_pct": 144.8,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 133.0,
+              "ocupacion_pct": 129.3,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 90.8,
+              "ocupacion_pct": 88.8,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 82.1,
+              "ocupacion_pct": 81.3,
               "semaforo": "amarillo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 85.5,
+              "ocupacion_pct": 85.2,
               "semaforo": "rojo"
             },
             {
@@ -9363,7 +9363,7 @@
             },
             {
               "hora": 18,
-              "ocupacion_pct": 86.6,
+              "ocupacion_pct": 86.5,
               "semaforo": "rojo"
             },
             {
@@ -9566,42 +9566,42 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 0.0,
+              "ocupacion_pct": 5.2,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 4.3,
+              "ocupacion_pct": 16.1,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 16.3,
+              "ocupacion_pct": 44.4,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 48.7,
-              "semaforo": "verde"
+              "ocupacion_pct": 93.2,
+              "semaforo": "rojo"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 87.6,
+              "ocupacion_pct": 106.7,
               "semaforo": "rojo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 88.4,
+              "ocupacion_pct": 94.2,
               "semaforo": "rojo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 77.9,
+              "ocupacion_pct": 80.1,
               "semaforo": "amarillo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 61.8,
+              "ocupacion_pct": 60.6,
               "semaforo": "amarillo"
             },
             {
@@ -9616,37 +9616,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 68.1,
+              "ocupacion_pct": 67.9,
               "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 60.1,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 59.6,
+              "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 45.0,
+              "ocupacion_pct": 43.8,
               "semaforo": "verde"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 30.1,
+              "ocupacion_pct": 28.0,
               "semaforo": "verde"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 11.2,
+              "ocupacion_pct": 9.9,
               "semaforo": "verde"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 4.7,
+              "ocupacion_pct": 4.1,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 1.9,
+              "ocupacion_pct": 1.7,
               "semaforo": "verde"
             },
             {
@@ -9849,340 +9849,72 @@
             },
             {
               "hora": 8,
-              "ocupacion_pct": 28.3,
+              "ocupacion_pct": 25.9,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 62.5,
-              "semaforo": "amarillo"
-            },
-            {
-              "hora": 10,
-              "ocupacion_pct": 103.7,
-              "semaforo": "rojo"
-            },
-            {
-              "hora": 11,
-              "ocupacion_pct": 143.5,
-              "semaforo": "rojo"
-            },
-            {
-              "hora": 12,
-              "ocupacion_pct": 127.5,
-              "semaforo": "rojo"
-            },
-            {
-              "hora": 13,
-              "ocupacion_pct": 86.7,
-              "semaforo": "rojo"
-            },
-            {
-              "hora": 14,
-              "ocupacion_pct": 76.1,
-              "semaforo": "amarillo"
-            },
-            {
-              "hora": 15,
-              "ocupacion_pct": 80.6,
-              "semaforo": "amarillo"
-            },
-            {
-              "hora": 16,
-              "ocupacion_pct": 76.3,
-              "semaforo": "amarillo"
-            },
-            {
-              "hora": 17,
-              "ocupacion_pct": 79.2,
-              "semaforo": "amarillo"
-            },
-            {
-              "hora": 18,
-              "ocupacion_pct": 86.6,
-              "semaforo": "rojo"
-            },
-            {
-              "hora": 19,
-              "ocupacion_pct": 45.1,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 20,
-              "ocupacion_pct": 18.8,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 21,
-              "ocupacion_pct": 7.5,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 22,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 23,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "sitio_id": "las-dunas-open-parque-comercial",
-      "nombre": "Las Dunas Open Parque Comercial",
-      "categoria": "compras",
-      "simulado": true,
-      "precios": {
-        "simulado": true,
-        "precio_promedio_cop": 0,
-        "rango": {
-          "min": 0,
-          "max": 0
-        },
-        "unidad": "entrada",
-        "nota": "Entrada gratuita (simulado)"
-      },
-      "escenarios": {
-        "boca": {
-          "fecha": "2026-11-26",
-          "ocupacion_horaria": [
-            {
-              "hora": 0,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 1,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 2,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 3,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 4,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 5,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 6,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 7,
-              "ocupacion_pct": 2.1,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 8,
-              "ocupacion_pct": 5.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 9,
-              "ocupacion_pct": 14.7,
+              "ocupacion_pct": 52.5,
               "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 35.5,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 11,
-              "ocupacion_pct": 52.1,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 12,
-              "ocupacion_pct": 61.4,
-              "semaforo": "amarillo"
-            },
-            {
-              "hora": 13,
-              "ocupacion_pct": 62.4,
-              "semaforo": "amarillo"
-            },
-            {
-              "hora": 14,
-              "ocupacion_pct": 59.5,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 15,
-              "ocupacion_pct": 64.9,
-              "semaforo": "amarillo"
-            },
-            {
-              "hora": 16,
-              "ocupacion_pct": 68.9,
-              "semaforo": "amarillo"
-            },
-            {
-              "hora": 17,
-              "ocupacion_pct": 75.1,
-              "semaforo": "amarillo"
-            },
-            {
-              "hora": 18,
-              "ocupacion_pct": 80.0,
-              "semaforo": "amarillo"
-            },
-            {
-              "hora": 19,
-              "ocupacion_pct": 72.7,
-              "semaforo": "amarillo"
-            },
-            {
-              "hora": 20,
-              "ocupacion_pct": 39.6,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 21,
-              "ocupacion_pct": 10.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 22,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 23,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            }
-          ]
-        },
-        "mundial": {
-          "fecha": "2026-12-05",
-          "ocupacion_horaria": [
-            {
-              "hora": 0,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 1,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 2,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 3,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 4,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 5,
-              "ocupacion_pct": 0.0,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 6,
-              "ocupacion_pct": 3.5,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 7,
-              "ocupacion_pct": 11.2,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 8,
-              "ocupacion_pct": 27.3,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 9,
-              "ocupacion_pct": 53.9,
-              "semaforo": "verde"
-            },
-            {
-              "hora": 10,
-              "ocupacion_pct": 64.9,
+              "ocupacion_pct": 79.3,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 69.2,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 95.8,
+              "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 76.3,
+              "ocupacion_pct": 73.8,
               "semaforo": "amarillo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 73.9,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 57.2,
+              "semaforo": "verde"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 74.2,
+              "ocupacion_pct": 63.8,
               "semaforo": "amarillo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 80.5,
+              "ocupacion_pct": 74.5,
               "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 85.0,
+              "ocupacion_pct": 70.8,
               "semaforo": "amarillo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 91.0,
-              "semaforo": "rojo"
-            },
-            {
-              "hora": 18,
-              "ocupacion_pct": 98.7,
-              "semaforo": "rojo"
-            },
-            {
-              "hora": 19,
-              "ocupacion_pct": 83.6,
+              "ocupacion_pct": 66.1,
               "semaforo": "amarillo"
             },
             {
+              "hora": 18,
+              "ocupacion_pct": 64.7,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 19,
+              "ocupacion_pct": 31.9,
+              "semaforo": "verde"
+            },
+            {
               "hora": 20,
-              "ocupacion_pct": 49.9,
+              "ocupacion_pct": 13.3,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 11.8,
+              "ocupacion_pct": 5.3,
               "semaforo": "verde"
             },
             {
@@ -10653,72 +10385,72 @@
             },
             {
               "hora": 8,
-              "ocupacion_pct": 29.6,
+              "ocupacion_pct": 25.5,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 63.1,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 51.3,
+              "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 99.9,
-              "semaforo": "rojo"
-            },
-            {
-              "hora": 11,
-              "ocupacion_pct": 128.7,
-              "semaforo": "rojo"
-            },
-            {
-              "hora": 12,
-              "ocupacion_pct": 104.1,
-              "semaforo": "rojo"
-            },
-            {
-              "hora": 13,
-              "ocupacion_pct": 78.0,
+              "ocupacion_pct": 71.5,
               "semaforo": "amarillo"
             },
             {
+              "hora": 11,
+              "ocupacion_pct": 78.6,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 12,
+              "ocupacion_pct": 64.4,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 13,
+              "ocupacion_pct": 58.7,
+              "semaforo": "verde"
+            },
+            {
               "hora": 14,
-              "ocupacion_pct": 79.5,
+              "ocupacion_pct": 71.7,
               "semaforo": "amarillo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 83.4,
+              "ocupacion_pct": 81.8,
               "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 82.1,
+              "ocupacion_pct": 81.9,
               "semaforo": "amarillo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 82.6,
+              "ocupacion_pct": 82.1,
               "semaforo": "amarillo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 86.5,
+              "ocupacion_pct": 85.7,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 44.1,
+              "ocupacion_pct": 43.6,
               "semaforo": "verde"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 18.4,
+              "ocupacion_pct": 18.2,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 7.4,
+              "ocupacion_pct": 7.3,
               "semaforo": "verde"
             },
             {
@@ -10931,62 +10663,62 @@
             },
             {
               "hora": 10,
-              "ocupacion_pct": 67.1,
+              "ocupacion_pct": 66.7,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 86.5,
+              "ocupacion_pct": 85.7,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 102.0,
+              "ocupacion_pct": 100.1,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 129.0,
+              "ocupacion_pct": 125.9,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 107.8,
+              "ocupacion_pct": 105.9,
               "semaforo": "rojo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 94.2,
+              "ocupacion_pct": 93.1,
               "semaforo": "rojo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 83.3,
+              "ocupacion_pct": 82.2,
               "semaforo": "amarillo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 77.4,
+              "ocupacion_pct": 75.4,
               "semaforo": "amarillo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 86.5,
-              "semaforo": "rojo"
+              "ocupacion_pct": 83.3,
+              "semaforo": "amarillo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 45.4,
+              "ocupacion_pct": 43.5,
               "semaforo": "verde"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 18.9,
+              "ocupacion_pct": 18.1,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 7.6,
+              "ocupacion_pct": 7.2,
               "semaforo": "verde"
             },
             {
@@ -11179,58 +10911,58 @@
             },
             {
               "hora": 6,
-              "ocupacion_pct": 0.0,
+              "ocupacion_pct": 4.7,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 5.9,
+              "ocupacion_pct": 17.7,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 23.3,
+              "ocupacion_pct": 54.9,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 46.3,
-              "semaforo": "verde"
+              "ocupacion_pct": 102.3,
+              "semaforo": "rojo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 65.8,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 120.2,
+              "semaforo": "rojo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 68.7,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 129.2,
+              "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 58.1,
-              "semaforo": "verde"
+              "ocupacion_pct": 119.0,
+              "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 52.8,
-              "semaforo": "verde"
+              "ocupacion_pct": 115.7,
+              "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 63.3,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 98.8,
+              "semaforo": "rojo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 71.3,
+              "ocupacion_pct": 84.8,
               "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 57.9,
-              "semaforo": "verde"
+              "ocupacion_pct": 63.0,
+              "semaforo": "amarillo"
             },
             {
               "hora": 17,
@@ -11457,42 +11189,42 @@
             },
             {
               "hora": 8,
-              "ocupacion_pct": 54.1,
+              "ocupacion_pct": 53.7,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 59.7,
+              "ocupacion_pct": 57.5,
               "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 87.6,
-              "semaforo": "rojo"
+              "ocupacion_pct": 82.2,
+              "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 132.2,
+              "ocupacion_pct": 120.9,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 129.8,
+              "ocupacion_pct": 115.3,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 89.8,
-              "semaforo": "rojo"
+              "ocupacion_pct": 81.5,
+              "semaforo": "amarillo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 64.8,
+              "ocupacion_pct": 61.4,
               "semaforo": "amarillo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 69.2,
+              "ocupacion_pct": 68.0,
               "semaforo": "amarillo"
             },
             {
@@ -11715,82 +11447,82 @@
             },
             {
               "hora": 6,
-              "ocupacion_pct": 36.8,
+              "ocupacion_pct": 33.5,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 55.5,
+              "ocupacion_pct": 47.3,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 66.2,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 45.6,
+              "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 87.0,
-              "semaforo": "rojo"
+              "ocupacion_pct": 49.9,
+              "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 105.2,
-              "semaforo": "rojo"
+              "ocupacion_pct": 80.0,
+              "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 144.9,
+              "ocupacion_pct": 128.5,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 140.4,
+              "ocupacion_pct": 145.1,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 93.4,
+              "ocupacion_pct": 134.0,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 63.3,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 90.2,
+              "semaforo": "rojo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 68.0,
+              "ocupacion_pct": 81.1,
               "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 81.0,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 90.0,
+              "semaforo": "rojo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 108.2,
+              "ocupacion_pct": 116.8,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 118.2,
+              "ocupacion_pct": 132.3,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 75.3,
+              "ocupacion_pct": 83.8,
               "semaforo": "amarillo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 36.3,
+              "ocupacion_pct": 39.8,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 17.1,
+              "ocupacion_pct": 18.5,
               "semaforo": "verde"
             },
             {
@@ -11983,82 +11715,82 @@
             },
             {
               "hora": 6,
-              "ocupacion_pct": 28.5,
+              "ocupacion_pct": 25.2,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 45.1,
+              "ocupacion_pct": 36.8,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 58.2,
+              "ocupacion_pct": 37.3,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 79.6,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 42.2,
+              "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 95.3,
-              "semaforo": "rojo"
+              "ocupacion_pct": 70.4,
+              "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 130.1,
+              "ocupacion_pct": 114.9,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 126.6,
+              "ocupacion_pct": 132.5,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 80.2,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 121.5,
+              "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 51.3,
-              "semaforo": "verde"
+              "ocupacion_pct": 78.5,
+              "semaforo": "amarillo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 53.5,
-              "semaforo": "verde"
+              "ocupacion_pct": 67.0,
+              "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 63.2,
+              "ocupacion_pct": 72.9,
               "semaforo": "amarillo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 85.5,
+              "ocupacion_pct": 95.7,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 95.3,
+              "ocupacion_pct": 112.3,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 62.7,
+              "ocupacion_pct": 72.9,
               "semaforo": "amarillo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 29.0,
+              "ocupacion_pct": 33.2,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 13.5,
+              "ocupacion_pct": 15.3,
               "semaforo": "verde"
             },
             {
@@ -12832,37 +12564,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 77.3,
+              "ocupacion_pct": 71.6,
               "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 88.7,
-              "semaforo": "rojo"
+              "ocupacion_pct": 74.5,
+              "semaforo": "amarillo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 114.1,
-              "semaforo": "rojo"
+              "ocupacion_pct": 80.0,
+              "semaforo": "amarillo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 138.1,
-              "semaforo": "rojo"
+              "ocupacion_pct": 81.2,
+              "semaforo": "amarillo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 88.1,
-              "semaforo": "rojo"
+              "ocupacion_pct": 54.0,
+              "semaforo": "verde"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 40.6,
+              "ocupacion_pct": 26.4,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 18.4,
+              "ocupacion_pct": 12.7,
               "semaforo": "verde"
             },
             {
@@ -13368,37 +13100,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 57.6,
+              "ocupacion_pct": 56.7,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 60.2,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 58.0,
+              "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 96.5,
+              "ocupacion_pct": 90.8,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 143.8,
+              "ocupacion_pct": 134.2,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 131.5,
+              "ocupacion_pct": 125.8,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 93.4,
+              "ocupacion_pct": 91.0,
               "semaforo": "rojo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 51.0,
+              "ocupacion_pct": 50.0,
               "semaforo": "verde"
             },
             {
@@ -13611,62 +13343,62 @@
             },
             {
               "hora": 10,
-              "ocupacion_pct": 75.6,
+              "ocupacion_pct": 75.5,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 92.1,
+              "ocupacion_pct": 91.8,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 109.1,
+              "ocupacion_pct": 108.3,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 136.9,
+              "ocupacion_pct": 135.7,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 114.9,
+              "ocupacion_pct": 114.2,
               "semaforo": "rojo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 102.6,
+              "ocupacion_pct": 102.2,
               "semaforo": "rojo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 87.3,
+              "ocupacion_pct": 86.9,
               "semaforo": "rojo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 82.8,
+              "ocupacion_pct": 82.1,
               "semaforo": "amarillo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 88.6,
+              "ocupacion_pct": 87.4,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 45.7,
+              "ocupacion_pct": 45.0,
               "semaforo": "verde"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 19.0,
+              "ocupacion_pct": 18.7,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 7.6,
+              "ocupacion_pct": 7.5,
               "semaforo": "verde"
             },
             {
@@ -13879,62 +13611,62 @@
             },
             {
               "hora": 10,
-              "ocupacion_pct": 65.9,
+              "ocupacion_pct": 66.3,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 80.9,
+              "ocupacion_pct": 81.9,
               "semaforo": "amarillo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 99.0,
-              "semaforo": "rojo"
-            },
-            {
-              "hora": 13,
-              "ocupacion_pct": 123.4,
-              "semaforo": "rojo"
-            },
-            {
-              "hora": 14,
               "ocupacion_pct": 101.6,
               "semaforo": "rojo"
             },
             {
+              "hora": 13,
+              "ocupacion_pct": 127.6,
+              "semaforo": "rojo"
+            },
+            {
+              "hora": 14,
+              "ocupacion_pct": 104.1,
+              "semaforo": "rojo"
+            },
+            {
               "hora": 15,
-              "ocupacion_pct": 88.3,
+              "ocupacion_pct": 90.0,
               "semaforo": "rojo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 75.5,
+              "ocupacion_pct": 77.5,
               "semaforo": "amarillo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 73.7,
+              "ocupacion_pct": 77.5,
               "semaforo": "amarillo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 80.8,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 87.1,
+              "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 42.5,
+              "ocupacion_pct": 46.3,
               "semaforo": "verde"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 17.7,
+              "ocupacion_pct": 19.3,
               "semaforo": "verde"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 7.1,
+              "ocupacion_pct": 7.7,
               "semaforo": "verde"
             },
             {
@@ -14122,42 +13854,42 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 19.1,
+              "ocupacion_pct": 18.1,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 41.3,
+              "ocupacion_pct": 38.0,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 64.2,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 56.3,
+              "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 80.2,
+              "ocupacion_pct": 65.6,
               "semaforo": "amarillo"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 66.1,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 52.4,
+              "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 60.3,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 53.1,
+              "semaforo": "verde"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 74.3,
+              "ocupacion_pct": 71.3,
               "semaforo": "amarillo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 90.1,
+              "ocupacion_pct": 89.3,
               "semaforo": "rojo"
             },
             {
@@ -14172,37 +13904,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 35.7,
+              "ocupacion_pct": 33.3,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 49.7,
+              "ocupacion_pct": 43.6,
               "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 95.2,
-              "semaforo": "rojo"
+              "ocupacion_pct": 79.3,
+              "semaforo": "amarillo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 144.0,
+              "ocupacion_pct": 117.6,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 132.2,
+              "ocupacion_pct": 116.3,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 87.5,
-              "semaforo": "rojo"
+              "ocupacion_pct": 80.9,
+              "semaforo": "amarillo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 47.9,
+              "ocupacion_pct": 45.3,
               "semaforo": "verde"
             },
             {
@@ -15214,52 +14946,52 @@
             },
             {
               "hora": 9,
-              "ocupacion_pct": 36.5,
+              "ocupacion_pct": 36.4,
               "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 52.8,
+              "ocupacion_pct": 52.6,
               "semaforo": "verde"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 85.9,
+              "ocupacion_pct": 85.6,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 126.6,
+              "ocupacion_pct": 125.9,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 112.7,
+              "ocupacion_pct": 112.2,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 125.5,
+              "ocupacion_pct": 125.0,
               "semaforo": "rojo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 172.3,
+              "ocupacion_pct": 171.7,
               "semaforo": "rojo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 133.0,
+              "ocupacion_pct": 132.7,
               "semaforo": "rojo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 106.3,
+              "ocupacion_pct": 106.1,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 84.1,
+              "ocupacion_pct": 84.0,
               "semaforo": "amarillo"
             },
             {
@@ -15497,37 +15229,37 @@
             },
             {
               "hora": 12,
-              "ocupacion_pct": 60.1,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 59.9,
+              "semaforo": "verde"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 59.2,
+              "ocupacion_pct": 58.6,
               "semaforo": "verde"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 63.4,
+              "ocupacion_pct": 62.1,
               "semaforo": "amarillo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 71.9,
+              "ocupacion_pct": 69.7,
               "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 72.3,
+              "ocupacion_pct": 71.0,
               "semaforo": "amarillo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 76.8,
+              "ocupacion_pct": 76.3,
               "semaforo": "amarillo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 80.7,
+              "ocupacion_pct": 80.4,
               "semaforo": "amarillo"
             },
             {
@@ -15750,52 +15482,52 @@
             },
             {
               "hora": 9,
-              "ocupacion_pct": 20.9,
+              "ocupacion_pct": 21.0,
               "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 49.6,
+              "ocupacion_pct": 49.7,
               "semaforo": "verde"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 85.3,
+              "ocupacion_pct": 85.5,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 125.3,
+              "ocupacion_pct": 125.5,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 121.3,
+              "ocupacion_pct": 121.2,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 139.1,
+              "ocupacion_pct": 138.5,
               "semaforo": "rojo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 180.0,
+              "ocupacion_pct": 179.7,
               "semaforo": "rojo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 137.5,
+              "ocupacion_pct": 136.7,
               "semaforo": "rojo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 104.0,
+              "ocupacion_pct": 103.7,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 92.8,
+              "ocupacion_pct": 92.7,
               "semaforo": "rojo"
             },
             {
@@ -16023,32 +15755,32 @@
             },
             {
               "hora": 10,
-              "ocupacion_pct": 57.0,
+              "ocupacion_pct": 57.1,
               "semaforo": "verde"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 85.3,
+              "ocupacion_pct": 85.5,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 121.5,
+              "ocupacion_pct": 121.9,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 107.3,
+              "ocupacion_pct": 107.6,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 123.0,
+              "ocupacion_pct": 123.1,
               "semaforo": "rojo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 167.7,
+              "ocupacion_pct": 167.8,
               "semaforo": "rojo"
             },
             {
@@ -18425,72 +18157,72 @@
             },
             {
               "hora": 8,
-              "ocupacion_pct": 35.8,
+              "ocupacion_pct": 35.4,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 47.8,
+              "ocupacion_pct": 46.1,
               "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 86.1,
-              "semaforo": "rojo"
+              "ocupacion_pct": 81.9,
+              "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 145.2,
+              "ocupacion_pct": 136.5,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 161.2,
+              "ocupacion_pct": 150.6,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 114.0,
+              "ocupacion_pct": 108.0,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 55.5,
+              "ocupacion_pct": 53.1,
               "semaforo": "verde"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 41.1,
+              "ocupacion_pct": 39.5,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 52.0,
+              "ocupacion_pct": 50.1,
               "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 95.8,
+              "ocupacion_pct": 91.0,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 143.7,
+              "ocupacion_pct": 135.6,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 132.7,
+              "ocupacion_pct": 127.8,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 94.9,
+              "ocupacion_pct": 92.9,
               "semaforo": "rojo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 52.5,
+              "ocupacion_pct": 51.7,
               "semaforo": "verde"
             },
             {
@@ -18678,42 +18410,42 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 17.1,
+              "ocupacion_pct": 18.3,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 35.1,
+              "ocupacion_pct": 38.1,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 41.1,
+              "ocupacion_pct": 48.2,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 34.7,
+              "ocupacion_pct": 46.4,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 34.8,
+              "ocupacion_pct": 41.4,
               "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 52.4,
+              "ocupacion_pct": 55.0,
               "semaforo": "verde"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 81.1,
+              "ocupacion_pct": 82.1,
               "semaforo": "amarillo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 100.8,
+              "ocupacion_pct": 100.7,
               "semaforo": "rojo"
             },
             {
@@ -18728,37 +18460,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 39.2,
+              "ocupacion_pct": 39.7,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 54.9,
+              "ocupacion_pct": 56.1,
               "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 98.2,
+              "ocupacion_pct": 101.3,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 145.2,
+              "ocupacion_pct": 150.4,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 141.1,
+              "ocupacion_pct": 144.2,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 100.4,
+              "ocupacion_pct": 101.7,
               "semaforo": "rojo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 56.6,
+              "ocupacion_pct": 57.2,
               "semaforo": "verde"
             },
             {
@@ -18946,37 +18678,37 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 23.9,
+              "ocupacion_pct": 23.6,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 51.1,
+              "ocupacion_pct": 50.5,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 77.6,
+              "ocupacion_pct": 76.1,
               "semaforo": "amarillo"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 91.5,
+              "ocupacion_pct": 89.0,
               "semaforo": "rojo"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 70.2,
+              "ocupacion_pct": 68.7,
               "semaforo": "amarillo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 70.8,
+              "ocupacion_pct": 70.2,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 90.1,
+              "ocupacion_pct": 89.9,
               "semaforo": "rojo"
             },
             {
@@ -18996,37 +18728,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 43.8,
+              "ocupacion_pct": 42.3,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 59.5,
+              "ocupacion_pct": 55.9,
               "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 111.0,
+              "ocupacion_pct": 101.7,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 168.0,
+              "ocupacion_pct": 152.5,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 156.1,
+              "ocupacion_pct": 146.8,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 111.2,
+              "ocupacion_pct": 107.3,
               "semaforo": "rojo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 59.6,
+              "ocupacion_pct": 58.1,
               "semaforo": "verde"
             },
             {
@@ -19214,37 +18946,37 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 15.7,
+              "ocupacion_pct": 16.1,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 31.8,
+              "ocupacion_pct": 32.9,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 37.3,
+              "ocupacion_pct": 40.0,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 34.7,
+              "ocupacion_pct": 39.2,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 31.9,
+              "ocupacion_pct": 34.6,
               "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 45.9,
+              "ocupacion_pct": 47.0,
               "semaforo": "verde"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 70.8,
+              "ocupacion_pct": 71.2,
               "semaforo": "amarillo"
             },
             {
@@ -19264,37 +18996,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 36.0,
+              "ocupacion_pct": 36.5,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 51.8,
+              "ocupacion_pct": 53.2,
               "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 94.1,
+              "ocupacion_pct": 97.6,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 142.9,
+              "ocupacion_pct": 148.7,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 133.4,
+              "ocupacion_pct": 136.9,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 90.8,
+              "ocupacion_pct": 92.3,
               "semaforo": "rojo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 49.6,
+              "ocupacion_pct": 50.2,
               "semaforo": "verde"
             },
             {
@@ -19482,42 +19214,42 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 21.0,
+              "ocupacion_pct": 21.2,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 47.0,
+              "ocupacion_pct": 45.2,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 69.4,
+              "ocupacion_pct": 64.8,
               "semaforo": "amarillo"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 85.6,
-              "semaforo": "rojo"
-            },
-            {
-              "hora": 9,
-              "ocupacion_pct": 80.3,
+              "ocupacion_pct": 74.0,
               "semaforo": "amarillo"
             },
             {
+              "hora": 9,
+              "ocupacion_pct": 59.4,
+              "semaforo": "verde"
+            },
+            {
               "hora": 10,
-              "ocupacion_pct": 74.3,
+              "ocupacion_pct": 61.6,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 92.9,
+              "ocupacion_pct": 87.7,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 109.2,
+              "ocupacion_pct": 107.0,
               "semaforo": "rojo"
             },
             {
@@ -19532,37 +19264,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 41.3,
+              "ocupacion_pct": 40.3,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 55.7,
+              "ocupacion_pct": 53.1,
               "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 101.4,
+              "ocupacion_pct": 94.6,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 153.9,
+              "ocupacion_pct": 142.4,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 147.8,
+              "ocupacion_pct": 140.9,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 101.0,
+              "ocupacion_pct": 98.2,
               "semaforo": "rojo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 55.6,
+              "ocupacion_pct": 54.5,
               "semaforo": "verde"
             },
             {
@@ -19750,42 +19482,42 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 19.7,
+              "ocupacion_pct": 19.8,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 42.9,
+              "ocupacion_pct": 41.0,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 65.0,
+              "ocupacion_pct": 60.3,
               "semaforo": "amarillo"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 83.4,
+              "ocupacion_pct": 71.7,
               "semaforo": "amarillo"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 75.6,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 54.7,
+              "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 69.8,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 57.1,
+              "semaforo": "verde"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 82.8,
+              "ocupacion_pct": 77.5,
               "semaforo": "amarillo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 96.9,
+              "ocupacion_pct": 94.7,
               "semaforo": "rojo"
             },
             {
@@ -19800,37 +19532,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 37.2,
+              "ocupacion_pct": 36.2,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 52.8,
+              "ocupacion_pct": 50.2,
               "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 96.5,
+              "ocupacion_pct": 89.7,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 147.6,
+              "ocupacion_pct": 136.2,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 137.6,
+              "ocupacion_pct": 130.8,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 95.5,
+              "ocupacion_pct": 92.6,
               "semaforo": "rojo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 52.5,
+              "ocupacion_pct": 51.4,
               "semaforo": "verde"
             },
             {
@@ -20018,42 +19750,42 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 23.5,
+              "ocupacion_pct": 23.1,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 50.3,
+              "ocupacion_pct": 47.5,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 74.9,
+              "ocupacion_pct": 67.8,
               "semaforo": "amarillo"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 93.5,
-              "semaforo": "rojo"
+              "ocupacion_pct": 78.1,
+              "semaforo": "amarillo"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 82.9,
+              "ocupacion_pct": 61.1,
               "semaforo": "amarillo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 78.6,
+              "ocupacion_pct": 65.9,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 93.4,
+              "ocupacion_pct": 88.1,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 110.3,
+              "ocupacion_pct": 108.3,
               "semaforo": "rojo"
             },
             {
@@ -20068,37 +19800,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 41.7,
+              "ocupacion_pct": 38.4,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 57.5,
+              "ocupacion_pct": 49.2,
               "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 102.9,
-              "semaforo": "rojo"
+              "ocupacion_pct": 81.3,
+              "semaforo": "amarillo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 157.9,
+              "ocupacion_pct": 121.9,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 151.1,
+              "ocupacion_pct": 129.5,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 106.1,
+              "ocupacion_pct": 97.1,
               "semaforo": "rojo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 59.9,
+              "ocupacion_pct": 56.3,
               "semaforo": "verde"
             },
             {
@@ -20301,72 +20033,72 @@
             },
             {
               "hora": 8,
-              "ocupacion_pct": 56.9,
+              "ocupacion_pct": 57.2,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 80.1,
+              "ocupacion_pct": 80.8,
               "semaforo": "amarillo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 110.1,
+              "ocupacion_pct": 116.4,
               "semaforo": "rojo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 163.1,
+              "ocupacion_pct": 177.5,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 172.9,
+              "ocupacion_pct": 180.0,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 117.4,
+              "ocupacion_pct": 162.9,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 60.3,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 87.2,
+              "semaforo": "rojo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 41.1,
+              "ocupacion_pct": 53.0,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 50.1,
+              "ocupacion_pct": 56.5,
               "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 89.7,
+              "ocupacion_pct": 95.0,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 132.8,
+              "ocupacion_pct": 141.7,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 129.2,
+              "ocupacion_pct": 134.5,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 95.1,
+              "ocupacion_pct": 97.3,
               "semaforo": "rojo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 52.4,
+              "ocupacion_pct": 53.3,
               "semaforo": "verde"
             },
             {
@@ -20604,37 +20336,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 37.1,
+              "ocupacion_pct": 37.6,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 52.8,
+              "ocupacion_pct": 53.9,
               "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 101.4,
+              "ocupacion_pct": 104.2,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 151.3,
+              "ocupacion_pct": 156.1,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 139.6,
+              "ocupacion_pct": 142.5,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 94.8,
+              "ocupacion_pct": 96.0,
               "semaforo": "rojo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 50.3,
+              "ocupacion_pct": 50.7,
               "semaforo": "verde"
             },
             {
@@ -20872,37 +20604,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 37.9,
+              "ocupacion_pct": 38.6,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 53.2,
+              "ocupacion_pct": 54.9,
               "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 100.0,
+              "ocupacion_pct": 104.5,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 148.9,
+              "ocupacion_pct": 156.3,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 141.5,
+              "ocupacion_pct": 146.0,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 98.2,
+              "ocupacion_pct": 100.1,
               "semaforo": "rojo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 54.1,
+              "ocupacion_pct": 54.8,
               "semaforo": "verde"
             },
             {
@@ -21090,37 +20822,37 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 20.4,
+              "ocupacion_pct": 20.6,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 42.9,
+              "ocupacion_pct": 43.3,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 64.0,
+              "ocupacion_pct": 65.0,
               "semaforo": "amarillo"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 72.2,
+              "ocupacion_pct": 74.0,
               "semaforo": "amarillo"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 56.3,
+              "ocupacion_pct": 57.4,
               "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 59.8,
-              "semaforo": "verde"
+              "ocupacion_pct": 60.3,
+              "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 83.3,
+              "ocupacion_pct": 83.5,
               "semaforo": "amarillo"
             },
             {
@@ -21140,37 +20872,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 40.3,
+              "ocupacion_pct": 40.8,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 54.5,
+              "ocupacion_pct": 55.7,
               "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 101.8,
+              "ocupacion_pct": 104.9,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 149.7,
+              "ocupacion_pct": 155.0,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 143.8,
+              "ocupacion_pct": 147.0,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 99.9,
+              "ocupacion_pct": 101.2,
               "semaforo": "rojo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 56.4,
+              "ocupacion_pct": 56.9,
               "semaforo": "verde"
             },
             {
@@ -21408,37 +21140,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 59.9,
-              "semaforo": "verde"
+              "ocupacion_pct": 60.6,
+              "semaforo": "amarillo"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 62.1,
+              "ocupacion_pct": 63.7,
               "semaforo": "amarillo"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 97.7,
+              "ocupacion_pct": 101.6,
               "semaforo": "rojo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 149.3,
+              "ocupacion_pct": 155.9,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 140.1,
+              "ocupacion_pct": 144.0,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 98.7,
+              "ocupacion_pct": 100.3,
               "semaforo": "rojo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 54.1,
+              "ocupacion_pct": 54.7,
               "semaforo": "verde"
             },
             {
@@ -21894,42 +21626,42 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 19.6,
+              "ocupacion_pct": 20.1,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 44.6,
+              "ocupacion_pct": 43.9,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 67.9,
+              "ocupacion_pct": 66.2,
               "semaforo": "amarillo"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 90.3,
-              "semaforo": "rojo"
+              "ocupacion_pct": 83.8,
+              "semaforo": "amarillo"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 85.9,
-              "semaforo": "rojo"
+              "ocupacion_pct": 69.0,
+              "semaforo": "amarillo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 74.4,
+              "ocupacion_pct": 63.6,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 85.8,
-              "semaforo": "rojo"
+              "ocupacion_pct": 81.3,
+              "semaforo": "amarillo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 93.9,
+              "ocupacion_pct": 91.9,
               "semaforo": "rojo"
             },
             {
@@ -21944,37 +21676,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 37.1,
+              "ocupacion_pct": 33.9,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 50.7,
+              "ocupacion_pct": 42.8,
               "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 93.7,
-              "semaforo": "rojo"
+              "ocupacion_pct": 73.3,
+              "semaforo": "amarillo"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 136.5,
+              "ocupacion_pct": 102.6,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 132.5,
+              "ocupacion_pct": 112.1,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 91.8,
-              "semaforo": "rojo"
+              "ocupacion_pct": 83.3,
+              "semaforo": "amarillo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 52.1,
+              "ocupacion_pct": 48.7,
               "semaforo": "verde"
             },
             {
@@ -22430,37 +22162,37 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 19.4,
+              "ocupacion_pct": 20.7,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 41.9,
+              "ocupacion_pct": 45.2,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 56.6,
-              "semaforo": "verde"
+              "ocupacion_pct": 64.4,
+              "semaforo": "amarillo"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 64.2,
+              "ocupacion_pct": 77.2,
               "semaforo": "amarillo"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 83.3,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 91.3,
+              "semaforo": "rojo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 84.4,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 87.8,
+              "semaforo": "rojo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 102.7,
+              "ocupacion_pct": 104.0,
               "semaforo": "rojo"
             },
             {
@@ -22966,37 +22698,37 @@
             },
             {
               "hora": 5,
-              "ocupacion_pct": 21.0,
+              "ocupacion_pct": 19.5,
               "semaforo": "verde"
             },
             {
               "hora": 6,
-              "ocupacion_pct": 44.4,
+              "ocupacion_pct": 40.7,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 65.5,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 56.6,
+              "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 78.6,
+              "ocupacion_pct": 63.7,
               "semaforo": "amarillo"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 59.3,
+              "ocupacion_pct": 50.4,
               "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 60.2,
-              "semaforo": "amarillo"
+              "ocupacion_pct": 56.5,
+              "semaforo": "verde"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 80.0,
+              "ocupacion_pct": 78.5,
               "semaforo": "amarillo"
             },
             {
@@ -23016,37 +22748,37 @@
             },
             {
               "hora": 15,
-              "ocupacion_pct": 38.7,
+              "ocupacion_pct": 33.6,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 50.6,
+              "ocupacion_pct": 37.9,
               "semaforo": "verde"
             },
             {
               "hora": 17,
-              "ocupacion_pct": 92.0,
-              "semaforo": "rojo"
+              "ocupacion_pct": 59.0,
+              "semaforo": "verde"
             },
             {
               "hora": 18,
-              "ocupacion_pct": 141.4,
+              "ocupacion_pct": 86.3,
               "semaforo": "rojo"
             },
             {
               "hora": 19,
-              "ocupacion_pct": 135.5,
+              "ocupacion_pct": 102.5,
               "semaforo": "rojo"
             },
             {
               "hora": 20,
-              "ocupacion_pct": 97.3,
-              "semaforo": "rojo"
+              "ocupacion_pct": 83.6,
+              "semaforo": "amarillo"
             },
             {
               "hora": 21,
-              "ocupacion_pct": 51.9,
+              "ocupacion_pct": 46.4,
               "semaforo": "verde"
             },
             {
@@ -23249,47 +22981,47 @@
             },
             {
               "hora": 8,
-              "ocupacion_pct": 67.3,
+              "ocupacion_pct": 69.4,
               "semaforo": "amarillo"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 89.0,
+              "ocupacion_pct": 95.1,
               "semaforo": "rojo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 91.1,
+              "ocupacion_pct": 109.9,
               "semaforo": "rojo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 108.0,
+              "ocupacion_pct": 144.4,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 117.8,
+              "ocupacion_pct": 163.9,
               "semaforo": "rojo"
             },
             {
               "hora": 13,
-              "ocupacion_pct": 87.2,
+              "ocupacion_pct": 138.3,
               "semaforo": "rojo"
             },
             {
               "hora": 14,
-              "ocupacion_pct": 48.2,
-              "semaforo": "verde"
+              "ocupacion_pct": 76.7,
+              "semaforo": "amarillo"
             },
             {
               "hora": 15,
-              "ocupacion_pct": 35.6,
+              "ocupacion_pct": 46.6,
               "semaforo": "verde"
             },
             {
               "hora": 16,
-              "ocupacion_pct": 42.0,
+              "ocupacion_pct": 46.0,
               "semaforo": "verde"
             },
             {
@@ -23512,32 +23244,32 @@
             },
             {
               "hora": 7,
-              "ocupacion_pct": 47.9,
+              "ocupacion_pct": 48.1,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 58.3,
+              "ocupacion_pct": 58.8,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 75.4,
+              "ocupacion_pct": 76.2,
               "semaforo": "amarillo"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 73.7,
+              "ocupacion_pct": 74.2,
               "semaforo": "amarillo"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 86.3,
+              "ocupacion_pct": 86.5,
               "semaforo": "rojo"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 97.7,
+              "ocupacion_pct": 97.8,
               "semaforo": "rojo"
             },
             {
@@ -24311,37 +24043,37 @@
             },
             {
               "hora": 6,
-              "ocupacion_pct": 45.1,
+              "ocupacion_pct": 44.5,
               "semaforo": "verde"
             },
             {
               "hora": 7,
-              "ocupacion_pct": 56.1,
+              "ocupacion_pct": 54.6,
               "semaforo": "verde"
             },
             {
               "hora": 8,
-              "ocupacion_pct": 50.3,
+              "ocupacion_pct": 46.5,
               "semaforo": "verde"
             },
             {
               "hora": 9,
-              "ocupacion_pct": 49.0,
+              "ocupacion_pct": 42.7,
               "semaforo": "verde"
             },
             {
               "hora": 10,
-              "ocupacion_pct": 50.8,
+              "ocupacion_pct": 47.0,
               "semaforo": "verde"
             },
             {
               "hora": 11,
-              "ocupacion_pct": 57.2,
+              "ocupacion_pct": 55.6,
               "semaforo": "verde"
             },
             {
               "hora": 12,
-              "ocupacion_pct": 62.0,
+              "ocupacion_pct": 61.4,
               "semaforo": "amarillo"
             },
             {
@@ -24665,6 +24397,542 @@
             {
               "hora": 23,
               "ocupacion_pct": 7.7,
+              "semaforo": "verde"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sitio_id": "mamb",
+      "nombre": "Museo de Arte Moderno de Barranquilla (MAMB)",
+      "categoria": "cultural",
+      "simulado": true,
+      "precios": {
+        "simulado": true,
+        "precio_promedio_cop": 10000,
+        "rango": {
+          "min": 8000,
+          "max": 13000
+        },
+        "unidad": "entrada",
+        "nota": "Tarifa de entrada informada/simulada a partir de la ficha del sitio"
+      },
+      "escenarios": {
+        "boca": {
+          "fecha": "2026-11-26",
+          "ocupacion_horaria": [
+            {
+              "hora": 0,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 1,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 2,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 3,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 4,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 5,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 6,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 7,
+              "ocupacion_pct": 5.5,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 8,
+              "ocupacion_pct": 21.9,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 9,
+              "ocupacion_pct": 44.7,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 10,
+              "ocupacion_pct": 60.3,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 11,
+              "ocupacion_pct": 65.9,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 12,
+              "ocupacion_pct": 53.4,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 13,
+              "ocupacion_pct": 50.2,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 14,
+              "ocupacion_pct": 61.7,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 15,
+              "ocupacion_pct": 67.4,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 16,
+              "ocupacion_pct": 54.6,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 17,
+              "ocupacion_pct": 33.5,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 18,
+              "ocupacion_pct": 11.1,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 19,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 20,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 21,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 22,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 23,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            }
+          ]
+        },
+        "mundial": {
+          "fecha": "2026-12-05",
+          "ocupacion_horaria": [
+            {
+              "hora": 0,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 1,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 2,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 3,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 4,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 5,
+              "ocupacion_pct": 4.4,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 6,
+              "ocupacion_pct": 11.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 7,
+              "ocupacion_pct": 32.9,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 8,
+              "ocupacion_pct": 70.8,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 9,
+              "ocupacion_pct": 77.7,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 10,
+              "ocupacion_pct": 83.0,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 11,
+              "ocupacion_pct": 83.4,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 12,
+              "ocupacion_pct": 65.4,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 13,
+              "ocupacion_pct": 59.8,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 14,
+              "ocupacion_pct": 72.9,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 15,
+              "ocupacion_pct": 85.0,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 16,
+              "ocupacion_pct": 79.2,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 17,
+              "ocupacion_pct": 76.1,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 18,
+              "ocupacion_pct": 74.9,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 19,
+              "ocupacion_pct": 36.9,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 20,
+              "ocupacion_pct": 15.4,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 21,
+              "ocupacion_pct": 6.2,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 22,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 23,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sitio_id": "museo-del-caribe",
+      "nombre": "Museo del Caribe (Parque Cultural del Caribe)",
+      "categoria": "cultural",
+      "simulado": true,
+      "precios": {
+        "simulado": true,
+        "precio_promedio_cop": 15500,
+        "rango": {
+          "min": 12000,
+          "max": 20000
+        },
+        "unidad": "entrada",
+        "nota": "Tarifa de entrada informada/simulada a partir de la ficha del sitio"
+      },
+      "escenarios": {
+        "boca": {
+          "fecha": "2026-11-26",
+          "ocupacion_horaria": [
+            {
+              "hora": 0,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 1,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 2,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 3,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 4,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 5,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 6,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 7,
+              "ocupacion_pct": 4.2,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 8,
+              "ocupacion_pct": 17.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 9,
+              "ocupacion_pct": 33.1,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 10,
+              "ocupacion_pct": 46.2,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 11,
+              "ocupacion_pct": 51.3,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 12,
+              "ocupacion_pct": 42.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 13,
+              "ocupacion_pct": 38.7,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 14,
+              "ocupacion_pct": 46.5,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 15,
+              "ocupacion_pct": 50.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 16,
+              "ocupacion_pct": 42.1,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 17,
+              "ocupacion_pct": 26.2,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 18,
+              "ocupacion_pct": 8.3,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 19,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 20,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 21,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 22,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 23,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            }
+          ]
+        },
+        "mundial": {
+          "fecha": "2026-12-05",
+          "ocupacion_horaria": [
+            {
+              "hora": 0,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 1,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 2,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 3,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 4,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 5,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 6,
+              "ocupacion_pct": 4.7,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 7,
+              "ocupacion_pct": 16.8,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 8,
+              "ocupacion_pct": 53.6,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 9,
+              "ocupacion_pct": 100.6,
+              "semaforo": "rojo"
+            },
+            {
+              "hora": 10,
+              "ocupacion_pct": 121.8,
+              "semaforo": "rojo"
+            },
+            {
+              "hora": 11,
+              "ocupacion_pct": 140.4,
+              "semaforo": "rojo"
+            },
+            {
+              "hora": 12,
+              "ocupacion_pct": 129.0,
+              "semaforo": "rojo"
+            },
+            {
+              "hora": 13,
+              "ocupacion_pct": 112.7,
+              "semaforo": "rojo"
+            },
+            {
+              "hora": 14,
+              "ocupacion_pct": 92.6,
+              "semaforo": "rojo"
+            },
+            {
+              "hora": 15,
+              "ocupacion_pct": 73.1,
+              "semaforo": "amarillo"
+            },
+            {
+              "hora": 16,
+              "ocupacion_pct": 56.5,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 17,
+              "ocupacion_pct": 31.4,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 18,
+              "ocupacion_pct": 10.1,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 19,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 20,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 21,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 22,
+              "ocupacion_pct": 0.0,
+              "semaforo": "verde"
+            },
+            {
+              "hora": 23,
+              "ocupacion_pct": 0.0,
               "semaforo": "verde"
             }
           ]
