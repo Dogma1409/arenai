@@ -1,0 +1,199 @@
+{
+  "_nota": "Rutas de comida colombiana/costeña popular y de circuitos metropolitanos. Las paradas pueden usar ids de sitios_gastronomia_popular.json o de sitios ya en la base (plaza-francisco-javier-cisneros, muelle-de-puerto-colombia, malecon-de-puerto-colombia, muelle-1888). NO incluir en paradas activas sitios con capa=proximamente o estado distinto de operando (el Mercado Sazón Atlántico va solo en paradas_proximamente). Entre paradas del Centro/Barranquillita y del malecón de Puerto se camina con OSRM peatonal (routing.openstreetmap.de/routed-foot). Avisar cuando el tramo no es a pie. Actualizado 2026-11-26.",
+  "rutas": [
+    {
+      "id": "ruta-desayuno-costeno-fritos",
+      "nombre": "Desayuno costeño y fritos",
+      "tema": "desayuno costeño / fritos",
+      "mejor_horario": "6:30 a.m. - 11:00 a.m.",
+      "modo_desplazamiento": "mixto (tramo Norte en transporte corto o a pie entre paradas cercanas)",
+      "descripcion": "Mañana de arepa de huevo, bollos y fritos en el Norte, y cierre en la Plaza del Pescado con el desayuno típico documentado por Sabor Barranquilla (pescado, yuca, aguacate y jugo de corozo). Fritos Donde Ruba suele atender solo en la mañana; conviene empezarlo temprano.",
+      "paradas": [
+        {
+          "orden": 1,
+          "sitio_id": "fritos-donde-ruba",
+          "rol": "Arepa de huevo y fritos de mañana",
+          "nota": "Empezar aquí: horario típico hasta las 11:00 a.m. Pin aproximado (intersección); verificar en el local."
+        },
+        {
+          "orden": 2,
+          "sitio_id": "narcobollo",
+          "rol": "Bollos, arepa de huevo y desayuno típico",
+          "nota": "Desayunadero costeño ya en la base. Si se confirma el pin de Frutera El Compadre, puede sumarse como parada de jugos entre esta y la siguiente."
+        },
+        {
+          "orden": 3,
+          "sitio_id": "plaza-del-pescado",
+          "rol": "Desayuno de plaza: pescado frito, yuca, aguacate y jugo de corozo",
+          "nota": "Ruta documentada por la Alcaldía con Sabor Barranquilla en la Plaza del Pescado (Barranquillita). Este tramo desde el Norte no es a pie; usar transporte y luego caminar el mercado."
+        }
+      ]
+    },
+    {
+      "id": "ruta-almuerzo-de-mercado",
+      "nombre": "Almuerzo de mercado (Barranquillita y Centro)",
+      "tema": "almuerzo de mercado",
+      "mejor_horario": "10:00 a.m. - 3:00 p.m.",
+      "modo_desplazamiento": "a pie (OSRM foot) en el cluster del Centro; tramo corto hacia El Cabrito",
+      "descripcion": "Recorrido por plazas de mercado reales de Barranquillita y el Centro, comidas de las cocineras reubicadas en las galerías, y cierre con pescado o cabrito frente al río en la Plaza del Cabrito. Es la ruta que prioriza mercados, no restaurantes de carta.",
+      "paradas": [
+        {
+          "orden": 1,
+          "sitio_id": "plaza-del-pescado",
+          "rol": "Plaza de pescado y fogones tradicionales",
+          "nota": "Punto de partida en Barranquillita."
+        },
+        {
+          "orden": 2,
+          "sitio_id": "mercado-gran-bazar",
+          "rol": "Mercado público de frutas, verduras, carnes y pescados",
+          "nota": "A pocos metros de la Plaza del Pescado. Entrada a pie."
+        },
+        {
+          "orden": 3,
+          "sitio_id": "mercado-de-granos",
+          "rol": "Mercado tradicional de granos",
+          "nota": "Ya en la base; sigue en el mismo sector."
+        },
+        {
+          "orden": 4,
+          "sitio_id": "mercado-el-playon",
+          "rol": "Plaza de mercado de la Calle 30",
+          "nota": "Puede estar en obras de adecuación; sigue siendo un mercado real. La Magola queda contigua (parada opcional)."
+        },
+        {
+          "orden": 5,
+          "sitio_id": "plazoleta-comidas-san-nicolas",
+          "rol": "Almuerzo de las cocineras del Centro",
+          "nota": "Último piso de la Galería San Nicolás. Alternativa o complemento: zona de comidas de Galería Robertico."
+        },
+        {
+          "orden": 6,
+          "sitio_id": "plaza-del-cabrito",
+          "rol": "Cierre: comida típica (cabrito, pescado) a la orilla de la Intendencia",
+          "nota": "Unos 800 m hacia Barlovento; caminable o en transporte corto."
+        }
+      ],
+      "paradas_opcionales": [
+        {
+          "sitio_id": "mercado-la-magola",
+          "nota": "Contigua a El Playón; sumar si hay tiempo."
+        },
+        {
+          "sitio_id": "galeria-robertico",
+          "nota": "Zona de comidas de cocineras reubicadas; alternativa a San Nicolás."
+        },
+        {
+          "sitio_id": "mercado-publico-del-caribe",
+          "nota": "Otra plaza de mercado ya en la base, un poco más al norte del Centro."
+        }
+      ]
+    },
+    {
+      "id": "ruta-noche-callejera",
+      "nombre": "Noche de fritangas y Malecón",
+      "tema": "noche de comida callejera",
+      "mejor_horario": "5:00 p.m. en adelante",
+      "modo_desplazamiento": "transporte entre Calle 84 y el Gran Malecón; a pie dentro de cada zona",
+      "descripcion": "Atardecer y noche en el corredor de fritangas de la Calle 84 (la parte popular del cluster, no los sport bars ni la fusión) y cierre en Manglares del Río, zona oficial de gastronomía típica del Caribe frente al río. No pasa por A Bocas del Río ni por plazoletas de centros comerciales.",
+      "paradas": [
+        {
+          "orden": 1,
+          "sitio_id": "deliciosas-fritangas-la-84",
+          "rol": "Fritanga de la Calle 84",
+          "nota": "Coordenada aún dudosa (pendiente el pin de David). Mientras tanto usar el punto de la zona."
+        },
+        {
+          "orden": 2,
+          "sitio_id": "zona-gastronomica-calle-84",
+          "rol": "Corredor de la 84: priorizar fritos y típicos",
+          "nota": "Si el sancocho todavía está abierto (más almuerzo), Sancochos y Asados de la 84 puede ir antes, no de noche."
+        },
+        {
+          "orden": 3,
+          "sitio_id": "manglares-del-rio",
+          "rol": "Cierre frente al río: gastronomía típica caribe/Colombia",
+          "nota": "Visit Barranquilla recomienda el final de la tarde. Alternativa formal: El Caimán del Río (también en el Malecón)."
+        }
+      ],
+      "paradas_opcionales": [
+        {
+          "sitio_id": "el-caiman-del-rio",
+          "nota": "Mercado gastronómico formal con platos costeños; alternativa a Manglares."
+        },
+        {
+          "sitio_id": "plaza-del-cabrito",
+          "nota": "Si se prefiere quedarse en el Centro, cena típica en Barlovento en vez del Malecón norte."
+        }
+      ]
+    },
+    {
+      "id": "ruta-soledad-mercado-y-calle-del-hambre",
+      "nombre": "Soledad: plaza, butifarra y Calle del Hambre",
+      "tema": "área metropolitana / comida popular soledeña",
+      "mejor_horario": "Mercado y butifarra de día; Calle del Hambre de tarde-noche",
+      "modo_desplazamiento": "a pie entre el mercado y Butifarras Monsa; transporte hasta Villa Rosa (Calle del Hambre)",
+      "descripcion": "En el centro de Soledad: Mercado Público (operando; hay un proyecto de mercado nuevo que aún no es un sitio abierto) y Butifarras Monsa. Después, en transporte, la Calle del Hambre de Villa Rosa (Calle 53B con carrera 14): corredor popular de comidas rápidas confirmado por la Alcaldía y, en mayo de 2025, por la Secretaría de Salud. No es un corredor documentado de comida típica costeña; es economía popular de comidas rápidas. No inventar nombres de puestos.",
+      "paradas": [
+        {
+          "orden": 1,
+          "sitio_id": "mercado-publico-de-soledad",
+          "rol": "Plaza de mercado de Soledad",
+          "nota": "Mercado actual en operación. El proyecto de un mercado nuevo (anunciado en jul-2026) no se recomienda como abierto."
+        },
+        {
+          "orden": 2,
+          "sitio_id": "butifarras-monsa",
+          "rol": "Butifarra soledeña",
+          "nota": "Cerca del mercado, en el centro de Soledad."
+        },
+        {
+          "orden": 3,
+          "sitio_id": "calle-del-hambre-soledad",
+          "rol": "Corredor de comidas rápidas de Villa Rosa",
+          "nota": "No caminar el tramo completo desde el centro; usar transporte. Mejor en la tarde o la noche. Pin = intersección Calle 53B × Carrera 14."
+        }
+      ]
+    },
+    {
+      "id": "ruta-puerto-colombia-malecon-del-mar",
+      "nombre": "Puerto Colombia: Malecón del Mar",
+      "tema": "área metropolitana / malecón y mercado de la sazón",
+      "mejor_horario": "Tarde, para caminar el malecón",
+      "modo_desplazamiento": "a pie por el malecón (OSRM foot) entre plaza, muelle y malecón",
+      "descripcion": "Caminata por el complejo turístico Malecón del Mar: Plaza Francisco Javier Cisneros, el muelle y el malecón. El Mercado Sazón Atlántico (Gobernación / Puerta de Oro) queda junto a la plaza y al Muelle 1888, pero al 7 de octubre de 2026 la obra está terminada y la apertura se anunció como gradual: no está confirmada su operación, así que va en la capa Próximamente, no como parada para ir a comer hoy. No se encontró una zona oficial documentada de 'kioscos de fritos' en el malecón; no se inventó. Muelle 1888 es un centro gastronómico que ya opera, pero su oferta es mixta/turística, no el eje de comida popular colombiana.",
+      "paradas": [
+        {
+          "orden": 1,
+          "sitio_id": "plaza-francisco-javier-cisneros",
+          "rol": "Plaza del Malecón del Mar",
+          "nota": "Sitio ya en la base (cultural). Junto al mercado Sazón y al muelle."
+        },
+        {
+          "orden": 2,
+          "sitio_id": "muelle-de-puerto-colombia",
+          "rol": "Muelle restaurado",
+          "nota": "Sitio ya en la base. Caminable desde la plaza."
+        },
+        {
+          "orden": 3,
+          "sitio_id": "malecon-de-puerto-colombia",
+          "rol": "Malecón del Mar / paseo",
+          "nota": "Sitio ya en la base (es lineal; el pin es un punto representativo)."
+        }
+      ],
+      "paradas_opcionales": [
+        {
+          "sitio_id": "muelle-1888",
+          "nota": "Centro gastronómico ya operando frente a la plaza; oferta mixta, no priorizar como comida popular colombiana."
+        }
+      ],
+      "paradas_proximamente": [
+        {
+          "sitio_id": "mercado-sazon-atlantico",
+          "nota": "Obra terminada, operación no confirmada (El Heraldo, 7-oct-2026). Mostrar en gris / Próximamente, no como abierto."
+        }
+      ]
+    }
+  ]
+}
