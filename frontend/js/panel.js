@@ -1,7 +1,8 @@
 // ArenAI · panel.js — panel izquierdo (filtros y capas) y ficha del sitio
 import { CATEGORIAS, ETIQUETA_SEGURIDAD } from "./config.js";
 import { estado, on, emit, alternarCategoria, limpiarCategorias, alternarCapa } from "./state.js";
-import { getNegocios, getPrecios, getReciclaje, getSerie, getRuta } from "./api.js";
+import { getNegocios, getPrecios, getReciclaje, getSerie } from "./api.js";
+import { tramarRuta } from "./rutas.js";
 import { t, tCategoria, getIdioma } from "./i18n.js";
 import { sitiosVisibles, enfocarSitio, refrescarCapas, getDatosCapas } from "./map.js";
 
@@ -226,9 +227,12 @@ export async function pintarFicha(id) {
     const origen = sel.value;
     if (!origen) { $("ruta-resultado").innerHTML = `<p style="font-size:11px;color:var(--amarillo)">${t("ruta.sinRuta")}</p>`; return; }
     try {
-      const ruta = await getRuta({ origenId: origen, destinoId: id });
+      const ruta = await tramarRuta(origen, id);
       estado.rutaEnMapa = ruta;
       refrescarCapas();
+      const notaRuta = ruta.ruta_real
+        ? `<span class="nota-sim">${t("ruta.real")}</span>`
+        : `<span class="nota-approx">${ruta.nota_ruta || t("ruta.aproximada")}</span>`;
       $("ruta-resultado").innerHTML = `
         <div class="ruta-card">
           <div class="ruta-metricas">
@@ -237,7 +241,10 @@ export async function pintarFicha(id) {
             <div class="ruta-met"><div class="val">${ruta.seguridad.puntaje}/5</div><div class="lbl">${t("ag.seguridad")}</div></div>
           </div>
           <div style="font-size:10.5px;color:var(--muted)">${ruta.recomendacion}</div>
-          <div style="margin-top:6px"><span class="nota-approx">${ruta.seguridad.nota}</span></div>
+          <div style="margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            ${notaRuta}
+            <span class="nota-approx">${ruta.seguridad.nota}</span>
+          </div>
         </div>`;
     } catch (e) {
       $("ruta-resultado").innerHTML = `<p style="font-size:11px;color:var(--rojo)">${e.message}</p>`;

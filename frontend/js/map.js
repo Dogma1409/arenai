@@ -220,7 +220,7 @@ function capasDeck() {
       data: datosRuta,
       getPath: d => d.path,
       getColor: [29, 111, 163, 250],
-      getWidth: 6,
+      getWidth: 5,
       widthUnits: "pixels",
       widthMinPixels: 3,
       jointRounded: true,
@@ -356,8 +356,14 @@ export function iniciarMapa() {
     });
     mapa.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
     mapa.addControl(new maplibregl.ScaleControl({ maxWidth: 100, unit: "metric" }), "bottom-right");
-    // atribucion de la imagen satelital de Esri (capa opcional)
-    mapa.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: "Imagery © Esri" }), "bottom-left");
+    // atribucion: imagen satelital de Esri (capa opcional) y rutas OSRM
+    mapa.addControl(new maplibregl.AttributionControl({
+      compact: true,
+      customAttribution: [
+        "Imagery © Esri",
+        "Rutas © OpenStreetMap contributors / OSRM (routing.openstreetmap.de)"
+      ]
+    }), "bottom-left");
     mapa.on("error", (e) => {
       // los errores de tesela individual no deben romper la app
       if (e && e.error && /style|tile|json/i.test(String(e.error.message || ""))) return;

@@ -1,10 +1,40 @@
 // ArenAI · rutas.js — rutas a pie (distancia, tiempo, seguridad aproximada)
 import { estado, emit } from "./state.js";
-import { getRuta } from "./api.js";
+import { getRuta, getRutaDatos } from "./api.js";
 import { t } from "./i18n.js";
 import { refrescarCapas, enfocarSitio } from "./map.js";
 
 const $ = (id) => document.getElementById(id);
+
+/**
+ * Compone la ruta que se dibuja en el mapa.
+ *
+ * Los datos de seguridad y la recomendacion siguen viniendo del mock
+ * (puntaje 1-5 cargado a mano por zona). El trazado, la distancia y la
+ * duracion salen de OSRM, que calcula la ruta real por calles.
+ *
+ * Si OSRM falla (sin red, timeout de 8 s, respuesta vacia) se conserva la
+ * linea recta del mock y la ruta queda marcada como "ruta aproximada".
+ */
+export async function tramarRuta(origenId, destinoId, modo = "foot") {
+  const datos = await getRutaDatos({ origenId, destinoId });
+  const origen = estado.sitios.find(s => s.id === origenId);
+  const destino = estado.sitios.find(s => s.id === destinoId);
+  if (!origen || !destino) return datos;
+
+  try {
+    const real = await getRuta(origen, destino, modo);
+    datos.geometria = real.geometria;
+    datos.distancia_m = real.distancia_m;
+    datos.tiempo_min = Math.round(real.duracion_min);
+    datos.ruta_real = true;
+  } catch (e) {
+    console.warn("[arenai] OSRM no respondio; se usa la linea recta.", e.message);
+    datos.ruta_real = false;
+    datos.nota_ruta = t("ruta.aproximada");
+  }
+  return datos;
+}
 
 /**
  * Calcula y dibuja una ruta a pie entre dos sitios.
@@ -18,7 +48,7 @@ export async function calcularRuta(origenId, destinoId) {
     return null;
   }
   try {
-    const ruta = await getRuta({ origenId, destinoId });
+    const ruta = await tramarRuta(origenId, destinoId);
     estado.rutaEnMapa = ruta;
     estado.rutaActiva = ruta;
     refrescarCapas();

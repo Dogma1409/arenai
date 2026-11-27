@@ -143,6 +143,8 @@ const ES = {
   "ruta.sinSitios": "No hay sitios visibles con esos filtros.",
   "ruta.recomendacion": "Recomendacion",
   "ruta.paradaCercana": "Parada Transmetro mas cercana: {nombre}",
+  "ruta.aproximada": "ruta aproximada",
+  "ruta.real": "ruta real por calles",
 
   "voz.escuchando": "Escuchando…",
   "voz.sinPermiso": "No se pudo activar el microfono.",
@@ -306,6 +308,8 @@ const EN = {
   "ruta.sinSitios": "No visible sites with those filters.",
   "ruta.recomendacion": "Recommendation",
   "ruta.paradaCercana": "Nearest Transmetro stop: {nombre}",
+  "ruta.aproximada": "approximate route",
+  "ruta.real": "real route by streets",
 
   "voz.escuchando": "Listening…",
   "voz.sinPermiso": "Could not activate the microphone.",

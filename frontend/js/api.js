@@ -170,10 +170,75 @@ export async function chatAgente(params = {}) {
   });
 }
 
-/** getRuta({origenId, destinoId}) -> ruta a pie */
-export async function getRuta(params = {}) {
-  if (esMock("getRuta")) return mocks.getRuta(params);
-  return conBackend("getRuta", `/rutas?${qs({ origen: params.origenId, destino: params.destinoId })}`);
+/** getRutaDatos({origenId, destinoId}) -> ruta a pie (simulada: seguridad y recomendacion) */
+export async function getRutaDatos(params = {}) {
+  if (esMock("getRutaDatos")) return mocks.getRutaDatos(params);
+  return conBackend("getRutaDatos", `/rutas?${qs({ origen: params.origenId, destino: params.destinoId })}`);
+}
+
+// ---------- rutas reales por calles (OSRM, gratis y sin clave) ----------
+// routing.openstreetmap.de aloja un OSRM por perfil; el host fija el perfil
+// y el segmento de la ruta lo confirma.
+//   a pie -> https://routing.openstreetmap.de/routed-foot/route/v1/foot/...
+//   auto -> https://routing.openstreetmap.de/routed-car/route/v1/car/...
+// docs: https://github.com/project-osrm/osrm-backend/wiki/Api-usage
+const OSRM_PERFILES = {
+  foot: "routed-foot",
+  car: "routed-car",
+  driving: "routed-car"
+};
+const OSRM_BASE = "https://routing.openstreetmap.de";
+const OSRM_TIMEOUT_MS = 8000;
+
+// Cache por par origen-destino (incluye el modo): evita repetir la peticion
+// cuando el usuario vuelve a pedir la misma ruta.
+const cacheRutas = new Map();
+
+/** Llave de cache: modo + par origen-destino redondeado. */
+function llaveRuta(origen, destino, modo) {
+  const r = (n) => Number(n).toFixed(5);
+  return `${modo}|${r(origen.lng)},${r(origen.lat)}|${r(destino.lng)},${r(destino.lat)}`;
+}
+
+/**
+ * getRuta(origen, destino, modo='foot') -> ruta real por calles.
+ *
+ * origen y destino son {lat, lng}. modo es 'foot' (a pie) o 'car' (en auto).
+ * Devuelve { geometria: [[lng,lat],...], distancia_m, duracion_min }.
+ * Si OSRM no responde, lanza el error para que el que llama use el respaldo.
+ */
+export async function getRuta(origen, destino, modo = "foot") {
+  if (!origen || !destino) throw new Error("Faltan origen o destino para la ruta.");
+  const llave = llaveRuta(origen, destino, modo);
+  if (cacheRutas.has(llave)) return cacheRutas.get(llave);
+
+  const perfil = OSRM_PERFILES[modo] || OSRM_PERFILES.foot;
+  const url = `${OSRM_BASE}/${perfil}/route/v1/${modo}/${origen.lng},${origen.lat};${destino.lng},${destino.lat}`
+    + "?overview=full&geometries=geojson";
+
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), OSRM_TIMEOUT_MS);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal });
+    if (!res.ok) throw new Error(`OSRM ${res.status}`);
+    const data = await res.json();
+    if (!data.routes || !data.routes.length) throw new Error("OSRM no devolvio ninguna ruta.");
+    const r = data.routes[0];
+    const coords = r.geometry && r.geometry.coordinates;
+    if (!coords || coords.length < 2) throw new Error("OSRM devolvio una ruta sin geometria.");
+    const resultado = {
+      geometria: coords,
+      distance: r.distance,          // metros (campo crudo de OSRM)
+      duration: r.duration,          // segundos (campo crudo de OSRM)
+      distancia_m: r.distance,
+      duracion_min: r.duration / 60,
+      modo
+    };
+    cacheRutas.set(llave, resultado);
+    return resultado;
+  } finally {
+    clearTimeout(t);
+  }
 }
 
 /** getNegocios(sitioId) -> {negocios:[Negocio]} */

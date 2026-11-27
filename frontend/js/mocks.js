@@ -563,7 +563,7 @@ export const mocks = {
   preguntarNL: nlBase,
   planearItinerario: itinerarioBase,
   chatAgente: chatBase,
-  getRuta: rutaBase,
+  getRutaDatos: rutaBase,
   getNegocios: async (sitioId) => {
     const todos = await getNegociosRaw();
     return { negocios: todos.filter(n => n.sitio_id === sitioId) };
