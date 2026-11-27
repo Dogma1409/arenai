@@ -1005,12 +1005,17 @@ body.vista-alcaldia #app {
 }
 .chat-dock {
   display: flex; flex-direction: column;
-  flex: 1 1 auto; min-height: 0;
+  flex: 1 1 auto; min-height: 220px;
   padding: 12px; border-top: 1px solid var(--borde);
   overflow: hidden;
 }
 body:not(.vista-alcaldia):not(.vista-agente) .chat-dock {
   border-top: none;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+body:not(.vista-alcaldia) #chat-dock:not(.oculto):not(.oculto-alcaldia) {
+  display: flex;
 }
 .chat-dock .chips { max-height: 64px; overflow-y: auto; flex: 0 0 auto; }
 #lbl-gastro-chat { flex: 0 0 auto; }
