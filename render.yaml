@@ -46,7 +46,6 @@ services:
   - type: web
     name: arenai-web
     runtime: static
-    plan: free
     rootDir: frontend
     buildCommand: echo static
     staticPublishPath: .
