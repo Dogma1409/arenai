@@ -71,6 +71,19 @@ def al_arrancar():
         print(f"[main] no se pudieron crear las tablas: {exc}")
     predictor.cargar_modelo()
     modo = motor_descripcion()
+    if modo == "sqlite":
+        try:
+            import sys
+            from pathlib import Path
+
+            _backend = Path(__file__).resolve().parent.parent
+            if str(_backend) not in sys.path:
+                sys.path.insert(0, str(_backend))
+            from db.seed import sembrar_si_vacio
+
+            sembrar_si_vacio()
+        except Exception as exc:
+            print(f"[main] no se pudo sembrar SQLite: {exc}")
     print(f"[main] ArenAI API lista · base de datos: {modo} · modelo: {VERSION_MODELO}")
     if modo == "sqlite":
         print("[main] AVISO: usando SQLite (plan B). Para PostGIS define DATABASE_URL en backend/.env")
