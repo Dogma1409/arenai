@@ -2,7 +2,6 @@
 import { CATEGORIAS, ETIQUETA_SEGURIDAD, MAPA } from "./config.js";
 import { estado, on, emit, alternarCategoria, limpiarCategorias, alternarCapa } from "./state.js";
 import { getNegocios, getPrecios, getReciclaje, getSerie, getVocesAgregado } from "./api.js";
-import { tramarRutaDesdeCoords } from "./rutas.js";
 import { t, tCategoria, getIdioma } from "./i18n.js";
 import { sitiosVisibles, enfocarSitio, refrescarCapas, getDatosCapas } from "./map.js";
 
@@ -15,6 +14,30 @@ function escHtml(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[c]));
+}
+
+function urlOsm(tipo, id) {
+  const n = String(id ?? "").replace(/\D/g, "");
+  if (!n) return null;
+  const k = String(tipo || "").toLowerCase().trim();
+  const kind = (k === "n" || k === "node" || k === "nodo") ? "node"
+    : (k === "w" || k === "way" || k === "via") ? "way"
+    : (k === "r" || k === "rel" || k === "relation" || k === "relacion" || k === "relación") ? "relation"
+    : null;
+  return kind ? `https://www.openstreetmap.org/${kind}/${n}` : null;
+}
+
+function urlFuenteSitio(sitio) {
+  const directa = String(sitio.fuente_url || "").trim();
+  if (/^https?:\/\//i.test(directa)) return directa;
+  const osmCampo = urlOsm(sitio.osm_type, sitio.osm_id);
+  if (osmCampo) return osmCampo;
+  const texto = String(sitio.fuente || "");
+  const http = texto.match(/https?:\/\/[^\s)\]>,;"]+/i);
+  if (http) return http[0].replace(/[.,;:]+$/, "");
+  const osmTxt = texto.match(/\b(way|node|relation|rel|nodo)\s*[/:#]\s*(\d+)/i)
+    || texto.match(/\bosm\s+(way|node|relation|rel|nodo)\s+(\d+)/i);
+  return osmTxt ? urlOsm(osmTxt[1], osmTxt[2]) : null;
 }
 
 function haversineM(a, b) {
@@ -66,7 +89,7 @@ function parseHoraToken(tok) {
   return h + min / 60;
 }
 
-function sitioAbiertoAhora(horario, hora, fecha) {
+export function sitioAbiertoAhora(horario, hora, fecha) {
   if (!horario) return null;
   const h = String(horario).toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
   if (h.includes("24 hora")) return true;
@@ -100,13 +123,14 @@ function etiquetaSemaforo(estadoS) {
 // ============================================================
 export function pintarChipsCategorias() {
   const cont = $("chips-categorias");
+  if (!cont) return;
   cont.innerHTML = "";
   for (const [id, def] of Object.entries(CATEGORIAS)) {
     const b = document.createElement("button");
     b.className = "chip-cat";
     b.dataset.cat = id;
     b.setAttribute("aria-pressed", String(estado.categorias.has(id)));
-    b.innerHTML = `<span class="punto" style="background:${def.color}"></span>${def.icono} ${tCategoria(id, def)}`;
+    b.innerHTML = `${def.icono} ${tCategoria(id, def)}`;
     b.addEventListener("click", () => { alternarCategoria(id); pintarChipsCategorias(); refrescarCapas(); pintarListaSitios(); });
     cont.appendChild(b);
   }
@@ -120,7 +144,7 @@ export function pintarChipEventos() {
   b.className = "chip-cat";
   b.dataset.cat = "__eventos__";
   b.setAttribute("aria-pressed", "false");
-  b.innerHTML = `<span class="punto" style="background:#D62828"></span>🎪 Eventos`;
+  b.innerHTML = `🎪 Eventos`;
   b.addEventListener("click", () => {
     const on = b.getAttribute("aria-pressed") === "true";
     b.setAttribute("aria-pressed", String(!on));
@@ -131,11 +155,39 @@ export function pintarChipEventos() {
   cont.appendChild(b);
 }
 
-export function pintarListaSitios() {
-  const cont = $("lista-sitios");
-  const pred = estado.prediccion;
+const INTENT_CAT = {
+  gastronomico: /gastro|comida|comer|restaur|almorz|cena|frito|sazon|hambre|food|eat/i,
+  playa: /playa|mar|beach|muelle|aren/i,
+  cultural: /cultur|museo|iglesia|catedral|historia/i,
+  natural: /natur|parque|verde|aire|rio|río|manglar/i,
+  parque: /parque|plaza|jardin|jardín/i,
+  carnaval: /carnaval|disfraz|comparsa/i,
+  deportivo: /deporte|estadio|futbol|fútbol|sport/i,
+  artesanal: /artes|artesano|craft/i,
+  compras: /compra|shop|mall|tienda/i
+};
+
+let textoBusqueda = "";
+let listaCompleta = false;
+
+function normalizar(s) {
+  return String(s || "").toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+}
+
+function coincidenciaBusqueda(sitio, q) {
+  if (!q) return true;
+  const nq = normalizar(q);
+  const cat = CATEGORIAS[sitio.categoria] || {};
+  const blob = normalizar(`${sitio.nombre} ${sitio.categoria} ${cat.nombre || ""} ${cat.en || ""}`);
+  if (blob.includes(nq)) return true;
+  for (const [id, re] of Object.entries(INTENT_CAT)) {
+    if (re.test(q) && sitio.categoria === id) return true;
+  }
+  return false;
+}
+
+function sitiosFiltradosPanel() {
   let visibles = sitiosVisibles();
-  // filtro por evento: solo los sitios con evento activo en la fecha/hora actual
   if (estado.filtroEventos) {
     const conEvento = new Set(
       (estado.eventos || [])
@@ -144,32 +196,154 @@ export function pintarListaSitios() {
     );
     visibles = visibles.filter(s => conEvento.has(s.id));
   }
-  cont.innerHTML = "";
-  $("contador-sitios").textContent = `${visibles.length}/${estado.sitios.length}`;
+  const q = textoBusqueda.trim();
+  if (q) visibles = visibles.filter(s => coincidenciaBusqueda(s, q));
+  return visibles;
+}
 
-  if (!visibles.length) {
-    cont.innerHTML = `<p style="font-size:11px;color:var(--muted-2);padding:8px 2px">${t("filtros.sinSitios")}</p>`;
+function colorEstado(est) {
+  if (est === "rojo") return "var(--rojo)";
+  if (est === "amarillo") return "var(--amarillo)";
+  if (est === "verde") return "var(--verde)";
+  return "var(--azul)";
+}
+
+function filaSitio(cont, s, predEstado) {
+  const cat = CATEGORIAS[s.categoria] || { nombre: s.categoria, en: s.categoria };
+  const el = document.createElement("div");
+  el.className = "item-sitio";
+  el.dataset.id = s.id;
+  if (estado.sitioSeleccionado === s.id) el.setAttribute("aria-current", "true");
+  el.innerHTML = `
+    <div class="nm"><span class="punto" style="background:${colorEstado(predEstado)}"></span><span>${escHtml(s.nombre)}</span></div>
+    <div class="meta">${escHtml(tCategoria(s.categoria, cat))}</div>`;
+  el.addEventListener("click", () => emit("sitio-click", s.id));
+  cont.appendChild(el);
+}
+
+function pintarRecomendados(visibles) {
+  const cont = $("lista-recomendados");
+  if (!cont) return;
+  const pred = estado.prediccion;
+  const hora = estado.hora;
+  const fecha = estado.fecha;
+  const recs = visibles.map(s => {
+    const r = pred?.sitios.find(x => x.sitio_id === s.id);
+    const abierto = sitioAbiertoAhora(s.horario, hora, fecha);
+    return {
+      s,
+      occ: r ? r.ocupacion_pct : 1,
+      estado: r ? r.estado : "sin_datos",
+      abierto
+    };
+  }).filter(f => f.abierto !== false && f.estado === "verde")
+    .sort((a, b) => a.occ - b.occ)
+    .slice(0, 5);
+
+  cont.innerHTML = "";
+  if (!recs.length) {
+    cont.innerHTML = `<p class="hint-panel">${t("filtros.sinRecomendados")}</p>`;
     return;
   }
+  for (const f of recs) filaSitio(cont, f.s, f.estado);
+}
 
-  const filas = visibles.map(s => {
-    const r = pred?.sitios.find(x => x.sitio_id === s.id);
-    return { s, occ: r ? r.ocupacion_pct : 0, estado: r ? r.estado : "sin_datos", visitantes: r ? r.visitantes : 0 };
-  }).sort((a, b) => b.occ - a.occ);
+export function pintarListaSitios() {
+  const visibles = sitiosFiltradosPanel();
+  pintarRecomendados(visibles);
 
-  for (const f of filas) {
-    const el = document.createElement("div");
-    el.className = "item-sitio";
-    el.dataset.id = f.s.id;
-    if (estado.sitioSeleccionado === f.s.id) el.setAttribute("aria-current", "true");
-    const color = f.estado === "rojo" ? "var(--rojo)" : f.estado === "amarillo" ? "var(--amarillo)" : f.estado === "verde" ? "var(--verde)" : "var(--azul)";
-    el.innerHTML = `
-      <div class="nm"><span class="punto" style="background:${color}"></span><span>${f.s.nombre}</span></div>
-      <div class="pct" style="color:${color}">${Math.round(f.occ * 100)} %</div>
-      <div class="meta">${f.s.categoria} · ${Math.round(f.visitantes)} visitantes</div>`;
-    el.addEventListener("click", () => emit("sitio-click", f.s.id));
-    cont.appendChild(el);
+  const cont = $("lista-sitios");
+  if (cont) {
+    cont.hidden = !listaCompleta;
+    cont.innerHTML = "";
+    if (listaCompleta) {
+      if (!visibles.length) {
+        cont.innerHTML = `<p class="hint-panel">${t("filtros.sinSitios")}</p>`;
+      } else {
+        const pred = estado.prediccion;
+        const filas = visibles.map(s => {
+          const r = pred?.sitios.find(x => x.sitio_id === s.id);
+          return { s, estado: r ? r.estado : "sin_datos" };
+        });
+        for (const f of filas) filaSitio(cont, f.s, f.estado);
+      }
+    }
   }
+
+  const btn = $("btn-ver-todos");
+  if (btn) btn.textContent = listaCompleta ? t("filtros.ocultarLista") : t("filtros.verTodos");
+
+  const contador = $("contador-sitios");
+  if (contador) contador.textContent = "";
+}
+
+/** Filtros del explorador desde el registro de acciones del chat. */
+export function aplicarFiltrosDesdeAgente({ texto, tipo, accesible } = {}) {
+  if (tipo) estado.categorias = new Set([tipo]);
+  else estado.categorias.clear();
+  if (accesible != null) {
+    estado.soloAccesibles = !!accesible;
+    const chk = $("chk-accesibles");
+    if (chk) chk.checked = estado.soloAccesibles;
+  }
+  textoBusqueda = texto || "";
+  const bus = $("buscador-sitios");
+  if (bus) bus.value = textoBusqueda;
+  listaCompleta = true;
+  const lista = $("lista-sitios");
+  if (lista) lista.hidden = false;
+  pintarChipsCategorias();
+  pintarListaSitios();
+  refrescarCapas();
+}
+
+export function conectarPanelExplorador() {
+  const panel = $("panel-izq");
+  const bus = $("buscador-sitios");
+  if (bus) {
+    bus.addEventListener("input", () => {
+      textoBusqueda = bus.value;
+      pintarListaSitios();
+    });
+    bus.addEventListener("keydown", (e) => e.stopPropagation());
+  }
+  $("btn-ver-todos")?.addEventListener("click", () => {
+    listaCompleta = !listaCompleta;
+    if (listaCompleta) panel?.classList.add("abierto");
+    pintarListaSitios();
+  });
+
+  const asa = $("panel-asa");
+  if (panel && asa) {
+    let y0 = 0;
+    asa.addEventListener("pointerdown", (e) => {
+      y0 = e.clientY;
+      try { asa.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    asa.addEventListener("pointerup", (e) => {
+      const dy = e.clientY - y0;
+      if (Math.abs(dy) < 8) panel.classList.toggle("abierto");
+      else if (dy < -28) panel.classList.add("abierto");
+      else if (dy > 28) panel.classList.remove("abierto");
+    });
+  }
+
+  const abrirCapas = (open) => {
+    const caja = $("panel-capas");
+    const btn = $("btn-capas");
+    if (!caja || !btn) return;
+    caja.hidden = !open;
+    caja.classList.toggle("abierto", open);
+    btn.setAttribute("aria-expanded", String(open));
+  };
+  $("btn-capas")?.addEventListener("click", () => {
+    const caja = $("panel-capas");
+    abrirCapas(!!(caja && caja.hidden));
+  });
+  $("btn-cerrar-capas")?.addEventListener("click", () => abrirCapas(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") abrirCapas(false);
+  });
 }
 
 // ============================================================
@@ -179,10 +353,14 @@ export async function pintarFicha(id) {
   const cont = $("ficha");
   const vacio = $("ficha-vacio");
   const sitio = estado.sitios.find(s => s.id === id);
-  if (!sitio) { cont.style.display = "none"; vacio.style.display = ""; return; }
+  if (!sitio) {
+    cont.style.display = "none";
+    if (vacio) vacio.style.display = "";
+    return;
+  }
 
   cont.style.display = "";
-  vacio.style.display = "none";
+  if (vacio) vacio.style.display = "none";
 
   const pred = estado.prediccion?.sitios.find(r => r.sitio_id === id);
   const occ = pred ? pred.ocupacion_pct : 0;
@@ -199,101 +377,72 @@ export async function pintarFicha(id) {
   const abiertoTxt = abierto == null
     ? ""
     : ` · ${abierto ? t("sitio.abiertoAhora") : t("sitio.cerradoAhora")}`;
-  const dest = `${sitio.lat},${sitio.lng}`;
   const origen = origenPartida();
-  const originQ = `&origin=${origen.lat},${origen.lng}`;
-  const urlTransit = `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=transit${originQ}`;
-  const urlDriving = `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=driving${originQ}`;
-  const urlMaps = `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
   pedirOrigenUsuario();
+  const urlFuente = urlFuenteSitio(sitio);
+  const htmlFuente = urlFuente
+    ? `<p class="llegar-nota" style="padding:10px 14px 14px"><a href="${escHtml(urlFuente)}" target="_blank" rel="noopener">${t("sitio.verFuente")}</a></p>`
+    : "";
+
+  const ocupTxt = estadoS === "rojo" ? t("sitio.ocupLleno")
+    : estadoS === "amarillo" ? t("sitio.ocupModerado") : t("sitio.ocupTranquilo");
 
   cont.innerHTML = `
     <div style="padding:14px 14px 0">
-      <img class="foto-sitio" src="${foto}" alt="Foto de ${sitio.nombre}" onerror="this.src='./img/sitios/placeholder.svg'">
-      <div class="ficha-titulo">${sitio.nombre}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div class="ficha-titulo">${escHtml(sitio.nombre)}</div>
+        <button type="button" class="btn-icono" id="btn-cerrar-ficha" aria-label="${t("cerrar")}">×</button>
+      </div>
+      <img class="foto-sitio" src="${foto}" alt="Foto de ${escHtml(sitio.nombre)}" onerror="this.src='./img/sitios/placeholder.svg'">
       <div class="ficha-sub">
         <span>${cat.icono} ${tCategoria(sitio.categoria, cat)}</span>
-        <span class="badge-estado ${estadoS}" style="color:${color};background:${color}22">${estadoS}</span>
         ${sitio.verificar ? `<span class="nota-sim">${t("sitio.verificar")}</span>` : ""}
       </div>
-
-      <div style="margin-top:12px">
-        <div style="display:flex;justify-content:space-between;font-size:11px">
-          <span style="color:var(--muted-2)">${t("sitio.ocupacion")} (${etiquetaSemaforo(estadoS)})</span>
-          <b style="color:${color}">${Math.round(occ * 100)} %</b>
-        </div>
-        <div class="barra-ocup"><i style="width:${Math.min(100, occ * 100)}%;background:${color}"></i></div>
-      </div>
-
-      <div style="margin-top:10px">
-        <div class="fila-dato"><span>${t("sitio.calificacion")}</span><b>${escHtml(sitio.calificacion || sitio.rating || t("sitio.sinCalificacion"))}</b></div>
-        <div class="fila-dato"><span>${t("sitio.horario")}</span><b>${escHtml(sitio.horario || t("sitio.horarioSinDato"))}${abiertoTxt}</b></div>
-        <div class="fila-dato"><span>${t("sitio.tarifa")}</span><b id="ficha-precios">${escHtml(sitio.tarifa || "—")}</b></div>
-        <div class="fila-dato"><span>${t("sitio.direccion")}</span><b>${escHtml(sitio.direccion || "—")}</b></div>
-        <div class="fila-dato"><span>${t("sitio.accesible")}</span><b>${sitio.accesible ? t("sitio.accesible") : t("sitio.noAccesible")}</b></div>
-        <div class="fila-dato"><span>${t("sitio.accesibleDetalle")}</span><b>${escHtml(sitio.accesible_detalle || "—")}</b></div>
-        <div class="fila-dato"><span>${t("sitio.fuente")}</span><b>${escHtml(sitio.fuente || "—")}</b></div>
-      </div>
+      <div class="fila-dato"><span>${t("sitio.horario")}</span><b>${escHtml(sitio.horario || t("sitio.horarioSinDato"))}${abiertoTxt}</b></div>
+      <div class="fila-dato"><span>${t("sitio.tarifa")}</span><b id="ficha-precios">${escHtml(sitio.tarifa || "—")} <span class="nota-sim">${t("sitio.precioSim")}</span></b></div>
+      <div class="fila-dato"><span>${t("sitio.ocupacion")}</span><b style="color:${color}">${ocupTxt}</b></div>
     </div>
-
-    <section class="bloque">
-      <h2>${t("sitio.serie")}</h2>
-      <div class="grafica-caja"><div class="lienzo"><canvas id="grafica-serie"></canvas></div></div>
-    </section>
-
-    <section class="bloque">
-      <h2><span>${t("sitio.negocios")}</span><span class="nota-sim">simulado</span></h2>
-      <ul class="lista-mini" id="ficha-negocios"><li>${t("cargando")}</li></ul>
-    </section>
-
-    <section class="bloque">
-      <h2>${t("sitio.reciclajeCercano")}</h2>
-      <ul class="lista-mini" id="ficha-reciclaje"><li>—</li></ul>
-    </section>
-
     <section class="bloque">
       <div style="display:flex;flex-direction:column;gap:7px">
-        <button class="btn-accion primario" id="btn-agregar-itin">
+        <button class="btn-accion primario" id="btn-ver-ruta-mapa">
+          <span>${t("sitio.llegarAlla")}</span><span></span>
+        </button>
+        <button class="btn-accion" id="btn-agregar-itin">
           <span>${t("sitio.agregarItinerario")}</span><span></span>
         </button>
         <div class="llegar-ficha">
-          <div class="llegar-lbl">${t("sitio.comoLlegar")}</div>
-          <div class="llegar-lbl">${t("sitio.servicioPublico")}</div>
-          <div class="llegar-fila">
-            <a href="${urlTransit}" target="_blank" rel="noopener">${t("sitio.llegarBus")}</a>
-            <a href="${urlTransit}" target="_blank" rel="noopener">${t("sitio.llegarTransmetro")}</a>
-            <a href="${urlDriving}" target="_blank" rel="noopener">${t("sitio.llegarTaxi")}</a>
-          </div>
           <div id="llegar-pie"></div>
-          <a class="btn-accion llegar-maps" href="${urlMaps}" target="_blank" rel="noopener">
-            <span>${t("sitio.abrirMaps")}</span><span></span>
-          </a>
           <p class="llegar-nota" id="llegar-partida"></p>
         </div>
-        <section class="bloque" style="padding:0;margin:0">
-          <h2>${t("sitio.vocesTuristas")}</h2>
-          <p id="ficha-voces" class="llegar-nota">${t("sitio.vocesVacio")}</p>
-        </section>
         <div id="sugerencia-rojo"></div>
         <div id="alternativas-lista"></div>
       </div>
-    </section>`;
+    </section>
+    ${htmlFuente}`;
 
-  // serie de 24 horas
-  try {
-    const serie = await getSerie({ sitioId: id, fecha: estado.fecha, escenario: estado.escenario });
-    pintarSerie(serie, estado.hora);
-  } catch (e) { console.warn("serie", e); }
-
-  // negocios cercanos
-  try {
-    const { negocios } = await getNegocios(id);
-    const ul = $("ficha-negocios");
-    if (!negocios.length) { ul.innerHTML = `<li>${t("sitio.negociosVacio")}</li>`; }
-    else {
-      ul.innerHTML = negocios.map(n => `<li><b>${n.nombre}</b><span class="sub">${n.rubro} · ${n.horario} · ${n.acepta_digital ? "Pagos digitales: si" : "Pagos digitales: no"}</span></li>`).join("");
-    }
-  } catch (e) { $("ficha-negocios").innerHTML = `<li>${t("sitio.negociosVacio")}</li>`; }
+  $("btn-agregar-itin").addEventListener("click", () => {
+    emit("agregar-itinerario", id);
+  });
+  const btnCerrar = $("btn-cerrar-ficha");
+  if (btnCerrar) {
+    btnCerrar.addEventListener("click", () => {
+      estado.sitioSeleccionado = null;
+      pintarFicha(null);
+      pintarListaSitios();
+      refrescarCapas();
+    });
+  }
+  const notaPartida = $("llegar-partida");
+  if (notaPartida) {
+    notaPartida.textContent = origen.fuente === "usuario"
+      ? t("sitio.partidaUsuario")
+      : t("sitio.partidaCentro");
+  }
+  const btnRuta = $("btn-ver-ruta-mapa");
+  if (btnRuta) {
+    btnRuta.addEventListener("click", () => abrirModalLlegar(sitio.id));
+  }
+  if (LLG.destId === sitio.id && modalLlegarAbierto()) pintarModalLlegar();
 
   // precios simulados del equipo (mock_ocupacion_precios.json)
   try {
@@ -313,46 +462,307 @@ export async function pintarFicha(id) {
     }
   } catch (e) { /* se queda la tarifa del sitio */ }
 
-  // punto de reciclaje mas cercano
-  try {
-    const { puntos } = await getReciclaje();
-    const cerca = puntos
-      .map(p => ({ p, d: Math.hypot((p.lat - sitio.lat) * 111000, (p.lng - sitio.lng) * 102000) }))
-      .sort((a, b) => a.d - b.d)[0];
-    $("ficha-reciclaje").innerHTML = cerca
-      ? `<li><b>${cerca.p.nombre}</b><span class="sub">${Math.round(cerca.d)} m · ${cerca.p.materiales.join(", ")} · ${cerca.p.horario}</span></li>`
-      : `<li>—</li>`;
-  } catch (e) { /* silencioso */ }
-
-  $("btn-agregar-itin").addEventListener("click", () => {
-    emit("agregar-itinerario", id);
-  });
-
-  const notaPartida = $("llegar-partida");
-  if (notaPartida) {
-    notaPartida.textContent = origen.fuente === "usuario"
-      ? t("sitio.partidaUsuario")
-      : t("sitio.partidaCentro");
-  }
-  pintarPieSiCerca(origen, sitio);
-  pintarVocesFicha(sitio);
   if (estadoS === "rojo") {
     mostrarSugerenciaRojo(id, sitio);
   }
 }
 
-async function pintarPieSiCerca(origen, sitio) {
-  const box = $("llegar-pie");
-  if (!box) return;
-  const metros = haversineM(origen, { lat: sitio.lat, lng: sitio.lng });
-  if (metros > DIST_PIE_M) {
-    box.innerHTML = "";
+const BUS_APP_URL = "https://rutaquilla.me/";
+const LLG = { destId: null, origen: null, geo: "idle", prevFocus: null };
+
+function origenCentroLlegar() {
+  const c = MAPA.barranquilla.centro;
+  return { lat: c[1], lng: c[0], tipo: "centro" };
+}
+
+function modalLlegarAbierto() {
+  const el = $("modal-llegar");
+  return !!(el && el.classList.contains("abierto"));
+}
+
+function redondearMin(n) {
+  return Math.max(1, Math.round(n));
+}
+
+function paradaTransmetroCercana(punto, paradas) {
+  let best = null;
+  let bestD = Infinity;
+  for (const p of paradas || []) {
+    if (p == null || p.lat == null || p.lng == null) continue;
+    const d = haversineM(punto, p);
+    if (d < bestD) {
+      bestD = d;
+      best = p;
+    }
+  }
+  return best ? { parada: best, dist: bestD } : null;
+}
+
+function urlGoogleDir(origen, dest, modo) {
+  const base = `https://www.google.com/maps/dir/?api=1&origin=${origen.lat},${origen.lng}&destination=${dest.lat},${dest.lng}`;
+  return modo ? `${base}&travelmode=${modo}` : base;
+}
+
+function htmlMapsSec(href) {
+  return `<a class="llegar-maps-sec" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">${t("llegar.googleMaps")}</a>`;
+}
+
+function asegurarModalLlegar() {
+  const overlay = $("modal-llegar");
+  if (!overlay || overlay.dataset.bound === "1") return overlay;
+  overlay.dataset.bound = "1";
+  overlay.addEventListener("click", (e) => {
+    if (e.target.id === "modal-llegar") cerrarModalLlegar();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modalLlegarAbierto()) {
+      e.stopPropagation();
+      cerrarModalLlegar();
+    }
+  });
+  overlay.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      cerrarModalLlegar();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const f = [...overlay.querySelectorAll("button,a,select")].filter((x) => !x.disabled && x.offsetParent);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) {
+      e.preventDefault();
+      f[f.length - 1].focus();
+    } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) {
+      e.preventDefault();
+      f[0].focus();
+    }
+  });
+  return overlay;
+}
+
+function abrirModalLlegar(destId) {
+  const overlay = asegurarModalLlegar();
+  if (!overlay) return;
+  LLG.destId = destId;
+  LLG.prevFocus = document.activeElement;
+  if (!LLG.origen) {
+    const u = estado.origenUsuario;
+    const centro = origenCentroLlegar();
+    if (u && u.lat != null && u.lng != null && haversineM(u, centro) <= RADIO_ORIGEN_USUARIO_M) {
+      LLG.origen = { lat: u.lat, lng: u.lng, tipo: "geo" };
+      LLG.geo = "ok";
+    } else {
+      LLG.origen = centro;
+    }
+  }
+  overlay.hidden = false;
+  overlay.classList.add("abierto");
+  pintarModalLlegar();
+  setTimeout(() => {
+    const f = overlay.querySelector(".lclose");
+    if (f) f.focus();
+  }, 30);
+}
+
+function cerrarModalLlegar() {
+  const overlay = $("modal-llegar");
+  if (!overlay) return;
+  overlay.classList.remove("abierto");
+  overlay.hidden = true;
+  const prev = LLG.prevFocus;
+  if (prev && typeof prev.focus === "function") prev.focus();
+}
+
+function pedirUbicacionLlegar() {
+  if (!navigator.geolocation) {
+    LLG.geo = "na";
+    pintarModalLlegar();
     return;
   }
-  box.innerHTML = `<div class="llegar-lbl">${t("sitio.llegarPie")}</div>
-    <p class="llegar-nota">${t("cargando")}</p>`;
+  LLG.geo = "buscando";
+  pintarModalLlegar();
+  navigator.geolocation.getCurrentPosition(
+    (p) => {
+      LLG.origen = { lat: p.coords.latitude, lng: p.coords.longitude, tipo: "geo" };
+      estado.origenUsuario = { lat: p.coords.latitude, lng: p.coords.longitude };
+      LLG.geo = "ok";
+      if (modalLlegarAbierto()) pintarModalLlegar();
+    },
+    () => {
+      LLG.geo = "denegado";
+      if (modalLlegarAbierto()) pintarModalLlegar();
+    },
+    { timeout: 6000, maximumAge: 60000 }
+  );
+}
+
+function opcionesLlegar(o, d) {
+  const km = haversineM(o, d) * 1.3 / 1000;
+  const kmTxt = km.toFixed(1);
+  const sim = `<span class="nota-sim">${t("sitio.precioSim")}</span>`;
+  const paradas = (getDatosCapas() || {}).transmetro || [];
+  const p1 = paradaTransmetroCercana(o, paradas);
+  const p2 = paradaTransmetroCercana(d, paradas);
+  const taxi = Math.round((7000 + 1300 * km) / 500) * 500;
+  const cop = taxi.toLocaleString("es-CO");
+  const minPie = redondearMin(km * 1000 / 75);
+  const minBus = redondearMin(km / 18 * 60 + 10);
+  const minTaxi = redondearMin(km / 25 * 60 + 4);
+  const minTm = p1 && p2
+    ? redondearMin(p1.dist / 75 + km / 22 * 60 + 8 + p2.dist / 75)
+    : redondearMin(km / 22 * 60 + 8);
+  const avisoPie = km > 1.5
+    ? `<div class="lwarn">${t("llegar.avisoPieLargo")}</div>`
+    : "";
+  let infoTm;
+  let warnTm = "";
+  if (!p1 || !p2) {
+    infoTm = `${t("llegar.sinParadas")} ${sim}`;
+  } else {
+    infoTm = t("llegar.paradaCercana", {
+      origen: escHtml(p1.parada.nombre),
+      origenM: Math.round(p1.dist).toLocaleString("es-CO"),
+      destino: escHtml(p2.parada.nombre),
+      destinoM: Math.round(p2.dist).toLocaleString("es-CO"),
+      min: minTm
+    }) + ` ${sim}`;
+    if (p1.parada.id === p2.parada.id) {
+      warnTm = `<div class="lwarn">${t("llegar.mismaParada")}</div>`;
+    }
+  }
+  return [
+    {
+      id: "pie",
+      ic: t("sitio.llegarPie"),
+      t: t("sitio.llegarPie"),
+      info: `${kmTxt} km · ${minPie} min ${sim}${avisoPie}`,
+      principal: { tipo: "mapa", label: t("sitio.verRutaMapa") },
+      maps: urlGoogleDir(o, d, "walking")
+    },
+    {
+      id: "bus",
+      ic: t("sitio.llegarBus"),
+      t: t("sitio.llegarBus"),
+      info: `${kmTxt} km · ~${minBus} min ${t("llegar.incluyeEspera")} ${sim}`,
+      principal: { tipo: "link", label: t("llegar.abrirRutaQuilla"), href: BUS_APP_URL, azul: true },
+      maps: urlGoogleDir(o, d, "transit")
+    },
+    {
+      id: "tm",
+      ic: "TM",
+      t: t("sitio.llegarTransmetro"),
+      info: `${infoTm}${warnTm}`,
+      principal: { tipo: "link", label: t("llegar.abrirRutaQuilla"), href: BUS_APP_URL, azul: true },
+      maps: urlGoogleDir(o, d, "transit")
+    },
+    {
+      id: "taxi",
+      ic: t("sitio.llegarTaxi"),
+      t: t("llegar.taxi"),
+      info: `${kmTxt} km · ~${minTaxi} min · ${t("llegar.costoSim", { cop })} ${sim}`,
+      principal: {
+        tipo: "link",
+        label: t("llegar.pedirUber"),
+        href: `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${d.lat}&dropoff[longitude]=${d.lng}&dropoff[nickname]=${encodeURIComponent(d.nombre)}`
+      },
+      maps: urlGoogleDir(o, d, "driving")
+    }
+  ];
+}
+
+function pintarModalLlegar() {
+  const overlay = asegurarModalLlegar();
+  const panel = overlay && overlay.querySelector(".lpanel");
+  const d = estado.sitios.find((s) => s.id === LLG.destId);
+  if (!panel || !d || !LLG.origen) return;
+  const o = LLG.origen;
+  const geoTxt = {
+    idle: "",
+    buscando: t("llegar.geoBuscando"),
+    ok: t("llegar.geoOk"),
+    denegado: t("llegar.geoDenegado"),
+    na: t("llegar.geoNa")
+  }[LLG.geo] || "";
+  const val = o.tipo === "geo" ? "__geo" : o.tipo === "sitio" ? o.id : "__centro";
+  const optGeo = LLG.geo === "ok"
+    ? `<option value="__geo">${escHtml(t("llegar.miUbicacion"))}</option>`
+    : "";
+  const optSitios = estado.sitios
+    .filter((x) => x.id !== d.id)
+    .map((x) => `<option value="${escHtml(x.id)}">${escHtml(x.nombre)}</option>`)
+    .join("");
+  const ops = opcionesLlegar(o, d).map((op) => {
+    const pri = op.principal.tipo === "mapa"
+      ? `<button type="button" class="btn-llegar" id="lMapa">${escHtml(op.principal.label)}</button>`
+      : `<a class="btn-llegar${op.principal.azul ? " azul" : ""}" href="${escHtml(op.principal.href)}" target="_blank" rel="noopener noreferrer">${escHtml(op.principal.label)}</a>`;
+    return `<div class="lopt" data-modo="${op.id}">
+      <div class="lic">${escHtml(op.ic)}</div>
+      <div class="lbody">
+        <h3>${escHtml(op.t)}</h3>
+        <div class="linfo">${op.info}</div>
+        <div class="llinks">${pri}${htmlMapsSec(op.maps)}</div>
+      </div>
+    </div>`;
+  }).join("");
+  panel.innerHTML = `
+    <div class="lhead">
+      <h2 id="llegar-titulo">${escHtml(t("llegar.titulo", { sitio: d.nombre }))}</h2>
+      <button type="button" class="lclose" aria-label="${escHtml(t("cerrar"))}">×</button>
+    </div>
+    <div class="lorig">
+      <label for="lOrigen">${escHtml(t("llegar.desde"))}</label>
+      <select id="lOrigen">
+        ${optGeo}
+        <option value="__centro">${escHtml(t("llegar.centro"))}</option>
+        ${optSitios}
+      </select>
+      <button type="button" class="btn-geo" id="lGeo">${escHtml(t("llegar.usarUbicacion"))}</button>
+    </div>
+    <div class="lgeo" aria-live="polite">${escHtml(geoTxt)}</div>
+    <div class="lopts">${ops}</div>
+    <div class="lpie">${escHtml(t("llegar.pieModal"))}</div>`;
+  const sel = $("lOrigen");
+  if (sel) {
+    sel.value = val;
+    sel.onchange = (e) => {
+      const v = e.target.value;
+      if (v === "__centro") LLG.origen = origenCentroLlegar();
+      else if (v === "__geo") {
+        const u = estado.origenUsuario;
+        if (u) LLG.origen = { lat: u.lat, lng: u.lng, tipo: "geo" };
+      } else {
+        const s = estado.sitios.find((x) => x.id === v);
+        if (s) LLG.origen = { lat: s.lat, lng: s.lng, tipo: "sitio", id: v };
+      }
+      pintarModalLlegar();
+      const next = $("lOrigen");
+      if (next) next.focus();
+    };
+  }
+  const geoBtn = $("lGeo");
+  if (geoBtn) geoBtn.onclick = pedirUbicacionLlegar;
+  const closeBtn = overlay.querySelector(".lclose");
+  if (closeBtn) closeBtn.onclick = cerrarModalLlegar;
+  const mapaBtn = $("lMapa");
+  if (mapaBtn) {
+    mapaBtn.onclick = () => {
+      cerrarModalLlegar();
+      verRutaAPieEnMapa(o, d);
+    };
+  }
+}
+
+/** Ruta peatonal OSRM por calles. Nunca linea recta. */
+async function verRutaAPieEnMapa(origen, sitio) {
+  const box = $("llegar-pie");
+  if (!box || !origen || !sitio) return;
+  const dest = { lat: sitio.lat, lng: sitio.lng };
+  box.innerHTML = `<p class="llegar-nota">${t("cargando")}</p>`;
   try {
-    const ruta = await tramarRutaDesdeCoords(origen, { lat: sitio.lat, lng: sitio.lng });
+    const { tramarRutaDesdeCoords, htmlAvisoSeguridadPie } = await import("./rutas.js");
+    const ruta = await tramarRutaDesdeCoords(origen, dest);
+    if (!ruta.geometria || ruta.geometria.length < 2) throw new Error("sin geometria");
+    enfocarSitio(sitio.id);
     const km = (ruta.distancia_m / 1000).toFixed(1);
     box.innerHTML = `<div class="llegar-lbl">${t("sitio.llegarPie")}</div>
       <div class="ruta-card">
@@ -361,12 +771,14 @@ async function pintarPieSiCerca(origen, sitio) {
           <div class="ruta-met"><div class="val">${ruta.tiempo_min} min</div><div class="lbl">${t("ag.tiempo")}</div></div>
         </div>
         <div class="llegar-nota">${t("ruta.real")}</div>
+        ${ruta.avisoSeguridad ? htmlAvisoSeguridadPie() : ""}
       </div>`;
   } catch (e) {
-    box.innerHTML = `<div class="llegar-lbl">${t("sitio.llegarPie")}</div>
-      <p class="llegar-nota">${t("sitio.pieError")}</p>`;
+    box.innerHTML = `<p class="llegar-nota">${t("sitio.rutaError")}</p>`;
   }
 }
+
+asegurarModalLlegar();
 
 async function pintarVocesFicha(sitio) {
   const setTxt = (s) => {
