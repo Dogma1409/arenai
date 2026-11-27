@@ -40,11 +40,16 @@ MINIMAX_CHAT_MODEL = os.getenv("MINIMAX_CHAT_MODEL", "MiniMax-M3").strip()
 MINIMAX_TTS_MODEL = os.getenv("MINIMAX_TTS_MODEL", "speech-02-hd").strip()
 
 # --- CORS ----------------------------------------------------------------
+# CORS_ORIGINS: lista separada por comas (Dashboard de Render).
+# FRONTEND_URL: origen del Static Site (https://<sitio>.onrender.com), sin path.
 CORS_ORIGINS = [
-    o.strip()
+    o.strip().rstrip("/")
     for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
     if o.strip()
 ]
+_frontend_url = (os.getenv("FRONTEND_URL") or "").strip().rstrip("/")
+if _frontend_url and _frontend_url not in CORS_ORIGINS:
+    CORS_ORIGINS.append(_frontend_url)
 for _origen in (
     "http://localhost:5173",
     "http://127.0.0.1:5173",

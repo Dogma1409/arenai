@@ -4,7 +4,27 @@
 // api.js cae al mock y avisa "modo sin conexion · datos simulados".
 
 export const USE_MOCKS = true;
-export const API_BASE = "http://localhost:8000/api";
+
+// Un solo origen de la API. Local: localhost. Produccion: window.ARENAI_API_URL
+// o API_PROD. Tras crear el Web Service en Render, asigna:
+//   const API_PROD = "https://<servicio>.onrender.com";
+// o en index.html: window.ARENAI_API_URL = "https://<servicio>.onrender.com";
+const API_LOCAL = "http://localhost:8000";
+const API_PROD = (typeof window !== "undefined" && window.ARENAI_API_URL) || "";
+
+function _hostnameLocal() {
+  if (typeof window === "undefined" || !window.location) return true;
+  const h = window.location.hostname;
+  return h === "localhost" || h === "127.0.0.1" || h === "";
+}
+
+function _apiOrigen() {
+  if (_hostnameLocal()) return API_LOCAL;
+  const prod = String(API_PROD || "").replace(/\/$/, "");
+  return prod || API_LOCAL;
+}
+
+export const API_BASE = `${_apiOrigen()}/api`;
 // el primer request al backend paga el pool de Postgres + PostGIS: 3s se quedaban cortos
 export const API_TIMEOUT_MS = 15000;
 
