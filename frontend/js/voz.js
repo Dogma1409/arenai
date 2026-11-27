@@ -106,8 +106,15 @@ function empezarVoz(btn) {
     };
 
     reconocimiento.onerror = (ev) => {
+      // STT es local (Web Speech); no depende de la API. no-speech/aborted
+      // no deben apagar el micro: onend reintenta si sigue quieroEscuchar.
       if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
         emit("toast", t("voz.sinPermiso"));
+        detenerVoz(false);
+        return;
+      }
+      if (ev.error === "aborted" || ev.error === "no-speech" || ev.error === "network") {
+        return;
       }
       detenerVoz(false);
     };

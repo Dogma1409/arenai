@@ -720,9 +720,10 @@ async function chatBase({ mensajes, idioma, hora, fecha, sitio } = {}) {
     const verdes = pred.sitios.filter(r => r.estado === "verde").slice(0, 3).map(r => sitios.find(s => s.id === r.sitio_id)?.nombre);
     respuesta = en ? `Right now these have space: ${verdes.join(", ")}.` : `Ahora mismo estos tienen espacio: ${verdes.join(", ")}.`;
   } else {
+    const muestra = sitios.slice(0, 5).map((s) => s.nombre).filter(Boolean).join(", ");
     respuesta = en
-      ? "I did not get that. Try: where to eat, which site is in red, how do I get there, or accessible places."
-      : "No entendi. Prueba con: donde comer, que sitio esta en rojo, como llego, o sitios accesibles.";
+      ? `I do not have a match for that request. In the database I do have: ${muestra}.`
+      : `No tengo esa coincidencia en la base. Si tengo: ${muestra}.`;
   }
 
   respuesta = String(respuesta || "").replace(/[\u1100-\u11FF\u2E80-\u2FD5\u3000-\u303F\u3040-\u30FF\u3130-\u318F\u31F0-\u31FF\u3400-\u4DBF\u4E00-\u9FFF\uA960-\uA97F\uAC00-\uD7AF\uF900-\uFAFF\uFF00-\uFFEF]+/g, " ").replace(/[ \t]{2,}/g, " ").trim();
@@ -794,7 +795,7 @@ async function nlBase(texto) {
   }
   return {
     pregunta: textoAnon,
-    respuesta: "No entendi, prueba con: que sitios estan en rojo, cuantos visitantes hay en playa, que hago con el Malecon a las 6 pm, o donde abro parqueaderos.",
+    respuesta: `No tengo esa coincidencia en la base. Si tengo: ${sitios.slice(0, 5).map((s) => s.nombre).join(", ")}.`,
     sql: null,
     filas: [],
     fuente: "reglas"

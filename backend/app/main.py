@@ -10,7 +10,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from .config import CORS_ORIGINS, VERSION_MODELO
+from .config import CORS_ORIGIN_REGEX, CORS_ORIGINS, VERSION_MODELO
 from .db import Base, engine, motor_descripcion
 from .routers import alcaldia, escenarios, eventos, nl, prediccion, sitios, voces
 from .services import predictor
@@ -28,6 +28,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,
+    allow_origin_regex=CORS_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

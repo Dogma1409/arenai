@@ -5,28 +5,33 @@
 
 export const USE_MOCKS = true;
 
-// Un solo origen de la API. Local: localhost. Produccion: window.ARENAI_API_URL
-// o API_PROD. Tras crear el Web Service en Render, asigna:
-//   const API_PROD = "https://<servicio>.onrender.com";
-// o en index.html: window.ARENAI_API_URL = "https://<servicio>.onrender.com";
+// Local: siempre :8000. Produccion (*.onrender.com): arenai-api.
+// window.ARENAI_API_URL solo aplica fuera de localhost (no pisa el dev).
 const API_LOCAL = "http://localhost:8000";
-const API_PROD = (typeof window !== "undefined" && window.ARENAI_API_URL) || "";
+const API_PROD = "https://arenai-api.onrender.com";
 
 function _hostnameLocal() {
   if (typeof window === "undefined" || !window.location) return true;
   const h = window.location.hostname;
-  return h === "localhost" || h === "127.0.0.1" || h === "";
+  return h === "localhost" || h === "127.0.0.1" || h === "::1" || h === "[::1]" || h === "";
 }
 
 function _apiOrigen() {
-  if (_hostnameLocal()) return API_LOCAL;
-  const prod = String(API_PROD || "").replace(/\/$/, "");
-  return prod || API_LOCAL;
+  if (_hostnameLocal()) {
+    const h = (typeof window !== "undefined" && window.location && window.location.hostname) || "localhost";
+    if (h === "127.0.0.1" || h === "::1" || h === "[::1]") return "http://127.0.0.1:8000";
+    return API_LOCAL;
+  }
+  const override = (typeof window !== "undefined" && window.ARENAI_API_URL)
+    ? String(window.ARENAI_API_URL).replace(/\/$/, "")
+    : "";
+  if (override) return override;
+  return API_PROD;
 }
 
 export const API_BASE = `${_apiOrigen()}/api`;
-// el primer request al backend paga el pool de Postgres + PostGIS: 3s se quedaban cortos
-export const API_TIMEOUT_MS = 15000;
+// Primer request tras ocio del pooler de Postgres puede irse a ~45 s
+export const API_TIMEOUT_MS = 60000;
 
 // Overrides por funcion: { getPrediccion: false } cuando exista el endpoint real.
 // false = usar backend · true = usar mock

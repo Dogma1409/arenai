@@ -309,24 +309,25 @@ def responder(mensajes: list[dict], idioma_hint: str = "es") -> dict:
             "Di que no esta en la base y ofrece 3 de la lista."
         )
 
-    ia = chat_llm(limpios, idioma, extra)
-    if _valido(ia):
-        ia["acciones"] = catalogo.sanitizar_acciones(ia.get("acciones"))
-        ia["respuesta"] = quitar_cjk(ia["respuesta"])
-        ia["idioma"] = normalizar_idioma(ia.get("idioma") or idioma)
-        ia["fuente"] = "minimax"
-        return ia
+    if minimax.hay_clave():
+        ia = chat_llm(limpios, idioma, extra)
+        if _valido(ia):
+            ia["acciones"] = catalogo.sanitizar_acciones(ia.get("acciones"))
+            ia["respuesta"] = quitar_cjk(ia["respuesta"])
+            ia["idioma"] = normalizar_idioma(ia.get("idioma") or idioma)
+            ia["fuente"] = "minimax"
+            return ia
 
-    extra_retry = extra + (
-        " INTENTO PREVIO INVALIDO. Repite SOLO con los nombres exactos de la lista. "
-        "No cortes la respuesta. JSON completo."
-    )
-    ia2 = chat_llm(limpios, idioma, extra_retry)
-    if _valido(ia2):
-        ia2["acciones"] = catalogo.sanitizar_acciones(ia2.get("acciones"))
-        ia2["respuesta"] = quitar_cjk(ia2["respuesta"])
-        ia2["idioma"] = normalizar_idioma(ia2.get("idioma") or idioma)
-        ia2["fuente"] = "minimax"
-        return ia2
+        extra_retry = extra + (
+            " INTENTO PREVIO INVALIDO. Repite SOLO con los nombres exactos de la lista. "
+            "No cortes la respuesta. JSON completo."
+        )
+        ia2 = chat_llm(limpios, idioma, extra_retry)
+        if _valido(ia2):
+            ia2["acciones"] = catalogo.sanitizar_acciones(ia2.get("acciones"))
+            ia2["respuesta"] = quitar_cjk(ia2["respuesta"])
+            ia2["idioma"] = normalizar_idioma(ia2.get("idioma") or idioma)
+            ia2["fuente"] = "minimax"
+            return ia2
 
     return fallback_simulado(ultimo, idioma)

@@ -48,23 +48,26 @@ function esMock(nombre) {
   return USE_MOCKS;
 }
 
-// Llama al backend y cae al mock si falla
+// Llama al backend y cae al mock si falla (reintenta 1 vez: cold start de Render)
 async function conBackend(nombre, ruta, opciones) {
-  try {
-    const ctrl = new AbortController();
-    // el primer request a Postgres paga el pool_pre_ping + PostGIS: 3s se quedaban cortos
-    const t = setTimeout(() => ctrl.abort(), API_TIMEOUT_MS);
-    const res = await fetch(`${API_BASE}${ruta}`, { ...opciones, signal: ctrl.signal });
-    clearTimeout(t);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } catch (err) {
-    const msg = err && err.message ? err.message : String(err);
-    console.warn(`[arenai] ${nombre} sin backend (${msg}); uso mock.`);
-    avisarOffline();
-    const args = opciones && opciones.__args ? opciones.__args : [];
-    return mocks[nombre](...args);
+  const { __args, ...fetchOpts } = opciones || {};
+  let lastMsg = "";
+  for (let intento = 0; intento < 2; intento++) {
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), API_TIMEOUT_MS);
+      const res = await fetch(`${API_BASE}${ruta}`, { ...fetchOpts, signal: ctrl.signal });
+      clearTimeout(t);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      lastMsg = err && err.message ? err.message : String(err);
+    }
   }
+  console.warn(`[arenai] ${nombre} sin backend (${lastMsg}); uso mock.`);
+  avisarOffline();
+  const args = __args || [];
+  return mocks[nombre](...args);
 }
 
 const qs = (obj) => new URLSearchParams(

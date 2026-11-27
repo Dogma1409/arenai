@@ -41,7 +41,9 @@ MINIMAX_TTS_MODEL = os.getenv("MINIMAX_TTS_MODEL", "speech-02-hd").strip()
 
 # --- CORS ----------------------------------------------------------------
 # CORS_ORIGINS: lista separada por comas (Dashboard de Render).
-# FRONTEND_URL: origen del Static Site (https://<sitio>.onrender.com), sin path.
+# FRONTEND_URL: origen del Static Site (https://arenai-web.onrender.com), sin path.
+# Si el usuario no pega FRONTEND_URL, igual permitimos el static conocido
+# y cualquier https://*.onrender.com (regex, no coincidencia con http).
 CORS_ORIGINS = [
     o.strip().rstrip("/")
     for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
@@ -50,6 +52,9 @@ CORS_ORIGINS = [
 _frontend_url = (os.getenv("FRONTEND_URL") or "").strip().rstrip("/")
 if _frontend_url and _frontend_url not in CORS_ORIGINS:
     CORS_ORIGINS.append(_frontend_url)
+CORS_ORIGIN_REGEX = (
+    os.getenv("CORS_ORIGIN_REGEX") or r"https://[a-zA-Z0-9-]+\.onrender\.com"
+).strip()
 for _origen in (
     "http://localhost:5173",
     "http://127.0.0.1:5173",
@@ -59,6 +64,11 @@ for _origen in (
     "http://127.0.0.1:5188",
     "http://localhost:5199",
     "http://127.0.0.1:5199",
+    "http://[::1]:5173",
+    "http://[::1]:5176",
+    "http://[::1]:5188",
+    "http://[::1]:5199",
+    "https://arenai-web.onrender.com",
 ):
     if _origen not in CORS_ORIGINS:
         CORS_ORIGINS.append(_origen)
